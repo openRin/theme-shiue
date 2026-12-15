@@ -12,10 +12,11 @@ export function PostCard({ entry, site, eager = false }: Props) {
   const href = buildLocalizedPath(`/post/${entry.slug}`, site.locale, site.defaultLocale);
   const dateText = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
   const visibleTags = entry.tags.slice(0, 2);
+  const showCover = site.themeSettings.showCoverInList !== false;
 
   return (
     <article class="shiue-post-card">
-      {entry.coverImage ? (
+      {showCover && entry.coverImage ? (
         <a class="shiue-card-cover" href={href} tabindex={-1}>
           <img
             src={entry.coverImage}

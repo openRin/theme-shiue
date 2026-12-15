@@ -808,7 +808,24 @@ h1.shiue-page-heading {
   margin-inline: auto;
   border-radius: var(--shiue-radius-surface);
 }
-.shiue-prose pre {
+.shiue-entry-cover {
+  margin: 24px 0;
+  border-radius: var(--shiue-radius-card);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
+  background: var(--shiue-surface-muted);
+}
+.shiue-entry-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shiue-prose .rin-callout {
+  margin-block: 20px;
+}
+.shiue-prose pre:not(.shiki) {
   max-width: 100%;
   overflow-x: auto;
   padding: 16px;
@@ -817,6 +834,15 @@ h1.shiue-page-heading {
   border: 1px solid var(--shiue-border);
   border-radius: var(--shiue-radius-surface);
   background: var(--shiue-surface-muted);
+}
+.shiue-prose pre.shiki {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  line-height: 1.6;
+  tab-size: 4;
+  border: 1px solid var(--shiue-border);
+  border-radius: var(--shiue-radius-surface);
 }
 .shiue-prose pre code {
   background: transparent;

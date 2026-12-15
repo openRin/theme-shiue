@@ -16,6 +16,7 @@ export function Entry({
 }: ThemePageProps<EntryPageViewModel, EntryPageSlots>) {
   const { site, entry } = model;
   const labels = getShiueLabels(site.locale);
+  const showCover = site.themeSettings.showCoverInEntry !== false;
   const publishedDate = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
   const updatedDate = entry.updatedAt.slice(0, 10);
   const licenseName =
@@ -86,6 +87,12 @@ export function Entry({
                 </div>
               ) : null}
             </header>
+
+            {showCover && entry.coverImage ? (
+              <figure class="shiue-entry-cover">
+                <img src={entry.coverImage} alt={entry.title} decoding="async" />
+              </figure>
+            ) : null}
 
             {entry.aiSummary && site.modules["ai-summary"] ? (
               <aside class="shiue-ai-callout">

@@ -1,0 +1,21 @@
+{
+  "name": "@rin/theme-shiue",
+  "version": "1.0.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./meta": "./src/meta.ts",
+    "./styles/shiue.less": "./src/styles/shiue.less"
+  },
+  "peerDependencies": {
+    "@rin/contracts": "*",
+    "@rin/i18n": "*",
+    "@rin/theme-sdk": "*",
+    "@rin/ui": "*",
+    "lucide": "^1.0.0"
+  }
+}

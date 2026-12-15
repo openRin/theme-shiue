@@ -5,7 +5,7 @@ import {
   RawHtml,
   RinEmptyState,
   type ThemePageProps,
-} from "@rin/theme-sdk";
+} from "@openrin/theme-sdk";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 

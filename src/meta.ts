@@ -1,4 +1,4 @@
-import type { ThemeMetadata } from "@rin/contracts/lite";
+import type { ThemeMetadata } from "@openrin/contracts/lite";
 import { themeShiueSettingsSchema } from "./settings.ts";
 
 export const themeShiueMeta: ThemeMetadata = {

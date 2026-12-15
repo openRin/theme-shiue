@@ -7,7 +7,7 @@ import {
   Row,
   Text,
   type ThemePageProps,
-} from "@rin/theme-sdk";
+} from "@openrin/theme-sdk";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 
 export function Moments({ model, slots, render }: ThemePageProps<MomentsPageViewModel>) {

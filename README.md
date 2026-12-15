@@ -17,4 +17,11 @@ Then build Rin normally (`bun run build` or CI/CD deploy). After deployment, ope
 - Sticky pill navigation bar with mobile menu & theme mode toggle
 - Peace-style Masonry waterfall post cards with optional cover images and reading time
 - Rose-pink (`#fc466b`) accent palette & customizable theme settings (`accentColor`, `gridColumns`, `showCoverImages`, `showReadingTime`, `showTagBadges`)
-- Zero-Vue SSR rendered via `@rin/theme-sdk` Sync Micro-JSX + Pure Less (`src/styles/shiue.less`)
+- Zero-Vue SSR rendered via `@openrin/theme-sdk` Sync Micro-JSX + Pure Less (`src/styles/shiue.less`)
+
+## Development
+
+```bash
+bun install
+bun run check
+```

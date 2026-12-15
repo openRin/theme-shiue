@@ -1,4 +1,4 @@
-import { RinEmptyState, type TagDetailPageViewModel, type ThemePageProps } from "@rin/theme-sdk";
+import { RinEmptyState, type TagDetailPageViewModel, type ThemePageProps } from "@openrin/theme-sdk";
 import { PostCard } from "../components/PostCard.tsx";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 

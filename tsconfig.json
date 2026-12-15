@@ -8,7 +8,7 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "@rin/theme-sdk"
+    "jsxImportSource": "@openrin/theme-sdk"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

@@ -1,11 +1,11 @@
-import { LOCALE_LABELS } from "@rin/contracts/lite";
-import { buildLocalizedPath } from "@rin/i18n/routing";
+import { LOCALE_LABELS } from "@openrin/contracts/lite";
+import { buildLocalizedPath } from "@openrin/i18n/routing";
 import {
   type EntryPageSlots,
   type EntryPageViewModel,
   RawHtml,
   type ThemePageProps,
-} from "@rin/theme-sdk";
+} from "@openrin/theme-sdk";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 

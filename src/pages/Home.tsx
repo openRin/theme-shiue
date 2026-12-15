@@ -1,5 +1,5 @@
-import { buildLocalizedPath } from "@rin/i18n/routing";
-import { type HomePageViewModel, RinEmptyState, type ThemePageProps } from "@rin/theme-sdk";
+import { buildLocalizedPath } from "@openrin/i18n/routing";
+import { type HomePageViewModel, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
 import { PostCard } from "../components/PostCard.tsx";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";

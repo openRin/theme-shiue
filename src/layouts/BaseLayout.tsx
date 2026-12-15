@@ -1,4 +1,4 @@
-import { buildLocalizedPath } from "@rin/i18n/routing";
+import { buildLocalizedPath } from "@openrin/i18n/routing";
 import {
   cx,
   InlineScript,
@@ -7,7 +7,7 @@ import {
   type SsrNode,
   type ThemeRenderContext,
   type ThemeSiteViewModel,
-} from "@rin/theme-sdk";
+} from "@openrin/theme-sdk";
 import { getShiueLabels } from "../labels.ts";
 
 interface Props {

@@ -1,5 +1,5 @@
 {
-  "name": "@rin/theme-shiue",
+  "name": "@openrin/theme-shiue",
   "version": "1.0.0",
   "private": true,
   "sideEffects": false,
@@ -11,11 +11,20 @@
     "./meta": "./src/meta.ts",
     "./styles/shiue.less": "./src/styles/shiue.less"
   },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
   "peerDependencies": {
-    "@rin/contracts": "*",
-    "@rin/i18n": "*",
-    "@rin/theme-sdk": "*",
-    "@rin/ui": "*",
+    "@openrin/contracts": "^1.0.0",
+    "@openrin/i18n": "^1.0.0",
+    "@openrin/theme-sdk": "^1.0.0",
     "lucide": "^1.0.0"
+  },
+  "devDependencies": {
+    "@openrin/contracts": "^1.0.0",
+    "@openrin/i18n": "^1.0.0",
+    "@openrin/theme-sdk": "^1.0.0",
+    "lucide": "^1.0.0",
+    "typescript": "^5.8.3"
   }
 }

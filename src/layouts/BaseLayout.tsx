@@ -46,22 +46,14 @@ const BODY_ENHANCE_SCRIPT = `(() => {
     root.dataset.colorPreference = valid;
     root.dataset.colorMode = dark ? "dark" : "light";
     root.classList.toggle("dark", dark);
-    document.querySelectorAll("button[data-shiue-mode]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.shiueMode === valid));
-    });
   };
   let saved = "auto";
   try { saved = localStorage.getItem("rin-theme-mode") || "auto"; } catch {}
   applyMode(saved);
-  document.querySelectorAll("button[data-shiue-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.shiueMode || "auto";
-      applyMode(mode);
-      try { localStorage.setItem("rin-theme-mode", mode); } catch {}
-    });
-  });
   media.addEventListener("change", () => {
-    if (root.dataset.colorPreference === "auto") applyMode("auto");
+    let pref = root.dataset.colorPreference || "auto";
+    try { pref = localStorage.getItem("rin-theme-mode") || "auto"; } catch {}
+    if (pref === "auto") applyMode("auto");
   });
   window.addEventListener("storage", (ev) => {
     if (ev.key === "rin-theme-mode" || ev.key === null) {
@@ -420,22 +412,6 @@ export function BaseLayout({
               </div>
             ) : null}
           </div>
-
-          <fieldset
-            class="shiue-color-modes"
-            data-shiue-appearance
-            aria-label={labels.appearanceGroup}
-          >
-            <button type="button" data-shiue-mode="light" aria-pressed="false">
-              {labels.light}
-            </button>
-            <button type="button" data-shiue-mode="auto" aria-pressed="true">
-              {labels.system}
-            </button>
-            <button type="button" data-shiue-mode="dark" aria-pressed="false">
-              {labels.dark}
-            </button>
-          </fieldset>
         </footer>
 
         <InlineScript code={BODY_ENHANCE_SCRIPT} />

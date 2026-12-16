@@ -1096,7 +1096,7 @@ h1.shiue-page-heading {
   color: var(--shiue-accent-text);
 }
 
-/* Footer & 3-Mode Color Switcher */
+/* Footer */
 .shiue-footer {
   position: relative;
   display: flex;
@@ -1138,40 +1138,6 @@ h1.shiue-page-heading {
   display: inline-block;
   vertical-align: middle;
   max-height: 18px;
-}
-
-.shiue-color-modes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  white-space: nowrap;
-  font-size: 13px;
-}
-.shiue-color-modes button {
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 0;
-  background: transparent;
-  color: var(--shiue-text-soft);
-  border-radius: var(--shiue-radius-control);
-  cursor: pointer;
-  transition:
-    transform 280ms var(--shiue-ease-spring),
-    color var(--shiue-motion-fast),
-    background-color var(--shiue-motion-fast);
-}
-.shiue-color-modes button:hover {
-  color: var(--shiue-text);
-  background: var(--shiue-surface-muted);
-}
-.shiue-color-modes button:active {
-  transform: scale(0.96);
-}
-.shiue-color-modes button[aria-pressed="true"],
-.shiue-color-modes button[aria-pressed="true"]:hover {
-  color: var(--shiue-nav-active-text);
-  background: var(--shiue-nav-active-fill);
-  font-weight: 700;
 }
 
 /* Editorial Alignment for Shared Components & Islands inside Shiue */
@@ -1563,11 +1529,6 @@ html.theme-shiue .rin-friend-apply input {
     gap: 8px 20px;
     font-size: 12px;
   }
-  .shiue-color-modes {
-    flex-basis: 100%;
-    justify-content: center;
-    margin-top: 8px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1590,7 +1551,6 @@ html.theme-shiue .rin-friend-apply input {
   .shiue-friend-card:hover,
   .shiue-term-list > a:hover,
   .shiue-pill-button:active,
-  .shiue-color-modes button:active,
   .shiue-nav a:active,
   .shiue-term-list > a:active {
     transform: none;
@@ -1628,16 +1588,10 @@ html.theme-shiue .rin-friend-apply input {
   .rin-search-form {
     border: 1px solid ButtonText;
   }
-  .shiue-nav [aria-current="page"],
-  .shiue-color-modes [aria-pressed="true"] {
+  .shiue-nav [aria-current="page"] {
     color: HighlightText;
     background: Highlight;
   }
-}
-
-.shiue-color-modes {
-  border: 0;
-  margin: 0;
 }
 
 .shiue-moment-media {

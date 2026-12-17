@@ -29,6 +29,10 @@ export function Entry({
     /^https?:\/\//.test(site.themeSettings.articleLicenseUrl.trim())
       ? site.themeSettings.articleLicenseUrl.trim()
       : "https://creativecommons.org/licenses/by-nc-sa/4.0/";
+  const minTocDepth = entry.toc.reduce(
+    (min, item) => Math.min(min, item.depth),
+    Number.POSITIVE_INFINITY,
+  );
 
   return (
     <BaseLayout
@@ -107,7 +111,9 @@ export function Entry({
                 <nav aria-label={labels.tocLabel}>
                   <ul class="shiue-toc-list">
                     {entry.toc.map((item) => (
-                      <li style={`padding-left: ${(item.depth - 1) * 12}px`}>
+                      <li
+                        style={`padding-left: ${Math.min(Math.max(0, item.depth - minTocDepth), 3) * 14}px`}
+                      >
                         <a href={`#${item.id}`}>{item.text}</a>
                       </li>
                     ))}
@@ -143,7 +149,9 @@ export function Entry({
               <nav aria-label={labels.tocLabel}>
                 <ul class="shiue-toc-list">
                   {entry.toc.map((item) => (
-                    <li style={`padding-left: ${(item.depth - 1) * 10}px`}>
+                    <li
+                      style={`padding-left: ${Math.min(Math.max(0, item.depth - minTocDepth), 3) * 12}px`}
+                    >
                       <a href={`#${item.id}`}>{item.text}</a>
                     </li>
                   ))}

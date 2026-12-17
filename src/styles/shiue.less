@@ -706,8 +706,9 @@ h1.shiue-page-heading {
   display: block;
   padding: 4px 8px;
   border-radius: 10px;
+  line-height: 1.5;
   color: var(--shiue-muted);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   transition:
     color 160ms,
     background-color 160ms;
@@ -717,6 +718,7 @@ h1.shiue-page-heading {
 }
 .shiue-toc-list a:hover {
   color: var(--shiue-text);
+  background: var(--shiue-surface-muted);
 }
 .shiue-toc-list a[aria-current="location"] {
   color: var(--shiue-accent-text);
@@ -1187,7 +1189,8 @@ html.theme-shiue [data-rin-comment-item] > article {
   background: transparent;
   padding: 24px 0;
 }
-html.theme-shiue [data-rin-comment-avatar] {
+html.theme-shiue [data-rin-comment-avatar],
+html.theme-shiue [data-rin-comment-item] .rin-avatar {
   display: none;
 }
 html.theme-shiue [data-rin-comment-body] {
@@ -1336,31 +1339,52 @@ html.theme-shiue .rin-friend-apply input {
   .shiue-desktop-toc {
     display: block;
     position: absolute;
-    left: calc(100% + 40px);
+    left: calc(100% + 32px);
     top: 0;
-    width: 180px;
+    width: clamp(204px, calc((100vw - var(--shiue-reading-max)) / 2 - 56px), 280px);
     height: 100%;
     font-size: 13px;
   }
   .shiue-toc-panel {
     position: sticky;
     top: 104px;
-    padding: 8px 16px;
+    padding: 8px 0;
   }
   .shiue-toc-panel > p {
-    padding-bottom: 8px;
+    padding: 0 8px 8px;
     font-size: 13px;
     font-weight: 600;
     color: var(--shiue-text);
   }
   .shiue-desktop-toc .shiue-toc-list {
     max-height: calc(100vh - 172px);
+    padding-right: 6px;
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
+    scrollbar-color: var(--shiue-border) transparent;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar {
+    width: 4px;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar-thumb {
+    background: var(--shiue-border);
+    border-radius: 999px;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar-thumb:hover {
+    background: var(--shiue-border-hover);
   }
   .shiue-mobile-toc {
     display: none;
+  }
+}
+
+@media (min-width: 1520px) {
+  .shiue-desktop-toc {
+    left: calc(100% + 40px);
   }
 }
 

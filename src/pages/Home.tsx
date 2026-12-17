@@ -9,8 +9,8 @@ export function Home({ model, slots, render }: ThemePageProps<HomePageViewModel>
   const labels = getShiueLabels(site.locale);
   const enableMasonry = site.themeSettings.enableMasonry !== false;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const baseHomeHref = buildLocalizedPath("/", site.locale, site.defaultLocale);
-  const pageUrl = (p: number) => (p === 1 ? baseHomeHref : `${baseHomeHref}?page=${p}`);
+  const pageUrl = (p: number) =>
+    buildLocalizedPath(p === 1 ? "/" : `/page/${p}`, site.locale, site.defaultLocale);
   const pageNumbers = Array.from({ length: totalPages }, (_, idx) => idx + 1);
 
   return (

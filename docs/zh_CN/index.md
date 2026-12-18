@@ -6,7 +6,7 @@
 
 ```text
 theme-shiue/
-├── rin-plugin.json
+├── rin.plugin.json
 ├── package.json
 ├── README.md
 ├── docs/
@@ -49,7 +49,7 @@ theme-shiue/
 
 ## 清单、元数据与主题设置 Schema
 
-### `rin-plugin.json`
+### `rin.plugin.json`
 
 | 字段 | 值 |
 | --- | --- |

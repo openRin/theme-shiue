@@ -6,7 +6,7 @@
 
 ```text
 theme-shiue/
-├── rin-plugin.json
+├── rin.plugin.json
 ├── package.json
 ├── README.md
 ├── docs/
@@ -49,7 +49,7 @@ theme-shiue/
 
 ## Manifest, Metadata & Theme Settings Schema
 
-### `rin-plugin.json`
+### `rin.plugin.json`
 
 | Field | Value |
 | --- | --- |

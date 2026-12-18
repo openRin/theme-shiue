@@ -156,3 +156,35 @@ export interface FriendsPageSlots extends ThemeBaseSlots {
 export interface SearchPageSlots extends ThemeBaseSlots {
   searchIsland?: SsrNode;
 }
+
+export type BlogThemeHostI18nKey =
+  | "entry.pinned"
+  | "entry.readingTime"
+  | "entry.untranslatedNotice"
+  | "entry.publishedOn"
+  | "entry.updatedOn"
+  | "entry.aiSummaryTitle"
+  | "entry.emptyPosts"
+  | "archive.title"
+  | "archive.subtitle"
+  | "archive.empty"
+  | "archive.postCount"
+  | "tags.title"
+  | "tags.subtitle"
+  | "tags.empty"
+  | "tags.detailTitle"
+  | "tags.emptyDetail"
+  | "moments.title"
+  | "moments.subtitle"
+  | "moments.empty"
+  | "friends.title"
+  | "friends.subtitle"
+  | "friends.empty"
+  | "friends.unreachable"
+  | "friends.applyTitle"
+  | "search.title"
+  | "search.subtitle";
+
+declare module "@openrin/i18n" {
+  interface I18nKeyRegistry extends Record<BlogThemeHostI18nKey, true> {}
+}

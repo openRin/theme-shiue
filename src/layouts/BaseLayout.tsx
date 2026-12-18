@@ -371,7 +371,12 @@ export function BaseLayout({
 
             <nav id="shiue-site-nav" class="shiue-nav" aria-label="Main navigation">
               {site.navItems.map((item) => (
-                <a href={item.href} aria-current={item.active ? "page" : undefined}>
+                <a
+                  href={item.href}
+                  aria-current={item.active ? "page" : undefined}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                >
                   {item.label}
                 </a>
               ))}

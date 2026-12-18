@@ -118,6 +118,10 @@ export function Entry({
               </details>
             ) : null}
 
+            {slots.beforeContent ? (
+              <div class="shiue-before-content">{slots.beforeContent}</div>
+            ) : null}
+
             <div class="rin-prose shiue-prose">
               <RawHtml html={entry.renderedHtml} />
             </div>

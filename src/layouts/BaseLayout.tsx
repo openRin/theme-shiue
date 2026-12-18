@@ -12,9 +12,18 @@ import { ShiueHeader } from "../components/ShiueHeader.tsx";
 import { BODY_ENHANCE_SCRIPT } from "../components/ShiueThemeScript.ts";
 import { getShiueLabels } from "../labels.ts";
 
+type ShiueRenderContext = ThemeRenderContext & {
+  pageBanner?: SsrNode;
+  pageBeforeMain?: SsrNode;
+  pageSidebarLeft?: SsrNode;
+  pageSidebarRight?: SsrNode;
+  pageAfterMain?: SsrNode;
+  footerExtra?: SsrNode;
+};
+
 interface Props {
   site: ThemeSiteViewModel;
-  render: ThemeRenderContext;
+  render: ShiueRenderContext;
   headerActions?: SsrNode;
   title?: string;
   description?: string;
@@ -42,6 +51,23 @@ export function BaseLayout({
   const labels = getShiueLabels(site.locale);
   const rssHref = buildLocalizedPath("/rss.xml", site.locale, site.defaultLocale);
   const homeHref = buildLocalizedPath("/", site.locale, site.defaultLocale);
+  const hasSidebarLeft = Boolean(render.pageSidebarLeft);
+  const hasSidebarRight = Boolean(render.pageSidebarRight);
+  const hasSidebars = hasSidebarLeft || hasSidebarRight;
+  const mainBody: SsrNode =
+    render.pageBeforeMain || render.pageAfterMain ? (
+      <>
+        {render.pageBeforeMain ? (
+          <div class="rin-slot-before-main">{render.pageBeforeMain}</div>
+        ) : null}
+        {children}
+        {render.pageAfterMain ? (
+          <div class="rin-slot-after-main">{render.pageAfterMain}</div>
+        ) : null}
+      </>
+    ) : (
+      (children ?? null)
+    );
 
   return (
     <html
@@ -73,11 +99,43 @@ export function BaseLayout({
           headerActions={headerActions}
         />
 
-        <main id="main" class={cx("shiue-main", isFeed && "shiue-main--feed")} tabindex={-1}>
-          {children}
+        {render.pageBanner ? (
+          <div class="rin-slot-banner shiue-slot-banner">{render.pageBanner}</div>
+        ) : null}
+
+        <main
+          id="main"
+          class={cx(
+            "shiue-main",
+            isFeed && "shiue-main--feed",
+            hasSidebars && "shiue-main--slotted",
+          )}
+          tabindex={-1}
+        >
+          {hasSidebars ? (
+            <div
+              class="rin-slot-layout shiue-slot-layout"
+              data-has-left={hasSidebarLeft ? "true" : undefined}
+              data-has-right={hasSidebarRight ? "true" : undefined}
+            >
+              {hasSidebarLeft ? (
+                <aside class="rin-slot-sidebar rin-slot-sidebar--left">
+                  {render.pageSidebarLeft}
+                </aside>
+              ) : null}
+              <div class="rin-slot-main">{mainBody}</div>
+              {hasSidebarRight ? (
+                <aside class="rin-slot-sidebar rin-slot-sidebar--right">
+                  {render.pageSidebarRight}
+                </aside>
+              ) : null}
+            </div>
+          ) : (
+            mainBody
+          )}
         </main>
 
-        <ShiueFooter site={site} rssHref={rssHref} />
+        <ShiueFooter site={site} rssHref={rssHref} footerExtra={render.footerExtra} />
 
         <InlineScript code={BODY_ENHANCE_SCRIPT} />
         {render.bodyEndAssets}

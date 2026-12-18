@@ -1,11 +1,12 @@
-import { RawHtml, type ThemeSiteViewModel } from "@openrin/theme-sdk";
+import { RawHtml, type SsrNode, type ThemeSiteViewModel } from "@openrin/theme-sdk";
 
 interface Props {
   site: ThemeSiteViewModel;
   rssHref: string;
+  footerExtra?: SsrNode;
 }
 
-export function ShiueFooter({ site, rssHref }: Props) {
+export function ShiueFooter({ site, rssHref, footerExtra }: Props) {
   const footerSince =
     typeof site.themeSettings.footerSince === "string" && site.themeSettings.footerSince.trim()
       ? site.themeSettings.footerSince.trim()
@@ -40,6 +41,7 @@ export function ShiueFooter({ site, rssHref }: Props) {
             <RawHtml html={site.footerHtml} />
           </div>
         ) : null}
+        {footerExtra ? <div class="rin-slot-footer-extra">{footerExtra}</div> : null}
       </div>
     </footer>
   );

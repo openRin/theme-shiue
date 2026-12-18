@@ -1,0 +1,118 @@
+# Shiue 瀑布流主题
+
+`shiue`（包名 `@openrin/theme-shiue`，仓库 `openRin/theme-shiue`）是 OpenRin 官方独立维护的极简瀑布流博客主题，灵感源自 `OXeu/shiue`。它基于 `@openrin/theme-sdk` Sync Micro-JSX 与纯 Less 样式构建，核心特色包括极简吸顶胶囊导航栏、自带 FLIP 位移动画与 `ResizeObserver` 自适应列数的 Peace 风格 Masonry 瀑布流卡片、玫红色（`#d61c59`）阅读排版与文章底部知识共享许可声明。
+
+## 架构与目录结构
+
+```text
+theme-shiue/
+├── rin-plugin.json
+├── package.json
+├── README.md
+├── docs/
+│   ├── zh_CN/index.md
+│   └── en_US/index.md
+└── src/
+    ├── index.ts                 # defineTheme 入口：注册 Layout、9 个页面与 shiue 样式
+    ├── meta.ts                  # 轻量元数据（不含 builtInThemeToggle，复用宿主顶栏切换器）
+    ├── settings.ts              # 8 项主题可配置项 Schema
+    ├── labels.ts                # 主题内置多语言标签（菜单、目录、许可协议文案等）
+    ├── types.ts                 # 页面 ViewModel 与插槽类型
+    ├── layouts/
+    │   └── BaseLayout.tsx       # HTML 壳层、吸顶导航、瀑布流排版引擎与 TOC 滚动高亮脚本
+    ├── components/
+    │   └── PostCard.tsx         # 瀑布流文章卡片（封面、摘要、日期与标签）
+    ├── pages/
+    │   ├── Home.tsx             # 瀑布流文章首页（[data-shiue-masonry]）与数字分页
+    │   ├── Entry.tsx            # 双栏阅读布局、AI 摘要、桌面/移动目录与底部协议卡片
+    │   ├── Archive.tsx          # 归档页
+    │   ├── Tags.tsx             # 标签页
+    │   ├── TagDetail.tsx        # 标签详情页
+    │   ├── Moments.tsx          # 随笔页
+    │   ├── Friends.tsx          # 友链页
+    │   ├── Search.tsx           # 搜索页
+    │   └── NotFound.tsx         # 404 页面
+    └── styles/
+        └── shiue.less           # 主题全量 Less 样式与亮暗色 CSS Variables
+```
+
+### 原生 Masonry 瀑布流与交互实现（`BaseLayout.tsx`）
+
+`BaseLayout.tsx` 内联零框架原生脚本，驱动以下交互能力：
+
+- **自适应瀑布流排版引擎（`[data-shiue-masonry]`）**：
+  - 读取容器计算样式中的 `gap`、`--shiue-card-min`（默认 `260px`）与 `--shiue-columns-max`（默认 `4`，可由 `maxColumns` 覆盖），动态计算列数 `cols` 与卡片宽度，每次将卡片放入当前最短列。
+  - 结合 `ResizeObserver` 与 `MutationObserver` 响应图片加载与窗口尺寸变化；当卡片坐标发生移动且用户未开启 `prefers-reduced-motion` 时，使用 Web Animations API（`card.animate`，260ms `cubic-bezier(0.22, 1, 0.36, 1)`）执行平滑 FLIP 位移动画。
+- **暗黑模式同步**：未设置 `builtInThemeToggle`，因此直接复用 `@openrin/web-host` 在 `headerActions` 中提供的主题切换按钮；脚本同步监听 `localStorage`（`rin-theme-mode`）、`prefers-color-scheme` 以及 `html.class` 的 `MutationObserver`，实时保持 `data-color-mode` 一致。
+- **无障碍移动导航**：小屏下（`<= 600px`）使用 `inert`、`aria-hidden`、`aria-expanded`、`Escape` 键与焦点回归管理抽屉导航。
+- **桌面 TOC 高亮**：使用 `IntersectionObserver` 为当前可见章节链接标记 `aria-current="location"`。
+
+## 清单、元数据与主题设置 Schema
+
+### `rin-plugin.json`
+
+| 字段 | 值 |
+| --- | --- |
+| `manifestVersion` | `2` |
+| `id` | `shiue` |
+| `kind` | `theme` |
+| `name` | `Shiue` |
+| `version` | `1.0.0` |
+| `author` | `Xeu / Rin` |
+| `entry` | `src/index.ts` |
+| `meta` | `src/meta.ts` |
+| `styles` | `src/styles/shiue.less` |
+
+### 主题设置 Schema（`src/settings.ts`）
+
+| 键名（`key`） | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `accentColor` | `color` | `#d61c59` | 玫红强调色，注入 `--shiue-accent-text`，作用于链接、活跃 TOC 与许可链接。 |
+| `maxColumns` | `select` | `"4"` | 瀑布流最大列数，可选 `"2"` / `"3"` / `"4"`，注入 `--shiue-columns-max`。 |
+| `enableMasonry` | `boolean` | `true` | 是否在首页启用瀑布流布局（关闭时移除 `data-shiue-masonry` 回退为普通网格）。 |
+| `showCoverInList` | `boolean` | `true` | 是否在首页文章卡片中显示封面图。 |
+| `showCoverInEntry` | `boolean` | `true` | 是否在文章详情页显示封面图。 |
+| `footerSince` | `text` | `"2020"` | 页脚版权起始年份（若与当年不同则渲染为 `2020–YYYY`）。 |
+| `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | 文章页底部展示的版权许可名称（仅 `type === "post"` 显示）。 |
+| `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | 许可协议链接（自动校验 `https?://` 前缀）。 |
+
+## SSR 插槽与宿主集成
+
+- `render.headAssets` / `render.headExtra`：挂载主题 CSS 与插件 `<head>` 扩展（如 `analytics-insights` Meta Beacon）；当文章包含数学公式（`hasMath`）时自动按需引入 KaTeX CSS。
+- `slots.headerActions`：渲染在 `.shiue-header-right` 导航栏右侧（含宿主主题模式切换器与多语言切换器）。
+- `slots.entryMeta`：渲染在文章详情页 `.shiue-article-meta` 元信息行末尾（接入 `analytics` PV/UV 计数器）。
+- `slots.afterContent`：渲染在文章主体下方 `.shiue-after-content`（接入 `comments` 评论区）。
+- `render.bodyEndAssets` / `render.bodyEndExtra`：加载客户端增强脚本与插件 Island。
+
+## 数据库表与迁移
+
+无独立数据库表或迁移。
+
+## 安装、配置与本地开发
+
+### 方式一：通过 `rin.config.ts` 引入
+
+```ts
+// rin.config.ts
+export default {
+  plugins: [
+    // ...内置插件
+    "openRin/theme-shiue#main",
+  ],
+};
+```
+
+### 方式二：通过环境变量 `RIN_PLUGINS`（适合 Cloudflare Workers CI/CD）
+
+```bash
+RIN_PLUGINS="openRin/theme-shiue#main"
+```
+
+执行 `bun run build`（或触发自动部署）后，进入管理后台「设置 -> 主题」选择 **Shiue** 并按需调整列数、强调色与版权许可设置。
+
+### 本地开发与校验
+
+```bash
+bun install
+bun run check
+```

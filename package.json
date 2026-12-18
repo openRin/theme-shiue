@@ -15,15 +15,15 @@
     "check": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@openrin/contracts": "^1.0.1-alpha21",
-    "@openrin/i18n": "^1.0.1-alpha21",
-    "@openrin/theme-sdk": "^1.0.1-alpha21",
+    "@openrin/contracts": "^1.0.1-alpha26",
+    "@openrin/i18n": "^1.0.1-alpha26",
+    "@openrin/theme-sdk": "^1.0.1-alpha26",
     "lucide": "^1.0.0"
   },
   "devDependencies": {
-    "@openrin/contracts": "1.0.1-alpha21",
-    "@openrin/i18n": "1.0.1-alpha21",
-    "@openrin/theme-sdk": "1.0.1-alpha21",
+    "@openrin/contracts": "1.0.1-alpha26",
+    "@openrin/i18n": "1.0.1-alpha26",
+    "@openrin/theme-sdk": "1.0.1-alpha26",
     "lucide": "^1.0.0",
     "typescript": "^5.8.3"
   }

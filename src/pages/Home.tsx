@@ -1,5 +1,4 @@
-import { buildLocalizedPath } from "@openrin/i18n/routing";
-import { RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
+import { buildPaginationHref, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
 import type { HomePageViewModel } from "../types.ts";
 import { PostCard } from "../components/PostCard.tsx";
 import { getShiueLabels } from "../labels.ts";
@@ -10,8 +9,6 @@ export function Home({ model, slots, render }: ThemePageProps<HomePageViewModel>
   const labels = getShiueLabels(site.locale);
   const enableMasonry = site.themeSettings.enableMasonry !== false;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const pageUrl = (p: number) =>
-    buildLocalizedPath(p === 1 ? "/" : `/page/${p}`, site.locale, site.defaultLocale);
   const pageNumbers = Array.from({ length: totalPages }, (_, idx) => idx + 1);
 
   return (
@@ -46,7 +43,7 @@ export function Home({ model, slots, render }: ThemePageProps<HomePageViewModel>
           {totalPages > 1 ? (
             <nav class="shiue-pagination" aria-label="Pagination">
               {page > 1 ? (
-                <a class="shiue-pagination-step" href={pageUrl(page - 1)} rel="prev">
+                <a class="shiue-pagination-step" href={buildPaginationHref(page - 1, site)} rel="prev">
                   ← {site.t("entry.prevPage")}
                 </a>
               ) : (
@@ -63,7 +60,7 @@ export function Home({ model, slots, render }: ThemePageProps<HomePageViewModel>
                         {num}
                       </span>
                     ) : (
-                      <a class="shiue-page-number" href={pageUrl(num)}>
+                      <a class="shiue-page-number" href={buildPaginationHref(num, site)}>
                         {num}
                       </a>
                     )}
@@ -72,7 +69,7 @@ export function Home({ model, slots, render }: ThemePageProps<HomePageViewModel>
               </ol>
 
               {page < totalPages ? (
-                <a class="shiue-pagination-step" href={pageUrl(page + 1)} rel="next">
+                <a class="shiue-pagination-step" href={buildPaginationHref(page + 1, site)} rel="next">
                   {site.t("entry.nextPage")} →
                 </a>
               ) : (

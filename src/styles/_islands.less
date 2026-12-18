@@ -38,6 +38,9 @@ html.theme-shiue [data-rin-static-comments] {
   margin: 0 0 32px;
   display: block;
 }
+html.theme-shiue [data-rin-comment-item] {
+  list-style: none;
+}
 html.theme-shiue [data-rin-comment-item] > article {
   border: 0;
   border-bottom: 1px solid var(--shiue-border);
@@ -71,9 +74,17 @@ html.theme-shiue [data-rin-comment-reply-btn] svg {
   display: none;
 }
 html.theme-shiue [data-rin-comment-replies] {
+  list-style: none;
   margin: 18px 0 0;
-  padding-left: clamp(12px, 3vw, 24px);
+  padding: 0 0 0 clamp(12px, 3vw, 24px);
+  background: transparent;
+  border-radius: 0;
+  border-top: 0;
   border-left: 1px solid var(--shiue-border);
+}
+html.theme-shiue .rin-comment-reply-item + .rin-comment-reply-item {
+  padding-top: 0;
+  border-top: 0;
 }
 html.theme-shiue [data-rin-comment-replies] [data-rin-comment-item] > article {
   padding-block: 16px;

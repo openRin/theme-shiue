@@ -1,6 +1,6 @@
 # Shiue Theme
 
-`shiue` (`@openrin/theme-shiue`, repo `openRin/theme-shiue`) is an official standalone minimalist waterfall theme for Rin, inspired by `OXeu/shiue`. Built with `@openrin/theme-sdk` Sync Micro-JSX and pure Less, it pairs a sticky pill header with a Peace-style Masonry waterfall feed (complete with `ResizeObserver` layout and FLIP animations), rose-pink (`#d61c59`) typography, and per-post license footers.
+`shiue` (`@openrin/theme-shiue`, repo `openRin/theme-shiue`) is an official standalone minimalist waterfall theme for Rin, inspired by `OXeu/shiue`. Built with `@openrin/theme-sdk` Sync Micro-JSX and pure Less, it pairs a sticky pill header with an adaptive Masonry waterfall feed (complete with `ResizeObserver` layout and FLIP animations), rose-pink (`#d61c59`) typography, and per-post license footers.
 
 ## Architecture & Directory Layout
 

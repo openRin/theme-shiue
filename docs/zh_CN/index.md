@@ -1,6 +1,6 @@
 # Shiue 瀑布流主题
 
-`shiue`（包名 `@openrin/theme-shiue`，仓库 `openRin/theme-shiue`）是 OpenRin 官方独立维护的极简瀑布流博客主题，灵感源自 `OXeu/shiue`。它基于 `@openrin/theme-sdk` Sync Micro-JSX 与纯 Less 样式构建，核心特色包括极简吸顶胶囊导航栏、自带 FLIP 位移动画与 `ResizeObserver` 自适应列数的 Peace 风格 Masonry 瀑布流卡片、玫红色（`#d61c59`）阅读排版与文章底部知识共享许可声明。
+`shiue`（包名 `@openrin/theme-shiue`，仓库 `openRin/theme-shiue`）是 OpenRin 官方独立维护的极简瀑布流博客主题，灵感源自 `OXeu/shiue`。它基于 `@openrin/theme-sdk` Sync Micro-JSX 与纯 Less 样式构建，核心特色包括极简吸顶胶囊导航栏、自带 FLIP 位移动画与 `ResizeObserver` 自适应列数的 Masonry 瀑布流卡片、玫红色（`#d61c59`）阅读排版与文章底部知识共享许可声明。
 
 ## 架构与目录结构
 

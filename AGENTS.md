@@ -1,6 +1,6 @@
 # AGENTS.md — `@openrin/theme-shiue`
 
-Official standalone editorial theme plugin (`rin.plugin.json`, `manifestVersion: 2`, `kind: "theme"`, id `shiue`) for OpenRin apps: minimalist sticky pill header, Peace-style Masonry waterfall cards, rose-pink reading typography, and light/dark appearance switching.
+Official standalone editorial theme plugin (`rin.plugin.json`, `manifestVersion: 2`, `kind: "theme"`, id `shiue`) for OpenRin apps: minimalist sticky pill header, adaptive Masonry waterfall cards, rose-pink reading typography, and light/dark appearance switching.
 
 ## Commands & Layout
 

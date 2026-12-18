@@ -144,11 +144,28 @@
     transform: none;
     pointer-events: auto;
   }
-  .shiue-header.is-menu-ready .shiue-nav a {
+  .shiue-nav .rin-nav-label-sr {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    border: 0;
+  }
+  .shiue-header.is-menu-ready .shiue-nav a,
+  .shiue-header.is-menu-ready .shiue-nav a.shiue-nav-link--icon-only {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 44px;
     padding: 10px 16px;
+  }
+  .shiue-header.is-menu-ready .shiue-nav a[data-rin-tooltip]::after {
+    display: none;
   }
   .shiue-header.is-menu-ready .shiue-nav a:focus-visible {
     outline-offset: -4px;

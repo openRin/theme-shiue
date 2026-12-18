@@ -1,5 +1,12 @@
-import type { SsrNode, ThemeSiteViewModel } from "@openrin/theme-sdk";
+import { RawHtml, type SsrNode, type ThemeNavItem, type ThemeSiteViewModel } from "@openrin/theme-sdk";
 import type { ShiueLabels } from "../labels.ts";
+
+type ShiueNavItem = ThemeNavItem & {
+  readonly iconSvg?: string;
+  readonly iconUrl?: string;
+  readonly iconOnly?: boolean;
+  readonly tooltip?: string;
+};
 
 interface Props {
   site: ThemeSiteViewModel;
@@ -9,6 +16,8 @@ interface Props {
 }
 
 export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
+  const navItems: readonly ShiueNavItem[] = site.navItems;
+
   return (
     <header class="shiue-header">
       <a class="shiue-site-name" href={homeHref}>
@@ -30,16 +39,34 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
         </button>
 
         <nav id="shiue-site-nav" class="shiue-nav" aria-label="Main navigation">
-          {site.navItems.map((item) => (
-            <a
-              href={item.href}
-              aria-current={item.active ? "page" : undefined}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const hasIcon = Boolean(item.iconSvg || item.iconUrl);
+            const iconOnly = Boolean(item.iconOnly && hasIcon);
+            const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
+            return (
+              <a
+                href={item.href}
+                class={iconOnly ? "shiue-nav-link--icon-only" : undefined}
+                aria-current={item.active ? "page" : undefined}
+                aria-label={iconOnly ? item.label : undefined}
+                title={tooltip}
+                data-rin-tooltip={tooltip}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                {hasIcon ? (
+                  <span class="rin-nav-icon" aria-hidden="true">
+                    {item.iconSvg ? (
+                      <RawHtml html={item.iconSvg} />
+                    ) : (
+                      <img src={item.iconUrl} alt="" decoding="async" />
+                    )}
+                  </span>
+                ) : null}
+                {iconOnly ? <span class="rin-nav-label-sr">{item.label}</span> : item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {headerActions}

@@ -17,7 +17,13 @@ export function ShiueFooter({ site, rssHref, footerExtra }: Props) {
   return (
     <footer class="shiue-footer">
       <div class="shiue-footer-meta">
-        <p>
+        {site.footerHtml ? (
+          <div class="shiue-footer-custom">
+            <RawHtml html={site.footerHtml} />
+          </div>
+        ) : null}
+        {footerExtra ? <div class="rin-slot-footer-extra">{footerExtra}</div> : null}
+        <p class="shiue-footer-copyright">
           © {yearRange} {site.siteName}
           <span class="shiue-footer-dot" aria-hidden="true">
             ·
@@ -36,12 +42,6 @@ export function ShiueFooter({ site, rssHref, footerExtra }: Props) {
             </>
           ) : null}
         </p>
-        {site.footerHtml ? (
-          <div class="shiue-footer-custom">
-            <RawHtml html={site.footerHtml} />
-          </div>
-        ) : null}
-        {footerExtra ? <div class="rin-slot-footer-extra">{footerExtra}</div> : null}
       </div>
     </footer>
   );

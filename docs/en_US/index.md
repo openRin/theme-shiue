@@ -81,15 +81,18 @@ theme-shiue/
 | `showCoverInList` | `boolean` | `true` | Show cover images on home feed cards. |
 | `showCoverInEntry` | `boolean` | `false` | Show cover image on entry detail pages. |
 | `footerSince` | `text` | `"2020"` | Copyright start year rendered in the footer (`YYYY` or `footerSince–YYYY`). |
-| `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | License label shown in post footers (`type === "post"` only). |
+| `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | License label shown in post footers (`type === "post"` only; automatically hidden when a plugin populates `slots.afterProse`, e.g. `openRin/plugin-entry-notice`). |
 | `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | License URL (validated against `^https?://`). |
 
 ## SSR Slots & Host Integration
 
 - `render.headAssets` / `render.headExtra`: Stylesheets and plugin `<head>` slots (such as `analytics-insights` meta beacons); automatically loads KaTeX CSS when `hasMath` is true.
-- `slots.headerActions`: Rendered inside `.shiue-header-right` (host theme toggle, locale switcher, and plugin controls).
+- `slots.headerActions`: Rendered inside `.shiue-header-right` (host theme toggle, locale switcher, and plugin controls). Navigation links in `.shiue-nav` support `iconSvg` / `iconUrl`, desktop `iconOnly` (always visible in the mobile drawer), and `data-rin-tooltip` hover bubbles.
 - `slots.entryMeta`: Rendered in `.shiue-article-meta` (connects `analytics` PV/UV counters).
+- `slots.beforeContent`: Rendered above the article prose inside `.shiue-before-content`.
+- `slots.afterProse`: Rendered right after the article prose inside `<article>` (`.shiue-after-prose`), replacing the built-in `articleLicense` footer when present to avoid duplicate copyright notices.
 - `slots.afterContent`: Rendered below the article in `.shiue-after-content` (connects `comments`).
+- `render.footerExtra` & `site.footerHtml`: Rendered above the copyright / RSS / Admin row inside `.shiue-footer-meta`.
 - `render.bodyEndAssets` / `render.bodyEndExtra`: Client enhancer and plugin island scripts.
 
 ## Database Tables & Migrations

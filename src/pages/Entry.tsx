@@ -29,6 +29,11 @@ export function Entry({
     (min, item) => Math.min(min, item.depth),
     Number.POSITIVE_INFINITY,
   );
+  const hasAfterProse =
+    slots.afterProse != null &&
+    slots.afterProse !== false &&
+    slots.afterProse !== "" &&
+    (!Array.isArray(slots.afterProse) || slots.afterProse.length > 0);
 
   return (
     <BaseLayout
@@ -126,7 +131,9 @@ export function Entry({
               <RawHtml html={entry.renderedHtml} />
             </div>
 
-            {entry.type === "post" ? (
+            {hasAfterProse ? (
+              <div class="shiue-after-prose">{slots.afterProse}</div>
+            ) : entry.type === "post" ? (
               <footer class="shiue-article-footer">
                 <p>
                   {labels.licenseBefore}

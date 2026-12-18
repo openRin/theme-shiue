@@ -8,6 +8,23 @@ export interface TagDTO {
   count?: number;
 }
 
+export interface CategorySummaryDTO {
+  id: number;
+  slug: string;
+  name: string;
+}
+
+export interface CategoryDTO {
+  id: number;
+  slug: string;
+  name: string;
+  description: string;
+  parentId: number | null;
+  sortOrder: number;
+  postCount: number;
+  children?: CategoryDTO[];
+}
+
 export interface AuthorSummaryDTO {
   id: number;
   username: string;
@@ -27,6 +44,7 @@ export interface EntrySummaryDTO {
   updatedAt: string;
   author: AuthorSummaryDTO;
   tags: TagDTO[];
+  category?: CategorySummaryDTO | null;
   locale: SupportedLocale;
   requestedLocale: SupportedLocale;
   isFallbackLocale: boolean;
@@ -35,6 +53,8 @@ export interface EntrySummaryDTO {
   summary: string;
   aiSummary: string | null;
   readingTimeMinutes: number;
+  isProtected?: boolean;
+  passwordHint?: string | null;
 }
 
 export interface EntryDetailDTO extends EntrySummaryDTO {
@@ -126,6 +146,23 @@ export interface TagDetailPageViewModel {
   tagName: string;
   tagSlug: string;
   entries: EntrySummaryDTO[];
+}
+
+export interface CategoriesPageViewModel {
+  site: ThemeSiteViewModel;
+  categories: CategoryDTO[];
+  flatCategories?: CategoryDTO[];
+}
+
+export interface CategoryDetailPageViewModel {
+  site: ThemeSiteViewModel;
+  category: CategoryDTO;
+  ancestors: CategorySummaryDTO[];
+  children: CategoryDTO[];
+  entries: EntrySummaryDTO[];
+  total: number;
+  page: number;
+  pageSize: number;
 }
 
 export interface MomentsPageViewModel {

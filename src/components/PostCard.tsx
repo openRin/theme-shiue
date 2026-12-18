@@ -1,5 +1,7 @@
 import { buildLocalizedPath } from "@openrin/i18n/routing";
-import type { ThemeSiteViewModel } from "@openrin/theme-sdk";
+import { Icon, type ThemeSiteViewModel } from "@openrin/theme-sdk";
+import { Folder, Lock } from "lucide";
+import { getShiueLabels } from "../labels.ts";
 import type { EntrySummaryDTO } from "../types.ts";
 
 interface Props {
@@ -9,6 +11,7 @@ interface Props {
 }
 
 export function PostCard({ entry, site, eager = false }: Props) {
+  const labels = getShiueLabels(site.locale);
   const href = buildLocalizedPath(`/post/${entry.slug}`, site.locale, site.defaultLocale);
   const dateText = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
   const visibleTags = entry.tags.slice(0, 2);
@@ -29,15 +32,34 @@ export function PostCard({ entry, site, eager = false }: Props) {
 
       <div class="shiue-card-taxonomy">
         {entry.pinned ? <span class="shiue-pin-pill">{site.t("entry.pinned")}</span> : null}
+        {entry.isProtected ? (
+          <span class="shiue-protected-pill">
+            <Icon icon={Lock} size={11} />
+            <span>{labels.protectedBadge}</span>
+          </span>
+        ) : null}
+        {entry.category ? (
+          <a
+            class="shiue-category-badge"
+            href={buildLocalizedPath(
+              `/categories/${entry.category.slug}`,
+              site.locale,
+              site.defaultLocale,
+            )}
+          >
+            <Icon icon={Folder} size={11} />
+            <span>{entry.category.name}</span>
+          </a>
+        ) : null}
         {visibleTags.length > 0 ? (
           visibleTags.map((tag) => (
             <a href={buildLocalizedPath(`/tags/${tag.slug}`, site.locale, site.defaultLocale)}>
               # {tag.name}
             </a>
           ))
-        ) : (
+        ) : !entry.category ? (
           <span>{site.siteName}</span>
-        )}
+        ) : null}
       </div>
 
       <h2 class="shiue-card-title">
@@ -48,7 +70,9 @@ export function PostCard({ entry, site, eager = false }: Props) {
 
       <div class="shiue-card-meta">
         <time datetime={entry.publishedAt ?? entry.updatedAt}>{dateText}</time>
-        <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
+        {entry.isProtected ? null : (
+          <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
+        )}
       </div>
     </article>
   );

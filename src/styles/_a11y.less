@@ -1,0 +1,62 @@
+@media (prefers-reduced-motion: reduce) {
+  html.theme-shiue {
+    scroll-behavior: auto;
+  }
+  html.theme-shiue::view-transition-old(*),
+  html.theme-shiue::view-transition-new(*) {
+    animation: none !important;
+  }
+  html.theme-shiue *,
+  html.theme-shiue *::before,
+  html.theme-shiue *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .shiue-post-card:hover,
+  .shiue-post-card:hover .shiue-card-cover img,
+  .shiue-pill-button:hover,
+  .shiue-friend-card:hover,
+  .shiue-term-list > a:hover,
+  .shiue-pill-button:active,
+  .shiue-nav a:active,
+  .shiue-term-list > a:active {
+    transform: none;
+    translate: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  html.theme-shiue {
+    --shiue-muted: #4f4f55;
+    --shiue-footer-text: #555555;
+    --shiue-border: #b5b5bd;
+    --shiue-card-border: #b5b5bd;
+  }
+  html.theme-shiue.dark,
+  html.theme-shiue[data-color-mode="dark"] {
+    --shiue-muted: #d0d0d6;
+    --shiue-footer-text: #d0d0d6;
+    --shiue-border: #777783;
+    --shiue-card-border: #777783;
+  }
+}
+
+@media (forced-colors: active) {
+  html.theme-shiue a[href] {
+    color: LinkText;
+    text-decoration: underline;
+  }
+  html.theme-shiue :focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .shiue-pill-button,
+  .shiue-post-card,
+  .shiue-friend-card,
+  .rin-search-form {
+    border: 1px solid ButtonText;
+  }
+  .shiue-nav [aria-current="page"] {
+    color: HighlightText;
+    background: Highlight;
+  }
+}

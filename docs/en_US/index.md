@@ -19,9 +19,13 @@ theme-shiue/
     ├── labels.ts                # Theme-local multilingual labels (menu, TOC, license)
     ├── types.ts                 # ViewModel & slot interfaces
     ├── layouts/
-    │   └── BaseLayout.tsx       # HTML shell, sticky header, Masonry engine & TOC observer script
+    │   └── BaseLayout.tsx       # HTML shell composing head, header, main content, footer & scripts
     ├── components/
-    │   └── PostCard.tsx         # Waterfall article card (cover, summary, date, tags)
+    │   ├── PostCard.tsx         # Waterfall article card (cover, summary, date, tags)
+    │   ├── ShiueHead.tsx        # <head> metadata, OG/Twitter tags, KaTeX & token overrides
+    │   ├── ShiueHeader.tsx      # Sticky pill header & accessible mobile menu toggle
+    │   ├── ShiueFooter.tsx      # Copyright year range, RSS & custom footer HTML
+    │   └── ShiueThemeScript.ts  # Dark mode sync, Masonry FLIP engine & desktop TOC observer
     ├── pages/
     │   ├── Home.tsx             # Masonry feed ([data-shiue-masonry]) with numeric pagination
     │   ├── Entry.tsx            # Two-column reading layout, AI summary, desktop/mobile TOC & license
@@ -33,7 +37,8 @@ theme-shiue/
     │   ├── Search.tsx           # Full-text search
     │   └── NotFound.tsx         # 404 page
     └── styles/
-        └── shiue.less           # Full Less stylesheet with light/dark CSS tokens
+        ├── shiue.less           # Less entry importing modular partials in cascade order
+        └── _*.less              # Tokens, base, header, home, entry, prose, pages, islands & responsive partials
 ```
 
 ### Zero-Framework Masonry & Client Scripts (`BaseLayout.tsx`)

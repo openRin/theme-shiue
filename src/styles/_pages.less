@@ -1,0 +1,198 @@
+/* Archives Timeline */
+.shiue-timeline-year {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  animation: shiue-section-arrive var(--shiue-motion-enter) var(--shiue-ease-out) backwards;
+}
+.shiue-timeline-year:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+.shiue-timeline-year h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--shiue-text);
+}
+.shiue-timeline-year h2 span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--shiue-muted);
+}
+.shiue-timeline-year ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.shiue-timeline-year li {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 10px 12px;
+  margin-inline: -12px;
+  border-radius: var(--shiue-radius-surface);
+  transition: background-color 160ms;
+}
+.shiue-timeline-year li:hover,
+.shiue-timeline-year li:focus-within {
+  background: var(--shiue-surface-muted);
+}
+.shiue-timeline-year time {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--shiue-muted);
+}
+.shiue-timeline-year li a {
+  font-size: 16px;
+  color: var(--shiue-text);
+}
+
+/* Term Pill Tags */
+.shiue-term-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+.shiue-term-list > a {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border-radius: var(--shiue-radius-control);
+  background: var(--shiue-surface-muted);
+  color: var(--shiue-text);
+  transition:
+    transform 280ms var(--shiue-ease-spring),
+    translate 280ms var(--shiue-ease-spring),
+    background-color var(--shiue-motion-fast);
+}
+.shiue-term-list > a:hover,
+.shiue-term-list > a:focus-visible {
+  color: var(--shiue-text);
+  background: var(--shiue-hover);
+}
+.shiue-term-list > a:active {
+  transform: scale(0.96);
+}
+.shiue-term-count {
+  flex-shrink: 0;
+  color: var(--shiue-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Friends Grid */
+.shiue-friend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+  animation: shiue-section-arrive var(--shiue-motion-enter) var(--shiue-ease-out) backwards;
+}
+.shiue-friend-card {
+  display: block;
+  min-width: 0;
+  padding: 24px 20px;
+  border: 1px solid var(--shiue-card-border);
+  background: var(--shiue-surface);
+  border-radius: var(--shiue-radius-card);
+  box-shadow: var(--shiue-shadow-rest);
+  transition:
+    translate 360ms var(--shiue-ease-spring),
+    border-color 200ms,
+    box-shadow 280ms;
+}
+.shiue-friend-card:hover,
+.shiue-friend-card:focus-visible {
+  border-color: var(--shiue-border);
+  color: var(--shiue-text);
+  box-shadow: var(--shiue-shadow-lift);
+}
+.shiue-friend-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  background: var(--shiue-surface-muted);
+}
+.shiue-friend-card h2,
+.shiue-friend-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--shiue-text);
+}
+.shiue-friend-card p {
+  margin-top: 8px;
+  color: var(--shiue-muted);
+  font-size: 14px;
+}
+.shiue-friend-section-heading {
+  margin-bottom: 24px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--shiue-text);
+}
+.shiue-friend-card--away img {
+  filter: grayscale(1);
+}
+.shiue-friend-status {
+  padding-top: 12px;
+  margin-top: 16px;
+  border-top: 1px solid var(--shiue-border);
+  font-size: 12px;
+}
+
+/* Moments Cards */
+.shiue-moment-card {
+  padding: 22px 24px;
+  border: 1px solid var(--shiue-card-border);
+  border-radius: var(--shiue-radius-card);
+  background: var(--shiue-surface);
+  box-shadow: var(--shiue-shadow-rest);
+}
+
+/* Giant 404 */
+.shiue-not-found {
+  text-align: center;
+  padding: 64px 0;
+}
+.shiue-error-code {
+  color: var(--shiue-text);
+  font-size: clamp(80px, 14vw, 128px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+.shiue-not-found h1 {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--shiue-text);
+}
+.shiue-not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+.shiue-not-found-search {
+  font-size: 14px;
+  color: var(--shiue-text-soft);
+}
+.shiue-not-found-search:hover {
+  color: var(--shiue-accent-text);
+}

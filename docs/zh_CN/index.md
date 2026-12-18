@@ -19,9 +19,13 @@ theme-shiue/
     ├── labels.ts                # 主题内置多语言标签（菜单、目录、许可协议文案等）
     ├── types.ts                 # 页面 ViewModel 与插槽类型
     ├── layouts/
-    │   └── BaseLayout.tsx       # HTML 壳层、吸顶导航、瀑布流排版引擎与 TOC 滚动高亮脚本
+    │   └── BaseLayout.tsx       # HTML 壳层，编排页头、导航、主区域、页脚与客户端增强脚本
     ├── components/
-    │   └── PostCard.tsx         # 瀑布流文章卡片（封面、摘要、日期与标签）
+    │   ├── PostCard.tsx         # 瀑布流文章卡片（封面、摘要、日期与标签）
+    │   ├── ShiueHead.tsx        # <head> 元数据、OG/Twitter 标签、按需 KaTeX 与主题变量注入
+    │   ├── ShiueHeader.tsx      # 吸顶胶囊导航栏与无障碍移动端抽屉菜单按钮
+    │   ├── ShiueFooter.tsx      # 版权年份范围、RSS 与自定义页脚 HTML
+    │   └── ShiueThemeScript.ts  # 亮暗同步、瀑布流排版引擎（FLIP）与桌面 TOC 滚动高亮脚本
     ├── pages/
     │   ├── Home.tsx             # 瀑布流文章首页（[data-shiue-masonry]）与数字分页
     │   ├── Entry.tsx            # 双栏阅读布局、AI 摘要、桌面/移动目录与底部协议卡片
@@ -33,7 +37,8 @@ theme-shiue/
     │   ├── Search.tsx           # 搜索页
     │   └── NotFound.tsx         # 404 页面
     └── styles/
-        └── shiue.less           # 主题全量 Less 样式与亮暗色 CSS Variables
+        ├── shiue.less           # 主题 Less 入口（按层叠顺序 @import 各模块局部样式）
+        └── _*.less              # 令牌、基础、顶栏、首页、文章、排版、各页面、Island 与响应式局部样式
 ```
 
 ### 原生 Masonry 瀑布流与交互实现（`BaseLayout.tsx`）

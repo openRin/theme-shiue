@@ -1,0 +1,185 @@
+/* Editorial Alignment for Shared Components & Islands inside Shiue */
+html.theme-shiue [data-rin-empty-state] {
+  border: 0;
+  background: transparent;
+  padding: 40px 0;
+  align-items: flex-start;
+  text-align: left;
+}
+html.theme-shiue [data-rin-empty-icon] {
+  display: none;
+}
+html.theme-shiue [data-rin-empty-state] h3 {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--shiue-muted);
+}
+
+.shiue-after-content {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--shiue-border);
+}
+
+html.theme-shiue [data-rin-comments-root] {
+  font-size: 14px;
+}
+html.theme-shiue [data-rin-comments-heading] svg {
+  display: none;
+}
+html.theme-shiue [data-rin-comments-heading] h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--shiue-text);
+}
+html.theme-shiue [data-rin-static-comments] {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: block;
+}
+html.theme-shiue [data-rin-comment-item] > article {
+  border: 0;
+  border-bottom: 1px solid var(--shiue-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 24px 0;
+}
+html.theme-shiue [data-rin-comment-avatar],
+html.theme-shiue [data-rin-comment-item] .rin-avatar {
+  display: none;
+}
+html.theme-shiue [data-rin-comment-body] {
+  padding-left: 0;
+  margin-top: 10px;
+  line-height: 1.85;
+  font-size: 14px;
+}
+html.theme-shiue [data-rin-comment-reply-btn] {
+  padding: 4px 0;
+  color: var(--shiue-accent-text);
+  font-size: 13px;
+  background: transparent;
+}
+html.theme-shiue [data-rin-comment-reply-btn]:hover {
+  background: transparent;
+  color: var(--shiue-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html.theme-shiue [data-rin-comment-reply-btn] svg {
+  display: none;
+}
+html.theme-shiue [data-rin-comment-replies] {
+  margin: 18px 0 0;
+  padding-left: clamp(12px, 3vw, 24px);
+  border-left: 1px solid var(--shiue-border);
+}
+html.theme-shiue [data-rin-comment-replies] [data-rin-comment-item] > article {
+  padding-block: 16px;
+}
+html.theme-shiue [data-rin-comment-replies] > [data-rin-comment-item]:last-child > article {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Search Island aligned to Shiue pill searchbar + masonry cards */
+html.theme-shiue .rin-search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 24px;
+  border: 1px solid var(--shiue-control-border);
+  border-radius: var(--shiue-radius-control);
+  background: var(--shiue-surface);
+}
+html.theme-shiue .rin-search-form:hover {
+  border-color: var(--shiue-focus);
+}
+html.theme-shiue .rin-search-form:focus-within {
+  border-color: var(--shiue-focus);
+  outline: 2px solid var(--shiue-focus);
+  outline-offset: 0;
+}
+html.theme-shiue .rin-search-form:has(button:focus-visible) {
+  outline: none;
+}
+html.theme-shiue .rin-search-input input {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding-block: 8px;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--shiue-text);
+  box-shadow: none;
+  outline: none;
+}
+html.theme-shiue .rin-search-submit {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 22px;
+  border-radius: var(--shiue-radius-control);
+  background: var(--shiue-button-fill);
+  color: var(--shiue-button-text);
+}
+html.theme-shiue .rin-search-submit:hover {
+  background: var(--shiue-button-hover);
+}
+html.theme-shiue .rin-search-submit svg {
+  display: none;
+}
+html.theme-shiue .rin-search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--shiue-card-min)), 1fr));
+  gap: var(--shiue-gap);
+  align-items: start;
+}
+html.theme-shiue .rin-search-card > div {
+  border: 1px solid var(--shiue-card-border);
+  border-radius: var(--shiue-radius-card);
+  background: var(--shiue-surface);
+  box-shadow: var(--shiue-shadow-rest);
+  padding: 20px;
+}
+html.theme-shiue .rin-search-card:hover > div {
+  border-color: var(--shiue-border);
+  box-shadow: var(--shiue-shadow-lift);
+}
+
+/* Friend Apply & Comment Form Islands aligned to Shiue */
+.shiue-friend-apply-wrap {
+  margin-top: 16px;
+}
+html.theme-shiue .rin-friend-apply button[type="button"],
+html.theme-shiue .rin-friend-apply button[type="submit"],
+html.theme-shiue .rin-comment-form button[type="submit"] {
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--shiue-radius-control);
+  background: var(--shiue-button-fill);
+  color: var(--shiue-button-text);
+  border: 0;
+}
+html.theme-shiue .rin-friend-apply button[type="button"]:hover,
+html.theme-shiue .rin-friend-apply button[type="submit"]:hover,
+html.theme-shiue .rin-comment-form button[type="submit"]:hover {
+  background: var(--shiue-button-hover);
+}
+html.theme-shiue .rin-comment-form > div,
+html.theme-shiue .rin-friend-apply > div > div {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+html.theme-shiue .rin-comment-form input,
+html.theme-shiue .rin-comment-form textarea,
+html.theme-shiue .rin-friend-apply input {
+  border: 1px solid var(--shiue-control-border);
+  border-radius: var(--shiue-radius-surface);
+  background: var(--shiue-surface);
+  color: var(--shiue-text);
+  padding: 12px 14px;
+}

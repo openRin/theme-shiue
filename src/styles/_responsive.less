@@ -1,0 +1,226 @@
+/* Responsive Rules */
+@media (min-width: 640px) {
+  .shiue-friend-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .shiue-desktop-toc {
+    display: block;
+    position: absolute;
+    left: calc(100% + 32px);
+    top: 0;
+    width: clamp(204px, calc((100vw - var(--shiue-reading-max)) / 2 - 56px), 280px);
+    height: 100%;
+    font-size: 13px;
+  }
+  .shiue-toc-panel {
+    position: sticky;
+    top: 104px;
+    padding: 8px 0;
+  }
+  .shiue-toc-panel > p {
+    padding: 0 8px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--shiue-text);
+  }
+  .shiue-desktop-toc .shiue-toc-list {
+    max-height: calc(100vh - 172px);
+    padding-right: 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--shiue-border) transparent;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar {
+    width: 4px;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar-thumb {
+    background: var(--shiue-border);
+    border-radius: 999px;
+  }
+  .shiue-desktop-toc .shiue-toc-list::-webkit-scrollbar-thumb:hover {
+    background: var(--shiue-border-hover);
+  }
+  .shiue-mobile-toc {
+    display: none;
+  }
+}
+
+@media (min-width: 1520px) {
+  .shiue-desktop-toc {
+    left: calc(100% + 40px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shiue-post-card:hover,
+  .shiue-friend-card:hover {
+    translate: 0 -4px;
+  }
+  .shiue-pill-button:hover,
+  .shiue-term-list > a:hover {
+    translate: 0 -2px;
+  }
+  .shiue-post-card:hover .shiue-card-cover img {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 600px) {
+  html.theme-shiue {
+    --shiue-page-gutter: 20px;
+    --shiue-gap: 20px;
+    --shiue-card-min: 560px;
+  }
+  .shiue-header {
+    min-height: 72px;
+    padding-block: 12px;
+    gap: 16px;
+  }
+  .shiue-site-name {
+    font-size: 20px;
+  }
+  .shiue-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--shiue-radius-control);
+    background: var(--shiue-surface-muted);
+    color: var(--shiue-text);
+  }
+  .shiue-nav-toggle:hover,
+  .shiue-nav-toggle[aria-expanded="true"] {
+    background: var(--shiue-hover);
+  }
+  .shiue-header.is-menu-ready .shiue-nav {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: var(--shiue-page-gutter);
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top right;
+    pointer-events: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 4px;
+    width: 208px;
+    max-width: calc(100vw - var(--shiue-page-gutter) * 2);
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    border: 1px solid var(--shiue-border);
+    border-radius: var(--shiue-radius-surface);
+    background: var(--shiue-surface);
+    box-shadow: var(--shiue-shadow-lift);
+    font-size: 14px;
+  }
+  .shiue-header.is-menu-ready.is-menu-animated .shiue-nav {
+    transition:
+      opacity 180ms ease-out,
+      transform 240ms var(--shiue-ease-out),
+      visibility 0s 240ms;
+  }
+  .shiue-header.is-menu-ready.is-menu-animated
+    .shiue-nav-toggle[aria-expanded="true"]
+    + .shiue-nav {
+    transition-delay: 0s;
+  }
+  .shiue-nav-toggle[aria-expanded="true"] + .shiue-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .shiue-header.is-menu-ready .shiue-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+  .shiue-header.is-menu-ready .shiue-nav a:focus-visible {
+    outline-offset: -4px;
+  }
+  .shiue-main {
+    margin-top: 24px;
+    margin-bottom: 48px;
+  }
+  .shiue-page-heading {
+    margin-bottom: 24px;
+    padding-top: 8px;
+    gap: 10px 16px;
+  }
+  .shiue-page-heading > h1,
+  h1.shiue-page-heading {
+    font-size: 30px;
+  }
+  .shiue-page-heading--terms > h1 {
+    flex-basis: 100%;
+  }
+  .shiue-article-heading h1 {
+    font-size: 28px;
+  }
+  .shiue-prose {
+    font-size: 16px;
+  }
+  .shiue-prose h1 {
+    font-size: 24px;
+  }
+  .shiue-prose h2 {
+    font-size: 21px;
+  }
+  .shiue-pagination {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .shiue-pagination-step {
+    padding-inline: 4px;
+  }
+  .shiue-page-number {
+    width: 32px;
+  }
+  .shiue-page-number::before {
+    width: 28px;
+    height: 28px;
+  }
+  .shiue-timeline-year {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+  }
+  .shiue-timeline-year h2 {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .shiue-term-list {
+    gap: 10px;
+  }
+  .shiue-term-list > a {
+    padding-inline: 14px;
+    gap: 12px;
+  }
+  .shiue-friend-grid {
+    gap: 12px;
+  }
+  .shiue-friend-card {
+    padding: 20px 16px;
+  }
+  .shiue-footer {
+    gap: 8px 20px;
+    font-size: 12px;
+  }
+}

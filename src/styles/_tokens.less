@@ -1,0 +1,105 @@
+/* 黑色用于控件；粉色仅用于普通链接、当前目录项与许可链接。 */
+@font-face {
+  font-family: Cantarell;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cantarell-latin-400.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html.theme-shiue {
+  color-scheme: light;
+  --shiue-accent-text: #d61c59;
+  --shiue-accent-soft: #fff0f5;
+  --shiue-focus: #222222;
+  --shiue-canvas: #ffffff;
+  --shiue-surface: #ffffff;
+  --shiue-surface-muted: #f7f7f8;
+  --shiue-hover: #f0f0f2;
+  --shiue-text: #202024;
+  --shiue-text-soft: #505057;
+  --shiue-muted: #686870;
+  --shiue-footer-text: #767676;
+  --shiue-border: #e8e8ec;
+  --shiue-border-hover: #c9c9d0;
+  --shiue-control-border: #85858e;
+  --shiue-header-fill: #ffffff;
+  --shiue-button-fill: #222222;
+  --shiue-button-hover: #111111;
+  --shiue-button-pressed: #000000;
+  --shiue-button-text: #ffffff;
+  --shiue-nav-active-fill: #222222;
+  --shiue-nav-active-text: #ffffff;
+  --shiue-selection: #e5e5e5;
+  --shiue-overlay: rgb(9 9 11 / 0.8);
+  --shiue-radius-card: 22px;
+  --shiue-radius-surface: 16px;
+  --shiue-radius-control: 999px;
+  --shiue-card-border: #eeeef1;
+  --shiue-shadow-rest: 0 2px 8px rgb(32 32 36 / 0.025), 0 8px 24px rgb(32 32 36 / 0.025);
+  --shiue-shadow-lift: 0 6px 16px rgb(32 32 36 / 0.04), 0 16px 36px rgb(32 32 36 / 0.06);
+  --shiue-gap: 24px;
+  --shiue-card-min: 260px;
+  --shiue-columns-max: 4;
+  --shiue-feed-max: 1200px;
+  --shiue-reading-max: 760px;
+  --shiue-page-gutter: 32px;
+  --shiue-article-padding: 0px;
+  --shiue-font-body:
+    Cantarell, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --shiue-font-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --shiue-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shiue-ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  --shiue-motion-fast: 160ms;
+  --shiue-motion-enter: 340ms;
+  --shiue-motion-image: 280ms;
+
+  /* Bridge @openrin/ui & Islands tokens */
+  --rin-bg: var(--shiue-canvas);
+  --rin-surface: var(--shiue-surface);
+  --rin-surface-muted: var(--shiue-surface-muted);
+  --rin-border: var(--shiue-border);
+  --rin-text: var(--shiue-text);
+  --rin-text-muted: var(--shiue-muted);
+  --rin-accent: var(--shiue-button-fill);
+  --rin-accent-foreground: var(--shiue-button-text);
+  --rin-radius-md: 16px;
+  --rin-radius-lg: 22px;
+
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
+}
+
+html.theme-shiue.dark,
+html.theme-shiue[data-color-mode="dark"] {
+  color-scheme: dark;
+  --shiue-canvas: #18181b;
+  --shiue-surface: #18181b;
+  --shiue-surface-muted: #242428;
+  --shiue-hover: #303036;
+  --shiue-text: #fafafa;
+  --shiue-text-soft: #d4d4d8;
+  --shiue-muted: #b0b0b8;
+  --shiue-footer-text: #a6a6a6;
+  --shiue-border: #35353c;
+  --shiue-border-hover: #565660;
+  --shiue-card-border: #35353c;
+  --shiue-shadow-rest: 0 2px 12px rgb(0 0 0 / 0.12);
+  --shiue-shadow-lift: 0 8px 28px rgb(0 0 0 / 0.24);
+  --shiue-control-border: #83838e;
+  --shiue-header-fill: #18181b;
+  --shiue-button-fill: #222222;
+  --shiue-button-hover: #111111;
+  --shiue-button-pressed: #000000;
+  --shiue-button-text: #ffffff;
+  --shiue-nav-active-fill: #222222;
+  --shiue-nav-active-text: #ffffff;
+  --shiue-accent-text: #ff8cb0;
+  --shiue-accent-soft: #39232d;
+  --shiue-focus: #eeeeee;
+  --shiue-selection: #444444;
+}

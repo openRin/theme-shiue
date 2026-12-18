@@ -1,0 +1,173 @@
+.shiue-prose {
+  line-height: 1.85;
+  color: var(--shiue-text);
+}
+.shiue-prose > :first-child {
+  margin-top: 0;
+}
+.shiue-prose p,
+.shiue-prose ul,
+.shiue-prose ol,
+.shiue-prose blockquote,
+.shiue-prose table,
+.shiue-prose pre {
+  margin-block: 16px;
+}
+.shiue-prose h1,
+.shiue-prose h2,
+.shiue-prose h3,
+.shiue-prose h4 {
+  margin: 36px 0 16px;
+  line-height: 1.4;
+  scroll-margin-top: 96px;
+}
+.shiue-prose h1 {
+  font-size: 28px;
+}
+.shiue-prose h2 {
+  font-size: 24px;
+}
+.shiue-prose h3 {
+  font-size: 20px;
+}
+.shiue-prose h4 {
+  font-size: 17px;
+}
+.shiue-prose ul,
+.shiue-prose ol {
+  padding-left: 24px;
+}
+.shiue-prose li + li {
+  margin-top: 6px;
+}
+.shiue-prose li > p {
+  margin-block: 8px;
+}
+.shiue-prose a {
+  color: var(--shiue-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.shiue-prose a:hover {
+  color: var(--shiue-accent-text);
+  text-decoration-thickness: 2px;
+}
+.shiue-prose blockquote {
+  padding: 16px 22px;
+  margin-inline: 0;
+  border-left: 0;
+  border-radius: var(--shiue-radius-surface);
+  background: var(--shiue-surface-muted);
+  color: var(--shiue-text-soft);
+}
+.shiue-prose blockquote > :first-child {
+  margin-top: 0;
+}
+.shiue-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+.shiue-prose hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--shiue-border);
+}
+.shiue-prose code {
+  padding: 2px 5px;
+  color: var(--shiue-text);
+  background: var(--shiue-surface-muted);
+  border-radius: 6px;
+  font: 0.875em / 1.6 var(--shiue-font-code);
+}
+.shiue-prose img {
+  margin-inline: auto;
+  border-radius: var(--shiue-radius-surface);
+}
+.shiue-entry-cover {
+  margin: 24px 0;
+  border-radius: var(--shiue-radius-card);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
+  background: var(--shiue-surface-muted);
+}
+.shiue-entry-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shiue-prose .rin-callout {
+  margin-block: 20px;
+}
+.shiue-prose pre:not(.shiki) {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  line-height: 1.6;
+  tab-size: 4;
+  border: 1px solid var(--shiue-border);
+  border-radius: var(--shiue-radius-surface);
+  background: var(--shiue-surface-muted);
+}
+.shiue-prose pre.shiki {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  line-height: 1.6;
+  tab-size: 4;
+  border: 1px solid var(--shiue-border);
+  border-radius: var(--shiue-radius-surface);
+}
+.shiue-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: 13px;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.shiue-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.shiue-prose td,
+.shiue-prose th {
+  border: 1px solid var(--shiue-border-hover);
+  padding: 8px 12px;
+}
+.shiue-prose th {
+  background: var(--shiue-surface-muted);
+  text-align: left;
+}
+.shiue-prose .rin-copy-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--shiue-radius-control);
+  border: 1px solid var(--shiue-border);
+  background: var(--shiue-surface);
+  color: var(--shiue-text-soft);
+  font-size: 12px;
+}
+.shiue-prose .rin-copy-btn:hover {
+  background: var(--shiue-hover);
+  color: var(--shiue-text);
+}
+
+.shiue-article-footer {
+  border-top: 1px solid var(--shiue-border);
+  margin-top: 40px;
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--shiue-muted);
+}
+.shiue-article-footer a {
+  color: var(--shiue-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}

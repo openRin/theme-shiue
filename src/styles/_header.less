@@ -1,0 +1,105 @@
+/* Header & Pill Navigation */
+.shiue-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 80px;
+  padding: 16px max(var(--shiue-page-gutter), calc((100% - var(--shiue-feed-max)) / 2));
+  background: var(--shiue-header-fill);
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease-out;
+}
+.shiue-header.is-scrolled {
+  border-bottom-color: var(--shiue-border);
+}
+
+.shiue-site-name {
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--shiue-text);
+}
+
+.shiue-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shiue-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--shiue-text-soft);
+}
+.shiue-nav a {
+  position: relative;
+  padding: 10px 16px;
+  border-radius: var(--shiue-radius-control);
+  white-space: nowrap;
+  transition:
+    transform 280ms var(--shiue-ease-spring),
+    color var(--shiue-motion-fast),
+    background-color var(--shiue-motion-fast);
+}
+.shiue-nav a:hover {
+  color: var(--shiue-text);
+  background: var(--shiue-surface-muted);
+}
+.shiue-nav a:active {
+  transform: scale(0.96);
+}
+.shiue-nav a[aria-current="page"],
+.shiue-nav a[aria-current="page"]:hover {
+  color: var(--shiue-nav-active-text);
+  font-weight: 700;
+  background: var(--shiue-nav-active-fill);
+}
+
+.shiue-nav-toggle {
+  display: none;
+  border: 0;
+  cursor: pointer;
+}
+.shiue-nav-icon,
+.shiue-nav-icon::before,
+.shiue-nav-icon::after {
+  width: 20px;
+  height: 2px;
+  border-radius: var(--shiue-radius-control);
+  background: currentColor;
+  transition:
+    transform 280ms var(--shiue-ease-spring),
+    background-color 160ms;
+}
+.shiue-nav-icon {
+  position: relative;
+  display: block;
+}
+.shiue-nav-icon::before,
+.shiue-nav-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.shiue-nav-icon::before {
+  transform: translateY(-6px);
+}
+.shiue-nav-icon::after {
+  transform: translateY(6px);
+}
+.shiue-nav-toggle[aria-expanded="true"] .shiue-nav-icon {
+  background: transparent;
+}
+.shiue-nav-toggle[aria-expanded="true"] .shiue-nav-icon::before {
+  transform: rotate(45deg);
+}
+.shiue-nav-toggle[aria-expanded="true"] .shiue-nav-icon::after {
+  transform: rotate(-45deg);
+}

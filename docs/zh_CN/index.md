@@ -59,9 +59,12 @@ theme-shiue/
 | `name` | `Shiue` |
 | `version` | `1.0.0` |
 | `author` | `Xeu / Rin` |
-| `entry` | `src/index.ts` |
-| `meta` | `src/meta.ts` |
-| `styles` | `src/styles/shiue.less` |
+| `i18n` | 为 `zh-CN`、`zh-TW`、`ja` 提供本地化 `name` 与 `description`（默认英文） |
+| `defaultEnabled` | `true` |
+| `locked` | `false` |
+| `entry` | `./src/index.ts` |
+| `meta` | `./src/meta.ts` |
+| `styles` | `./src/styles/shiue.less` |
 
 ### 主题设置 Schema（`src/settings.ts`）
 

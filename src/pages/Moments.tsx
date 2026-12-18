@@ -1,14 +1,6 @@
-import {
-  Column,
-  Grid,
-  type MomentsPageViewModel,
-  RawHtml,
-  RinEmptyState,
-  Row,
-  Text,
-  type ThemePageProps,
-} from "@openrin/theme-sdk";
+import { Column, Grid, RawHtml, RinEmptyState, Row, Text, type ThemePageProps } from "@openrin/theme-sdk";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import type { MomentsPageViewModel } from "../types.ts";
 
 export function Moments({ model, slots, render }: ThemePageProps<MomentsPageViewModel>) {
   const { site, moments } = model;

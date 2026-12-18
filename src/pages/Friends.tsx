@@ -1,13 +1,7 @@
-import {
-  cx,
-  type FriendsPageSlots,
-  type FriendsPageViewModel,
-  RawHtml,
-  RinEmptyState,
-  type ThemePageProps,
-} from "@openrin/theme-sdk";
+import { cx, RawHtml, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import type { FriendsPageSlots, FriendsPageViewModel } from "../types.ts";
 
 export function Friends({
   model,

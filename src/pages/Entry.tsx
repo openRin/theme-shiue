@@ -1,13 +1,9 @@
 import { LOCALE_LABELS } from "@openrin/contracts/lite";
 import { buildLocalizedPath } from "@openrin/i18n/routing";
-import {
-  type EntryPageSlots,
-  type EntryPageViewModel,
-  RawHtml,
-  type ThemePageProps,
-} from "@openrin/theme-sdk";
+import { RawHtml, type ThemePageProps } from "@openrin/theme-sdk";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import type { EntryPageSlots, EntryPageViewModel } from "../types.ts";
 
 export function Entry({
   model,

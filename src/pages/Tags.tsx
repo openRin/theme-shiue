@@ -1,5 +1,6 @@
 import { buildLocalizedPath } from "@openrin/i18n/routing";
-import { RinEmptyState, type TagsPageViewModel, type ThemePageProps } from "@openrin/theme-sdk";
+import { RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
+import type { TagsPageViewModel } from "../types.ts";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 

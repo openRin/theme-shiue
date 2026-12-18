@@ -79,7 +79,7 @@ theme-shiue/
 | `maxColumns` | `select` | `"4"` | Maximum Masonry columns (`"2"`, `"3"`, or `"4"`), injected into `--shiue-columns-max`. |
 | `enableMasonry` | `boolean` | `true` | Toggles `data-shiue-masonry` on the home feed (falls back to standard grid when disabled). |
 | `showCoverInList` | `boolean` | `true` | Show cover images on home feed cards. |
-| `showCoverInEntry` | `boolean` | `true` | Show cover image on entry detail pages. |
+| `showCoverInEntry` | `boolean` | `false` | Show cover image on entry detail pages. |
 | `footerSince` | `text` | `"2020"` | Copyright start year rendered in the footer (`YYYY` or `footerSince–YYYY`). |
 | `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | License label shown in post footers (`type === "post"` only). |
 | `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | License URL (validated against `^https?://`). |

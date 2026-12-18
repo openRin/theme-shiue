@@ -12,7 +12,7 @@ export function Entry({
 }: ThemePageProps<EntryPageViewModel, EntryPageSlots>) {
   const { site, entry } = model;
   const labels = getShiueLabels(site.locale);
-  const showCover = site.themeSettings.showCoverInEntry !== false;
+  const showCover = site.themeSettings.showCoverInEntry === true;
   const publishedDate = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
   const updatedDate = entry.updatedAt.slice(0, 10);
   const licenseName =

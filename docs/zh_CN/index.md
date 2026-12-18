@@ -79,7 +79,7 @@ theme-shiue/
 | `maxColumns` | `select` | `"4"` | 瀑布流最大列数，可选 `"2"` / `"3"` / `"4"`，注入 `--shiue-columns-max`。 |
 | `enableMasonry` | `boolean` | `true` | 是否在首页启用瀑布流布局（关闭时移除 `data-shiue-masonry` 回退为普通网格）。 |
 | `showCoverInList` | `boolean` | `true` | 是否在首页文章卡片中显示封面图。 |
-| `showCoverInEntry` | `boolean` | `false` | 是否在文章详情页显示封面图。 |
+| `showCoverInEntry` | `boolean` | `false` | 是否在文章详情页显示封面图（若封面图与正文首图一致则自动去重隐藏）。 |
 | `footerSince` | `text` | `"2020"` | 页脚版权起始年份（若与当年不同则渲染为 `2020–YYYY`）。 |
 | `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | 文章页底部展示的版权许可名称（仅 `type === "post"` 显示；当插件填充 `slots.afterProse` 时自动隐藏，避免重复版权卡片）。 |
 | `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | 许可协议链接（自动校验 `https?://` 前缀）。 |
@@ -88,7 +88,7 @@ theme-shiue/
 
 - `render.headAssets` / `render.headExtra`：挂载主题 CSS 与插件 `<head>` 扩展（如 `analytics-insights` Meta Beacon）；当文章包含数学公式（`hasMath`）时自动按需引入 KaTeX CSS。
 - `slots.headerActions`：渲染在 `.shiue-header-right` 导航栏右侧（含宿主主题模式切换器与多语言切换器）；`.shiue-nav` 导航链接支持 `iconSvg` / `iconUrl` 图标、桌面端仅图标（`iconOnly`，移动端抽屉始终展示文字）与 `data-rin-tooltip` 悬停提示。
-- `slots.entryMeta`：渲染在文章详情页 `.shiue-article-meta` 元信息行末尾（接入 `analytics` PV/UV 计数器）。
+- `slots.entryMeta`：渲染在文章详情页 `.shiue-article-meta` 元信息行末尾（接入 `analytics` PV/UV 计数器），并附带空 `[data-rin-entry-admin-actions]` 挂载钩子（`data-entry-id`、`data-entry-pinned`、`data-entry-slug`），仅对已登录管理员注水渲染。
 - `slots.beforeContent`：渲染在文章正文上方 `.shiue-before-content`。
 - `slots.afterProse`：渲染在 `<article>` 内正文之后 `.shiue-after-prose`，当存在内容时自动替代主题内置的 `articleLicense` 版权块。
 - `slots.afterContent`：渲染在文章主体下方 `.shiue-after-content`（接入 `comments` 评论区）。
@@ -126,4 +126,5 @@ RIN_PLUGINS="openRin/theme-shiue#main"
 ```bash
 bun install
 bun run check
+bun run test
 ```

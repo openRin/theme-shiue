@@ -12,10 +12,19 @@
 .shiue-article-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px 16px;
   font-size: 13px;
   color: var(--shiue-muted);
   font-variant-numeric: tabular-nums;
+}
+.shiue-entry-admin-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  &:empty {
+    display: none;
+  }
 }
 .shiue-article-heading h1 {
   margin-top: 16px;

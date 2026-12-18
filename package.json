@@ -19,7 +19,8 @@
     "./styles/shiue.less": "./src/styles/shiue.less"
   },
   "scripts": {
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "bun test"
   },
   "peerDependencies": {
     "@openrin/contracts": "^1.0.1-alpha26",
@@ -31,6 +32,7 @@
     "@openrin/contracts": "1.0.1-alpha26",
     "@openrin/i18n": "1.0.1-alpha26",
     "@openrin/theme-sdk": "1.0.1-alpha26",
+    "@types/bun": "^1.4.5",
     "lucide": "^1.0.0",
     "typescript": "^5.8.3"
   }

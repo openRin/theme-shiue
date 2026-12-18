@@ -79,7 +79,7 @@ theme-shiue/
 | `maxColumns` | `select` | `"4"` | Maximum Masonry columns (`"2"`, `"3"`, or `"4"`), injected into `--shiue-columns-max`. |
 | `enableMasonry` | `boolean` | `true` | Toggles `data-shiue-masonry` on the home feed (falls back to standard grid when disabled). |
 | `showCoverInList` | `boolean` | `true` | Show cover images on home feed cards. |
-| `showCoverInEntry` | `boolean` | `false` | Show cover image on entry detail pages. |
+| `showCoverInEntry` | `boolean` | `false` | Show cover image on entry detail pages (automatically suppressed when the cover image matches the first image in the article body). |
 | `footerSince` | `text` | `"2020"` | Copyright start year rendered in the footer (`YYYY` or `footerSince–YYYY`). |
 | `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | License label shown in post footers (`type === "post"` only; automatically hidden when a plugin populates `slots.afterProse`, e.g. `openRin/plugin-entry-notice`). |
 | `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | License URL (validated against `^https?://`). |
@@ -88,7 +88,7 @@ theme-shiue/
 
 - `render.headAssets` / `render.headExtra`: Stylesheets and plugin `<head>` slots (such as `analytics-insights` meta beacons); automatically loads KaTeX CSS when `hasMath` is true.
 - `slots.headerActions`: Rendered inside `.shiue-header-right` (host theme toggle, locale switcher, and plugin controls). Navigation links in `.shiue-nav` support `iconSvg` / `iconUrl`, desktop `iconOnly` (always visible in the mobile drawer), and `data-rin-tooltip` hover bubbles.
-- `slots.entryMeta`: Rendered in `.shiue-article-meta` (connects `analytics` PV/UV counters).
+- `slots.entryMeta`: Rendered in `.shiue-article-meta` (connects `analytics` PV/UV counters), alongside an empty `[data-rin-entry-admin-actions]` mount hook (`data-entry-id`, `data-entry-pinned`, `data-entry-slug`) hydrated only for signed-in admins.
 - `slots.beforeContent`: Rendered above the article prose inside `.shiue-before-content`.
 - `slots.afterProse`: Rendered right after the article prose inside `<article>` (`.shiue-after-prose`), replacing the built-in `articleLicense` footer when present to avoid duplicate copyright notices.
 - `slots.afterContent`: Rendered below the article in `.shiue-after-content` (connects `comments`).
@@ -126,4 +126,5 @@ Run `bun run build` (or deploy via CI/CD), then open **Admin -> Settings -> Them
 ```bash
 bun install
 bun run check
+bun run test
 ```

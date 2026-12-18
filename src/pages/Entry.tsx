@@ -5,6 +5,42 @@ import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 import type { EntryPageSlots, EntryPageViewModel } from "../types.ts";
 
+const FIRST_IMG_SRC_RE = /<img\b[^>]*\bsrc=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i;
+
+function normalizeImageComparable(raw: string): { host: string | null; pathname: string } | null {
+  const cleaned = raw.trim().replace(/&amp;/gi, "&").split("#")[0]?.trim() ?? "";
+  if (!cleaned) return null;
+  const isRelative = cleaned.startsWith("/") && !cleaned.startsWith("//");
+  try {
+    const parsed = new URL(cleaned, "https://rin.local");
+    let pathname = parsed.pathname;
+    try {
+      pathname = decodeURIComponent(pathname);
+    } catch {
+      // Keep raw pathname if percent-encoding is malformed
+    }
+    if (pathname.length > 1 && pathname.endsWith("/")) {
+      pathname = pathname.slice(0, -1);
+    }
+    return { host: isRelative ? null : parsed.host.toLowerCase(), pathname };
+  } catch {
+    return null;
+  }
+}
+
+export function isCoverDuplicatedInProse(coverImage: string, renderedHtml: string): boolean {
+  if (!coverImage || !renderedHtml) return false;
+  const match = FIRST_IMG_SRC_RE.exec(renderedHtml);
+  const firstSrc = match?.[1] ?? match?.[2] ?? match?.[3] ?? "";
+  if (!firstSrc) return false;
+  const cover = normalizeImageComparable(coverImage);
+  const firstImg = normalizeImageComparable(firstSrc);
+  if (!cover || !firstImg) return false;
+  if (cover.pathname !== firstImg.pathname) return false;
+  if (cover.host !== null && firstImg.host !== null && cover.host !== firstImg.host) return false;
+  return true;
+}
+
 export function Entry({
   model,
   slots,
@@ -12,7 +48,10 @@ export function Entry({
 }: ThemePageProps<EntryPageViewModel, EntryPageSlots>) {
   const { site, entry } = model;
   const labels = getShiueLabels(site.locale);
-  const showCover = site.themeSettings.showCoverInEntry === true;
+  const showCover =
+    site.themeSettings.showCoverInEntry === true &&
+    Boolean(entry.coverImage) &&
+    !isCoverDuplicatedInProse(entry.coverImage!, entry.renderedHtml);
   const publishedDate = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
   const updatedDate = entry.updatedAt.slice(0, 10);
   const licenseName =
@@ -72,6 +111,13 @@ export function Entry({
                 ) : null}
                 <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
                 {slots.entryMeta}
+                <span
+                  class="shiue-entry-admin-actions"
+                  data-rin-entry-admin-actions=""
+                  data-entry-id={String(entry.id)}
+                  data-entry-pinned={entry.pinned ? "1" : "0"}
+                  data-entry-slug={entry.slug}
+                />
               </div>
 
               <h1>{entry.title}</h1>

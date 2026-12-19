@@ -130,6 +130,19 @@
     background: var(--shiue-surface);
     box-shadow: var(--shiue-shadow-lift);
     font-size: 14px;
+    &:has(.rin-header-locale-menu[open]) {
+      overflow: visible;
+    }
+  }
+  .shiue-header.is-menu-ready .shiue-nav-actions {
+    order: -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 0 0 4px;
+    padding: 2px 4px 8px;
+    border-bottom: 1px solid var(--shiue-border);
   }
   .shiue-header.is-menu-ready.is-menu-animated .shiue-nav {
     transition:
@@ -160,18 +173,18 @@
     white-space: normal;
     border: 0;
   }
-  .shiue-header.is-menu-ready .shiue-nav a,
-  .shiue-header.is-menu-ready .shiue-nav a.shiue-nav-link--icon-only {
+  .shiue-header.is-menu-ready .shiue-nav > a,
+  .shiue-header.is-menu-ready .shiue-nav > a.shiue-nav-link--icon-only {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
     padding: 10px 16px;
   }
-  .shiue-header.is-menu-ready .shiue-nav a[data-rin-tooltip]::after {
+  .shiue-header.is-menu-ready .shiue-nav > a[data-rin-tooltip]::after {
     display: none;
   }
-  .shiue-header.is-menu-ready .shiue-nav a:focus-visible {
+  .shiue-header.is-menu-ready .shiue-nav > a:focus-visible {
     outline-offset: -4px;
   }
   .shiue-main {

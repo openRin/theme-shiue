@@ -76,21 +76,23 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
               </a>
             );
           })}
+          {headerActions || showAdminEntry ? (
+            <div class="shiue-nav-actions">
+              {headerActions}
+              {showAdminEntry ? (
+                <a
+                  href="/admin/"
+                  class="shiue-header-icon-btn shiue-admin-entry"
+                  aria-label={labels.adminDashboard}
+                  title={labels.adminDashboard}
+                >
+                  <Icon icon={Settings} size={16} />
+                  <span class="sr-only">{labels.adminDashboard}</span>
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </nav>
-
-        {headerActions}
-
-        {showAdminEntry ? (
-          <a
-            href="/admin/"
-            class="shiue-header-icon-btn shiue-admin-entry"
-            aria-label={labels.adminDashboard}
-            title={labels.adminDashboard}
-          >
-            <Icon icon={Settings} size={16} />
-            <span class="sr-only">{labels.adminDashboard}</span>
-          </a>
-        ) : null}
       </div>
     </header>
   );

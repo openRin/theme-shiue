@@ -224,4 +224,57 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(hiddenByDisabledAdminHtml).not.toContain("shiue-admin-entry");
     expect(hiddenByDisabledAdminHtml).not.toContain('href="/admin/"');
   });
+
+  test("folds header utility actions inside nav menu without settings border and shows Rin version in footer", async () => {
+    const render = { origin: "https://rin.example", pathname: "/" };
+    const html = await renderHtmlDocument(
+      themeShiue.pages.Home!({
+        model: {
+          site: createTestSite(
+            "en",
+            {},
+            { appVersion: "1.0.2-dev" } as Partial<ThemeSiteViewModel>,
+          ),
+          entries: [],
+          total: 0,
+          page: 1,
+          pageSize: 10,
+        },
+        slots: { headerActions: "UTILITY_MARKER" },
+        render,
+      }),
+    );
+
+    const navMatch = html.match(/<nav id="shiue-site-nav" class="shiue-nav"[^>]*>([\s\S]*?)<\/nav>/);
+    expect(navMatch).not.toBeNull();
+    const navHtml = navMatch?.[1] ?? "";
+    expect(navHtml).toContain('class="shiue-nav-actions"');
+    expect(navHtml).toContain("UTILITY_MARKER");
+    expect(navHtml).toContain("shiue-admin-entry");
+    expect(html).toContain("Rin v1.0.2-dev / Shiue");
+
+    const headerLess = readFileSync(resolve(import.meta.dir, "../styles/_header.less"), "utf8");
+    const iconBtnBlock = headerLess.match(/\.shiue-header-icon-btn\s*\{[\s\S]*?\}/)?.[0] ?? "";
+    expect(iconBtnBlock).toContain("border: 0;");
+    expect(iconBtnBlock).toContain("background: transparent;");
+    expect(iconBtnBlock).not.toContain("border: 1px solid");
+    expect(headerLess).toContain(".shiue-nav > a");
+
+    const responsiveLess = readFileSync(
+      resolve(import.meta.dir, "../styles/_responsive.less"),
+      "utf8",
+    );
+    expect(responsiveLess).toContain(".shiue-header.is-menu-ready .shiue-nav-actions");
+    expect(responsiveLess).toContain("order: -1;");
+    expect(responsiveLess).toContain(".shiue-header.is-menu-ready .shiue-nav > a");
+
+    const noVersionHtml = await renderHtmlDocument(
+      themeShiue.pages.Home!({
+        model: { site: createTestSite("en"), entries: [], total: 0, page: 1, pageSize: 10 },
+        slots: {},
+        render,
+      }),
+    );
+    expect(noVersionHtml).toContain("<span>Rin / Shiue</span>");
+  });
 });

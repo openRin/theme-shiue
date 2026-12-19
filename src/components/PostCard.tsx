@@ -30,49 +30,51 @@ export function PostCard({ entry, site, eager = false }: Props) {
         </a>
       ) : null}
 
-      <div class="shiue-card-taxonomy">
-        {entry.pinned ? <span class="shiue-pin-pill">{site.t("entry.pinned")}</span> : null}
-        {entry.isProtected ? (
-          <span class="shiue-protected-pill">
-            <Icon icon={Lock} size={11} />
-            <span>{labels.protectedBadge}</span>
-          </span>
-        ) : null}
-        {entry.category ? (
-          <a
-            class="shiue-category-badge"
-            href={buildLocalizedPath(
-              `/categories/${entry.category.slug}`,
-              site.locale,
-              site.defaultLocale,
-            )}
-          >
-            <Icon icon={Folder} size={11} />
-            <span>{entry.category.name}</span>
-          </a>
-        ) : null}
-        {visibleTags.length > 0 ? (
-          visibleTags.map((tag) => (
-            <a href={buildLocalizedPath(`/tags/${tag.slug}`, site.locale, site.defaultLocale)}>
-              # {tag.name}
+      <div class="shiue-card-body">
+        <div class="shiue-card-taxonomy">
+          {entry.pinned ? <span class="shiue-pin-pill">{site.t("entry.pinned")}</span> : null}
+          {entry.isProtected ? (
+            <span class="shiue-protected-pill">
+              <Icon icon={Lock} size={11} />
+              <span>{labels.protectedBadge}</span>
+            </span>
+          ) : null}
+          {entry.category ? (
+            <a
+              class="shiue-category-badge"
+              href={buildLocalizedPath(
+                `/categories/${entry.category.slug}`,
+                site.locale,
+                site.defaultLocale,
+              )}
+            >
+              <Icon icon={Folder} size={11} />
+              <span>{entry.category.name}</span>
             </a>
-          ))
-        ) : !entry.category ? (
-          <span>{site.siteName}</span>
-        ) : null}
-      </div>
+          ) : null}
+          {visibleTags.length > 0 ? (
+            visibleTags.map((tag) => (
+              <a href={buildLocalizedPath(`/tags/${tag.slug}`, site.locale, site.defaultLocale)}>
+                # {tag.name}
+              </a>
+            ))
+          ) : !entry.category ? (
+            <span>{site.siteName}</span>
+          ) : null}
+        </div>
 
-      <h2 class="shiue-card-title">
-        <a href={href}>{entry.title}</a>
-      </h2>
+        <h2 class="shiue-card-title">
+          <a href={href}>{entry.title}</a>
+        </h2>
 
-      {entry.summary ? <p class="shiue-card-summary">{entry.summary}</p> : null}
+        {entry.summary ? <p class="shiue-card-summary">{entry.summary}</p> : null}
 
-      <div class="shiue-card-meta">
-        <time datetime={entry.publishedAt ?? entry.updatedAt}>{dateText}</time>
-        {entry.isProtected ? null : (
-          <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
-        )}
+        <div class="shiue-card-meta">
+          <time datetime={entry.publishedAt ?? entry.updatedAt}>{dateText}</time>
+          {entry.isProtected ? null : (
+            <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
+          )}
+        </div>
       </div>
     </article>
   );

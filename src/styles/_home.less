@@ -6,6 +6,23 @@
   gap: var(--shiue-gap);
   align-items: start;
 }
+.shiue-article-list:not(.is-masonry) {
+  align-items: stretch;
+}
+.shiue-article-list:not(.is-masonry) .shiue-post-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.shiue-article-list:not(.is-masonry) .shiue-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.shiue-article-list:not(.is-masonry) .shiue-card-meta {
+  margin-top: auto;
+  padding-top: 12px;
+}
 .shiue-article-list.is-masonry {
   display: block;
 }
@@ -40,6 +57,7 @@
 .shiue-card-cover {
   position: relative;
   display: block;
+  flex-shrink: 0;
   aspect-ratio: 16 / 10;
   margin: 8px 8px 0;
   border-radius: calc(var(--shiue-radius-card) - 8px);

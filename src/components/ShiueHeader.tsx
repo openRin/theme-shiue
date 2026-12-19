@@ -1,4 +1,5 @@
-import { RawHtml, type SsrNode, type ThemeNavItem, type ThemeSiteViewModel } from "@openrin/theme-sdk";
+import { Icon, RawHtml, type SsrNode, type ThemeNavItem, type ThemeSiteViewModel } from "@openrin/theme-sdk";
+import { Settings } from "lucide";
 import type { ShiueLabels } from "../labels.ts";
 
 type ShiueNavItem = ThemeNavItem & {
@@ -17,12 +18,20 @@ interface Props {
 
 export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
   const navItems: readonly ShiueNavItem[] = site.navItems;
+  const siteDescription = site.siteDescription?.trim() ?? "";
+  const showSiteDescription =
+    site.themeSettings.showSiteDescription !== false && siteDescription.length > 0;
+  const showAdminEntry =
+    site.embeddedAdminEnabled && site.themeSettings.showAdminEntry !== false;
 
   return (
     <header class="shiue-header">
-      <a class="shiue-site-name" href={homeHref}>
-        {site.siteName}
-      </a>
+      <div class="shiue-brand">
+        <a class="shiue-site-name" href={homeHref}>
+          {site.siteName}
+        </a>
+        {showSiteDescription ? <span class="shiue-site-desc">{siteDescription}</span> : null}
+      </div>
 
       <div class="shiue-header-right">
         <button
@@ -70,6 +79,18 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
         </nav>
 
         {headerActions}
+
+        {showAdminEntry ? (
+          <a
+            href="/admin/"
+            class="shiue-header-icon-btn shiue-admin-entry"
+            aria-label={labels.adminDashboard}
+            title={labels.adminDashboard}
+          >
+            <Icon icon={Settings} size={16} />
+            <span class="sr-only">{labels.adminDashboard}</span>
+          </a>
+        ) : null}
       </div>
     </header>
   );

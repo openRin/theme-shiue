@@ -5,6 +5,7 @@ export interface ShiueLabels {
   skipToContent: string;
   menuOpen: string;
   menuClose: string;
+  adminDashboard: string;
   awayHeading: string;
   tocLabel: string;
   tocShortLabel: string;
@@ -34,6 +35,7 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     skipToContent: "跳至正文",
     menuOpen: "打开导航菜单",
     menuClose: "关闭导航菜单",
+    adminDashboard: "管理后台",
     awayHeading: "暂时离开",
     tocLabel: "文章目录",
     tocShortLabel: "目录",
@@ -61,6 +63,7 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     skipToContent: "跳至正文",
     menuOpen: "開啟導航選單",
     menuClose: "關閉導航選單",
+    adminDashboard: "管理後台",
     awayHeading: "暫時離開",
     tocLabel: "文章目錄",
     tocShortLabel: "目錄",
@@ -88,6 +91,7 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     skipToContent: "Skip to content",
     menuOpen: "Open navigation menu",
     menuClose: "Close navigation menu",
+    adminDashboard: "Admin Dashboard",
     awayHeading: "Temporarily away",
     tocLabel: "Table of contents",
     tocShortLabel: "Contents",
@@ -115,6 +119,7 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     skipToContent: "本文へスキップ",
     menuOpen: "メニューを開く",
     menuClose: "メニューを閉じる",
+    adminDashboard: "管理画面",
     awayHeading: "一時離脱中",
     tocLabel: "目次",
     tocShortLabel: "目次",

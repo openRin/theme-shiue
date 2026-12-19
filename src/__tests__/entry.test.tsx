@@ -114,6 +114,48 @@ describe("@openrin/theme-shiue Entry cover deduplication and admin actions hook"
     expect(isCoverDuplicatedInProse("", '<img src="/blob/uploads/cover.png">')).toBe(false);
   });
 
+  test("isCoverDuplicatedInProse scans ALL body <img> tags and strips URL fragments (#635)", () => {
+    const multiImageHtml = [
+      '<p><img src="/blob/uploads/diagram-1.png" alt="First"></p>',
+      '<p>Middle paragraph</p>',
+      '<p><img data-src="/blob/uploads/other.png" src="/blob/uploads/hero.png#blurhash=LEHV6nWB2yk8" alt="Hero"></p>',
+      '<p><img src="/blob/uploads/diagram-2.png" alt="Last"></p>',
+    ].join("");
+
+    expect(isCoverDuplicatedInProse("/blob/uploads/hero.png", multiImageHtml)).toBe(true);
+    expect(
+      isCoverDuplicatedInProse("https://rin.example/blob/uploads/hero.png#w=800", multiImageHtml),
+    ).toBe(true);
+    expect(
+      isCoverDuplicatedInProse("/blob/uploads/diagram-2.png#section", multiImageHtml),
+    ).toBe(true);
+    // Should ignore data-src when actual src differs
+    expect(isCoverDuplicatedInProse("/blob/uploads/other.png", multiImageHtml)).toBe(false);
+  });
+
+  test("suppresses Entry cover when cover image appears later in multi-image prose (#635)", async () => {
+    const shownSite = createTestSite({ showCoverInEntry: true });
+    const render = { origin: "https://rin.example", pathname: "/post/multi-img" };
+
+    const laterDuplicateHtml = await renderHtmlDocument(
+      themeShiue.pages.Entry!({
+        model: {
+          site: shownSite,
+          entry: createTestEntry({
+            coverImage: "/blob/uploads/hero.png#blurhash=abc",
+            renderedHtml:
+              '<p><img src="/blob/uploads/first.png" alt="first"></p><p><img src="https://rin.example/blob/uploads/hero.png?w=1200#xyz" alt="hero"></p>',
+          }),
+          stats: { entryId: 9, pv: 0, uv: 0 },
+          comments: [],
+        },
+        slots: {},
+        render,
+      }),
+    );
+    expect(laterDuplicateHtml).not.toContain("shiue-entry-cover");
+  });
+
   test("suppresses duplicate Entry cover when showCoverInEntry is enabled (#611)", async () => {
     const shownSite = createTestSite({ showCoverInEntry: true });
     const hiddenSite = createTestSite({ showCoverInEntry: false });

@@ -73,6 +73,19 @@ html.theme-shiue .rin-search-form {
   border-radius: var(--shiue-radius-control);
   background: var(--shiue-surface);
 }
+html.theme-shiue .rin-search-row {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+}
+html.theme-shiue .rin-search-input-wrap,
+html.theme-shiue .rin-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 html.theme-shiue .rin-search-form:hover {
   border-color: var(--shiue-focus);
 }
@@ -84,6 +97,7 @@ html.theme-shiue .rin-search-form:focus-within {
 html.theme-shiue .rin-search-form:has(button:focus-visible) {
   outline: none;
 }
+html.theme-shiue .rin-search-input-wrap .rin-input,
 html.theme-shiue .rin-search-input input {
   width: 100%;
   min-width: 0;
@@ -91,8 +105,10 @@ html.theme-shiue .rin-search-input input {
   padding-block: 8px;
   padding-inline: 0;
   border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--shiue-text);
+  font-size: 15px;
   box-shadow: none;
   outline: none;
 }
@@ -100,12 +116,15 @@ html.theme-shiue .rin-search-submit {
   flex-shrink: 0;
   min-height: 44px;
   padding: 8px 22px;
+  border: 0;
   border-radius: var(--shiue-radius-control);
   background: var(--shiue-button-fill);
   color: var(--shiue-button-text);
+  white-space: nowrap;
 }
 html.theme-shiue .rin-search-submit:hover {
   background: var(--shiue-button-hover);
+  opacity: 1;
 }
 html.theme-shiue .rin-search-submit svg {
   display: none;

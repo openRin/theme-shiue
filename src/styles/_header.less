@@ -18,19 +18,72 @@
   border-bottom-color: var(--shiue-border);
 }
 
+.shiue-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
 .shiue-site-name {
-  flex-shrink: 0;
+  display: block;
   font-size: 22px;
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: -0.035em;
   color: var(--shiue-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shiue-site-desc {
+  display: block;
+  max-width: 32ch;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--rin-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .shiue-header-right {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 8px;
   overflow: visible;
+}
+
+.shiue-header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--shiue-border);
+  border-radius: var(--shiue-radius-control);
+  background: var(--shiue-surface);
+  color: var(--shiue-text-soft);
+  transition:
+    transform 280ms var(--shiue-ease-spring),
+    color var(--shiue-motion-fast),
+    background-color var(--shiue-motion-fast),
+    border-color var(--shiue-motion-fast);
+}
+.shiue-header-icon-btn:hover,
+.shiue-header-icon-btn:focus-visible {
+  color: var(--shiue-text);
+  background: var(--shiue-surface-muted);
+  border-color: var(--shiue-border-hover);
+}
+.shiue-header-icon-btn:active {
+  transform: scale(0.94);
 }
 
 .shiue-nav {

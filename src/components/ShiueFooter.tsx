@@ -13,6 +13,7 @@ export function ShiueFooter({ site, rssHref, footerExtra }: Props) {
       : "2020";
   const currentYear = String(new Date().getFullYear());
   const yearRange = footerSince === currentYear ? currentYear : `${footerSince}–${currentYear}`;
+  const showAdminLink = site.embeddedAdminEnabled && site.themeSettings.showAdminEntry !== false;
 
   return (
     <footer class="shiue-footer">
@@ -33,7 +34,7 @@ export function ShiueFooter({ site, rssHref, footerExtra }: Props) {
             ·
           </span>
           <a href={rssHref}>RSS</a>
-          {site.embeddedAdminEnabled ? (
+          {showAdminLink ? (
             <>
               <span class="shiue-footer-dot" aria-hidden="true">
                 ·

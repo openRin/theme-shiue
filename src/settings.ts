@@ -53,10 +53,62 @@ export const themeShiueSettingsSchema = [
   {
     key: "enableMasonry",
     label: "Enable Waterfall Masonry",
+    description: "Use a staggered waterfall layout; turn off for uniform-height grid cards",
     i18n: {
-      "zh-CN": { label: "启用瀑布流布局" },
-      "zh-TW": { label: "啟用瀑布流版面" },
-      ja: { label: "メイソンリー表示を有効化" },
+      "zh-CN": {
+        label: "启用瀑布流布局",
+        description: "开启后使用错落瀑布流排列；关闭后切换为等高网格卡片",
+      },
+      "zh-TW": {
+        label: "啟用瀑布流版面",
+        description: "開啟後使用錯落瀑布流排列；關閉後切換為等高網格卡片",
+      },
+      ja: {
+        label: "メイソンリー表示を有効化",
+        description: "オンで段違いのメイソンリー配置、オフで高さ揃えのグリッドカード表示に切り替えます",
+      },
+    },
+    type: "boolean",
+    defaultValue: true,
+  },
+  {
+    key: "showSiteDescription",
+    label: "Show Site Subtitle",
+    description: "Display the site description below the site title in the header",
+    i18n: {
+      "zh-CN": {
+        label: "显示站点副标题",
+        description: "在顶部导航栏站点名称下方显示站点简介",
+      },
+      "zh-TW": {
+        label: "顯示站點副標題",
+        description: "在頂部導覽列站點名稱下方顯示站點簡介",
+      },
+      ja: {
+        label: "サイトサブタイトルを表示",
+        description: "ヘッダーのサイト名の下にサイトの説明を表示します",
+      },
+    },
+    type: "boolean",
+    defaultValue: true,
+  },
+  {
+    key: "showAdminEntry",
+    label: "Show Admin Entry",
+    description: "Show a quick link to the admin dashboard in the navigation bar",
+    i18n: {
+      "zh-CN": {
+        label: "显示管理后台入口",
+        description: "在顶部导航栏显示快速进入管理后台的入口图标",
+      },
+      "zh-TW": {
+        label: "顯示管理後台入口",
+        description: "在頂部導覽列顯示快速進入管理後台的入口圖示",
+      },
+      ja: {
+        label: "管理画面への入口を表示",
+        description: "ナビゲーションバーに管理画面へのクイックリンクを表示します",
+      },
     },
     type: "boolean",
     defaultValue: true,

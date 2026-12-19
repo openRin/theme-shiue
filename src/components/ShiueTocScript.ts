@@ -127,6 +127,10 @@ export const TOC_ENHANCE_SOURCE = `
     const delta = top - w.scrollY;
     const behavior = abs(delta) > 2 * w.innerHeight || rm() ? "auto" : "smooth";
     w.scrollTo({ top, behavior });
+    if (typeof target.hasAttribute === "function" && !target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+    }
+    if (typeof target.focus === "function") target.focus({ preventScroll: true });
     if (tocSetActive) tocSetActive(target);
     watchSettle(target, off);
   });

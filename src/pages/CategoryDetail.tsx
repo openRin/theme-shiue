@@ -54,7 +54,9 @@ export function CategoryDetail({
           </>
         ))}
         <Icon icon={ChevronRight} size={13} class="shiue-category-crumb-sep" />
-        <span class="shiue-category-crumb-current">{category.name}</span>
+        <span class="shiue-category-crumb-current" aria-current="page">
+          {category.name}
+        </span>
       </nav>
 
       <header class="shiue-page-heading shiue-page-heading--terms">

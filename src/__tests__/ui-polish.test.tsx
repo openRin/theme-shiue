@@ -317,4 +317,34 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(responsiveLess).toContain(":where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav");
     expect(responsiveLess).toContain("html.theme-shiue:not(.shiue-js) .shiue-header:not(.is-menu-ready) .shiue-nav");
   });
+
+  test("uses high-contrast dark controls and scopes content-visibility away from masonry", () => {
+    const tokensLess = readFileSync(resolve(import.meta.dir, "../styles/_tokens.less"), "utf8");
+    const darkBlock =
+      tokensLess.match(/html\.theme-shiue\.dark,\s*html\.theme-shiue\[data-color-mode="dark"\]\s*\{([\s\S]*?)\}/)?.[1] ??
+      "";
+    expect(darkBlock).toContain("--shiue-button-fill: #f4f4f5;");
+    expect(darkBlock).toContain("--shiue-button-hover: #e4e4e7;");
+    expect(darkBlock).toContain("--shiue-button-pressed: #d4d4d8;");
+    expect(darkBlock).toContain("--shiue-button-text: #18181b;");
+    expect(darkBlock).toContain("--shiue-nav-active-fill: #f4f4f5;");
+    expect(darkBlock).toContain("--shiue-nav-active-text: #18181b;");
+
+    const entryLess = readFileSync(resolve(import.meta.dir, "../styles/_entry.less"), "utf8");
+    expect(entryLess).not.toContain("html.theme-shiue.dark .shiue-entry-lock-btn");
+
+    const homeLess = readFileSync(resolve(import.meta.dir, "../styles/_home.less"), "utf8");
+    const nonMasonryCard =
+      homeLess.match(/\.shiue-article-list:not\(\.is-masonry\)\s+\.shiue-post-card\s*\{([\s\S]*?)\}/)?.[1] ??
+      "";
+    expect(nonMasonryCard).toContain("content-visibility: auto;");
+    expect(nonMasonryCard).toContain("contain-intrinsic-size: auto 340px;");
+    const basePostCard = homeLess.match(/^\.shiue-post-card\s*\{([\s\S]*?)\}/m)?.[1] ?? "";
+    expect(basePostCard).not.toContain("content-visibility");
+
+    const pagesLess = readFileSync(resolve(import.meta.dir, "../styles/_pages.less"), "utf8");
+    const momentItem = pagesLess.match(/\.shiue-moment-item\s*\{([\s\S]*?)\}/)?.[1] ?? "";
+    expect(momentItem).toContain("content-visibility: auto;");
+    expect(momentItem).toContain("contain-intrinsic-size: auto 180px;");
+  });
 });

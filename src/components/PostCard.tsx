@@ -32,10 +32,10 @@ export function PostCard({ entry, site, eager = false }: Props) {
   return (
     <article class="shiue-post-card">
       {showCover && entry.coverImage ? (
-        <a class="shiue-card-cover" href={href} tabindex={-1}>
+        <a class="shiue-card-cover" href={href} tabindex={-1} aria-hidden="true">
           <img
             src={entry.coverImage}
-            alt={entry.title}
+            alt=""
             loading={eager ? "eager" : "lazy"}
             decoding="async"
             data-rin-blurhash={coverBlurhash}

@@ -8,6 +8,11 @@ type Listener = (event: unknown) => void;
 interface FakeHeading {
   id: string;
   topDoc: number;
+  attrs: Map<string, string>;
+  focusCalls: Array<unknown>;
+  hasAttribute: (name: string) => boolean;
+  setAttribute: (name: string, value: string) => void;
+  focus: (opts?: unknown) => void;
   closest: (sel: string) => unknown;
   getBoundingClientRect: () => { top: number; bottom: number; height: number };
 }
@@ -31,7 +36,7 @@ function createFakeEnv(options: {
   headerOffsetVar?: string;
   reducedMotion?: boolean;
   mobileOpen?: boolean;
-  headings: Array<{ id: string; topDoc: number; href?: string }>;
+  headings: Array<{ id: string; topDoc: number; href?: string; tabindex?: string }>;
   listClientHeight?: number;
   listScrollHeight?: number;
 }) {
@@ -72,9 +77,17 @@ function createFakeEnv(options: {
 
   const headingMap = new Map<string, FakeHeading>();
   for (const h of options.headings) {
+    const attrs = new Map<string, string>();
+    if (h.tabindex !== undefined) attrs.set("tabindex", h.tabindex);
+    const focusCalls: Array<unknown> = [];
     const entry: FakeHeading = {
       id: h.id,
       topDoc: h.topDoc,
+      attrs,
+      focusCalls,
+      hasAttribute: (name: string) => attrs.has(name),
+      setAttribute: (name: string, value: string) => attrs.set(name, value),
+      focus: (opts?: unknown) => focusCalls.push(opts),
       closest: (sel: string) => (sel === ".rin-prose" ? prose : null),
       getBoundingClientRect: () => {
         const extra = mobileOpen ? mobileShift : 0;
@@ -251,6 +264,7 @@ function createFakeEnv(options: {
   };
 
   return {
+    headingMap,
     desktopLinks,
     mobileLinks,
     tocList,
@@ -445,5 +459,25 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
     env.setScrollY(20200 - 800);
     env.emitScroll();
     expect(env.desktopLinks[39]!.attrs.get("aria-current")).toBe("location");
+  });
+
+  test("moves focus to destination heading with preventScroll without overwriting existing tabindex", () => {
+    const env = createFakeEnv({
+      innerHeight: 800,
+      headings: [
+        { id: "plain", topDoc: 600 },
+        { id: "preset", topDoc: 1200, tabindex: "0" },
+      ],
+    });
+
+    expect(env.clickLink(env.desktopLinks[0]!)).toBe(true);
+    const plain = env.headingMap.get("plain")!;
+    expect(plain.attrs.get("tabindex")).toBe("-1");
+    expect(plain.focusCalls).toEqual([{ preventScroll: true }]);
+
+    expect(env.clickLink(env.desktopLinks[1]!)).toBe(true);
+    const preset = env.headingMap.get("preset")!;
+    expect(preset.attrs.get("tabindex")).toBe("0");
+    expect(preset.focusCalls).toEqual([{ preventScroll: true }]);
   });
 });

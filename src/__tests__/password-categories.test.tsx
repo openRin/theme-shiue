@@ -97,6 +97,10 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     );
     expect(homeHtml).toContain("shiue-protected-pill");
     expect(homeHtml).toContain("Protected");
+    const coverLink = homeHtml.match(/<a class="shiue-card-cover"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+    expect(coverLink).toContain('tabindex="-1"');
+    expect(coverLink).toContain('aria-hidden="true"');
+    expect(coverLink).toContain('alt=""');
 
     const entryHtml = await renderHtmlDocument(
       themeShiue.pages.Entry!({
@@ -232,6 +236,9 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     expect(detailHtml).toContain("shiue-category-breadcrumb");
     expect(detailHtml).toContain('href="/categories"');
     expect(detailHtml).toContain('href="/categories/engineering"');
+    expect(detailHtml).toContain(
+      '<span class="shiue-category-crumb-current" aria-current="page">Cloudflare Workers</span>',
+    );
     expect(detailHtml).toContain("Cloudflare Workers");
     expect(detailHtml).toContain("Edge runtime tips");
     expect(detailHtml).toContain('href="/categories/workers/page/2"');

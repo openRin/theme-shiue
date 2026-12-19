@@ -53,7 +53,7 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
           {moments.map((moment) => {
             const layout = mediaGridLayout(moment.media.length);
             return (
-              <article class="shiue-moment-item">
+              <article class="shiue-moment-item" data-rin-lightbox-group="">
                 <div class="shiue-moment-avatar" aria-hidden="true">
                   {moment.authorAvatar ? (
                     <img src={moment.authorAvatar} alt={moment.authorName} loading="lazy" />

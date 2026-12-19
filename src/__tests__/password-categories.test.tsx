@@ -124,6 +124,12 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     expect(entryHtml).not.toContain('class="rin-prose shiue-prose"');
     expect(entryHtml).toContain("data-shiue-desktop-toc");
     expect(entryHtml).toContain("data-rin-ai-summary");
+    expect(entryHtml).toContain('<p data-rin-ai-summary-body=""></p>');
+    expect(entryHtml).not.toContain("classic-ai-summary-body");
+    expect(entryHtml).toContain('<div class="shiue-toc-panel" data-rin-comments-toc-anchor="">');
+    expect(
+      entryHtml.match(/<ul class="shiue-toc-list" data-rin-toc-list=""><\/ul>/g) ?? [],
+    ).toHaveLength(2);
   });
 
   test("renders clickable category badges on PostCard and Entry header", async () => {

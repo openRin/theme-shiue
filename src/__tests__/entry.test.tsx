@@ -157,6 +157,32 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
     );
   });
 
+  test("renders generic data-rin-* TOC and comments anchor attributes", async () => {
+    const site = createTestSite();
+    const html = await renderHtmlDocument(
+      themeShiue.pages.Entry!({
+        model: {
+          site,
+          entry: createTestEntry({
+            toc: [
+              { id: "intro", text: "Intro", depth: 2 },
+              { id: "details", text: "Details", depth: 2 },
+            ],
+          }),
+          stats: { entryId: 9, pv: 0, uv: 0 },
+          comments: [],
+        },
+        slots: {},
+        render: { origin: "https://rin.example", pathname: "/post/dedup-post" },
+      }),
+    );
+
+    const tocListMatches = html.match(/<ul class="shiue-toc-list" data-rin-toc-list="">/g) ?? [];
+    expect(tocListMatches).toHaveLength(2);
+    expect(html).toContain('<div class="shiue-toc-panel" data-rin-comments-toc-anchor="">');
+    expect(html).not.toContain("classic-ai-summary-body");
+  });
+
   test("styles hide empty admin actions hook and obey Less import boundaries", () => {
     const stylesDir = resolve(import.meta.dir, "../styles");
     const entryLess = readFileSync(resolve(stylesDir, "_entry.less"), "utf8");

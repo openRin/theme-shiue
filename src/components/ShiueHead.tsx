@@ -6,6 +6,32 @@ import {
 } from "@openrin/theme-sdk";
 import { HEAD_THEME_SCRIPT } from "./ShiueThemeScript.ts";
 
+type SiteFaviconVariants = {
+  sm?: string;
+  md?: string;
+  apple?: string;
+};
+
+type ShiueSiteViewModel = ThemeSiteViewModel & {
+  siteFaviconVariants?: SiteFaviconVariants;
+};
+
+function inferFaviconMimeType(href: string): string | undefined {
+  const clean = href.split(/[?#]/, 1)[0]?.toLowerCase() ?? "";
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".svg")) return "image/svg+xml";
+  if (clean.endsWith(".ico")) return "image/x-icon";
+  if (clean.endsWith(".jpg") || clean.endsWith(".jpeg")) return "image/jpeg";
+  if (clean.endsWith(".avif")) return "image/avif";
+  return undefined;
+}
+
+function isSvgHref(href: string): boolean {
+  const clean = href.split(/[?#]/, 1)[0]?.toLowerCase() ?? "";
+  return clean.endsWith(".svg");
+}
+
 interface Props {
   site: ThemeSiteViewModel;
   render: ThemeRenderContext;
@@ -37,6 +63,12 @@ export function ShiueHead({
     typeof site.themeSettings.maxColumns === "string" ? site.themeSettings.maxColumns : "4";
 
   const faviconHref = site.siteFavicon?.trim() || "/favicon.png";
+  const isSvgFavicon = isSvgHref(faviconHref);
+  const faviconVariants = (site as ShiueSiteViewModel).siteFaviconVariants;
+  const smFavicon = faviconVariants?.sm?.trim() || "";
+  const mdFavicon = faviconVariants?.md?.trim() || "";
+  const appleFavicon = faviconVariants?.apple?.trim() || "";
+  const hasFaviconVariants = !isSvgFavicon && Boolean(smFavicon || mdFavicon || appleFavicon);
   const canonicalUrl = `${render.origin}${canonicalPath ?? render.pathname}`;
   const resolvedOgImage = ogImage
     ? ogImage.startsWith("http://") || ogImage.startsWith("https://")
@@ -57,11 +89,32 @@ export function ShiueHead({
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <link
-        rel="icon"
-        href={faviconHref}
-        type={faviconHref.endsWith(".png") ? "image/png" : undefined}
-      />
+      {hasFaviconVariants ? (
+        <>
+          {smFavicon ? (
+            <link
+              rel="icon"
+              href={smFavicon}
+              sizes="32x32"
+              type={inferFaviconMimeType(smFavicon)}
+            />
+          ) : null}
+          {mdFavicon ? (
+            <link
+              rel="icon"
+              href={mdFavicon}
+              sizes="64x64"
+              type={inferFaviconMimeType(mdFavicon)}
+            />
+          ) : null}
+          {!smFavicon && !mdFavicon ? (
+            <link rel="icon" href={faviconHref} type={inferFaviconMimeType(faviconHref)} />
+          ) : null}
+          <link rel="apple-touch-icon" href={appleFavicon || faviconHref} sizes="180x180" />
+        </>
+      ) : (
+        <link rel="icon" href={faviconHref} type={inferFaviconMimeType(faviconHref)} />
+      )}
       <title>{pageTitle}</title>
       <meta name="description" content={pageDesc} />
       <link rel="canonical" href={canonicalUrl} />

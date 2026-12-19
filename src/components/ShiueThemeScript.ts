@@ -51,15 +51,70 @@ function compactInlineJs(source: string): string {
 }
 
 export const HEAD_THEME_SCRIPT = compactInlineJs(`(() => {
+  const r = document.documentElement;
+  r.classList.add("shiue-js");
   try {
     const s = localStorage.getItem("rin-theme-mode"),
       p = s === "light" || s === "dark" || s === "auto" ? s : "auto",
-      d = p === "dark" || (p === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches),
-      r = document.documentElement;
+      d = p === "dark" || (p === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     r.dataset.colorPreference = p;
     r.dataset.colorMode = d ? "dark" : "light";
     r.classList.toggle("dark", d);
   } catch {}
+})();`);
+
+export const HEADER_ENHANCE_SCRIPT = compactInlineJs(`(() => {
+  const d = document, w = window,
+    on = (t, e, f, o) => t.addEventListener(e, f, o),
+    mq = (q) => w.matchMedia(q),
+    hdr = d.querySelector(".shiue-header");
+  if (!hdr) return;
+  let sc;
+  const upd = () => {
+    const v = w.scrollY > 24;
+    if (v !== sc) { hdr.classList.toggle("is-scrolled", v); sc = v; }
+  };
+  on(w, "scroll", upd, { passive: true });
+  upd();
+
+  const btn = hdr.querySelector(".shiue-nav-toggle"), nav = hdr.querySelector(".shiue-nav");
+  if (!btn || !nav) return;
+  const mob = mq("(max-width: 600px)"), AE = "aria-expanded", MA = "is-menu-animated",
+    cl = hdr.classList,
+    focusBtn = () => btn.focus({ preventScroll: true }),
+    setOpen = (o) => {
+      const a = mob.matches && o;
+      btn.setAttribute(AE, String(a));
+      btn.setAttribute("aria-label", a ? btn.dataset.closeLabel || "Close menu" : btn.dataset.openLabel || "Open menu");
+      nav.inert = mob.matches && !a;
+      nav.setAttribute("aria-hidden", String(nav.inert));
+    };
+  btn.hidden = false;
+  cl.add("is-menu-ready");
+  setOpen(false);
+  on(btn, "click", () => { cl.add(MA); setOpen(btn.getAttribute(AE) !== "true"); });
+  on(nav, "click", (e) => { if (e.target instanceof Element && e.target.closest("a")) setOpen(false); });
+  on(d, "click", (e) => { if (!btn.contains(e.target) && !nav.contains(e.target)) setOpen(false); });
+  on(d, "keydown", (e) => {
+    if (e.key !== "Escape" || btn.getAttribute(AE) !== "true") return;
+    e.preventDefault();
+    setOpen(false);
+    focusBtn();
+  });
+  on(hdr, "focusout", (e) => {
+    if (btn.contains(e.relatedTarget) || nav.contains(e.relatedTarget)) return;
+    const rs = mob.matches && nav.contains(e.target) && !e.relatedTarget && getComputedStyle(nav).visibility === "hidden" && d.hasFocus();
+    setOpen(false);
+    if (rs) focusBtn();
+  });
+  on(mob, "change", () => {
+    const rs = mob.matches && nav.contains(d.activeElement);
+    cl.remove(MA);
+    setOpen(false);
+    if (rs) focusBtn();
+  });
+  on(w, "pagehide", () => { cl.remove(MA); setOpen(false); });
+  on(w, "pageshow", (e) => { if (e.persisted) { cl.remove(MA); setOpen(false); } });
 })();`);
 
 export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
@@ -86,57 +141,6 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     const ex = r.classList.contains(D) ? D : L;
     if (r.dataset.colorMode !== ex) r.dataset.colorMode = ex;
   }).observe(r, { attributes: true, attributeFilter: ["class"] });
-
-  // Header scroll state & mobile navigation menu
-  const hdr = d.querySelector(".shiue-header");
-  if (hdr) {
-    let sc;
-    const upd = () => {
-      const v = w.scrollY > 24;
-      if (v !== sc) { hdr.classList.toggle("is-scrolled", v); sc = v; }
-    };
-    on(w, "scroll", upd, { passive: true });
-    upd();
-
-    const btn = hdr.querySelector(".shiue-nav-toggle"), nav = hdr.querySelector(".shiue-nav");
-    if (btn && nav) {
-      const mob = mq("(max-width: 600px)"), AE = "aria-expanded", MA = "is-menu-animated",
-        cl = hdr.classList,
-        focusBtn = () => btn.focus({ preventScroll: true }),
-        setOpen = (o) => {
-          const a = mob.matches && o;
-          btn.setAttribute(AE, String(a));
-          btn.setAttribute("aria-label", a ? btn.dataset.closeLabel || "Close menu" : btn.dataset.openLabel || "Open menu");
-          nav.inert = mob.matches && !a;
-          nav.setAttribute("aria-hidden", String(nav.inert));
-        };
-      btn.hidden = false;
-      cl.add("is-menu-ready");
-      setOpen(false);
-      on(btn, "click", () => { cl.add(MA); setOpen(btn.getAttribute(AE) !== "true"); });
-      on(nav, "click", (e) => { if (e.target instanceof Element && e.target.closest("a")) setOpen(false); });
-      on(d, "click", (e) => { if (!btn.contains(e.target) && !nav.contains(e.target)) setOpen(false); });
-      on(d, "keydown", (e) => {
-        if (e.key !== "Escape" || btn.getAttribute(AE) !== "true") return;
-        e.preventDefault();
-        setOpen(false);
-        focusBtn();
-      });
-      on(hdr, "focusout", (e) => {
-        if (btn.contains(e.relatedTarget) || nav.contains(e.relatedTarget)) return;
-        const rs = mob.matches && nav.contains(e.target) && !e.relatedTarget && getComputedStyle(nav).visibility === "hidden" && d.hasFocus();
-        setOpen(false);
-        if (rs) focusBtn();
-      });
-      on(mob, "change", () => {
-        const rs = mob.matches && nav.contains(d.activeElement);
-        cl.remove(MA);
-        setOpen(false);
-        if (rs) focusBtn();
-      });
-      on(w, "pagehide", () => { cl.remove(MA); setOpen(false); });
-    }
-  }
 
   // Masonry layout
   const abs = Math.abs;

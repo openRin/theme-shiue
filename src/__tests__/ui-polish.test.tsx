@@ -277,4 +277,44 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     );
     expect(noVersionHtml).toContain("<span>Rin / Shiue</span>");
   });
+
+  test("prevents mobile navbar from rendering desktop layout before footer scripts or on page switches (openRin/Rin#644)", async () => {
+    const render = {
+      origin: "https://rin.example",
+      pathname: "/",
+      footerExtra: '<script src="https://example.invalid/blocking.js"></script>',
+    };
+    const html = await renderHtmlDocument(
+      themeShiue.pages.Home!({
+        model: { site: createTestSite("en"), entries: [], total: 0, page: 1, pageSize: 10 },
+        slots: {},
+        render,
+      }),
+    );
+
+    const headMatch = html.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? "";
+    expect(headMatch).toContain("shiue-js");
+
+    const headerEndIdx = html.indexOf("</header>");
+    const mainStartIdx = html.indexOf("<main");
+    const blockingScriptIdx = html.indexOf("blocking.js");
+    const menuReadyIdx = html.indexOf("is-menu-ready");
+    expect(headerEndIdx).toBeGreaterThan(-1);
+    expect(mainStartIdx).toBeGreaterThan(headerEndIdx);
+    expect(blockingScriptIdx).toBeGreaterThan(mainStartIdx);
+    expect(menuReadyIdx).toBeGreaterThan(headerEndIdx);
+    expect(menuReadyIdx).toBeLessThan(mainStartIdx);
+    expect(menuReadyIdx).toBeLessThan(blockingScriptIdx);
+
+    const baseLess = readFileSync(resolve(import.meta.dir, "../styles/_base.less"), "utf8");
+    expect(baseLess).toContain("overflow-x: clip;");
+
+    const responsiveLess = readFileSync(
+      resolve(import.meta.dir, "../styles/_responsive.less"),
+      "utf8",
+    );
+    expect(responsiveLess).toContain("html.theme-shiue.shiue-js .shiue-nav-toggle[hidden]");
+    expect(responsiveLess).toContain(":where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav");
+    expect(responsiveLess).toContain("html.theme-shiue:not(.shiue-js) .shiue-header:not(.is-menu-ready) .shiue-nav");
+  });
 });

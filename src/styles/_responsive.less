@@ -90,6 +90,9 @@
     max-width: 100%;
     font-size: 11px;
   }
+  html.theme-shiue.shiue-js .shiue-nav-toggle[hidden] {
+    display: flex !important;
+  }
   .shiue-nav-toggle {
     display: flex;
     align-items: center;
@@ -105,6 +108,11 @@
   .shiue-nav-toggle[aria-expanded="true"] {
     background: var(--shiue-hover);
   }
+  html.theme-shiue:not(.shiue-js) .shiue-header:not(.is-menu-ready) .shiue-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  :where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav,
   .shiue-header.is-menu-ready .shiue-nav {
     position: absolute;
     top: calc(100% + 16px);
@@ -134,6 +142,7 @@
       overflow: visible;
     }
   }
+  :where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav-actions,
   .shiue-header.is-menu-ready .shiue-nav-actions {
     order: -1;
     display: flex;
@@ -173,6 +182,8 @@
     white-space: normal;
     border: 0;
   }
+  :where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav > a,
+  :where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav > a.shiue-nav-link--icon-only,
   .shiue-header.is-menu-ready .shiue-nav > a,
   .shiue-header.is-menu-ready .shiue-nav > a.shiue-nav-link--icon-only {
     display: flex;
@@ -181,9 +192,11 @@
     min-height: 44px;
     padding: 10px 16px;
   }
+  :where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav > a[data-rin-tooltip]::after,
   .shiue-header.is-menu-ready .shiue-nav > a[data-rin-tooltip]::after {
     display: none;
   }
+  :where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav > a:focus-visible,
   .shiue-header.is-menu-ready .shiue-nav > a:focus-visible {
     outline-offset: -4px;
   }

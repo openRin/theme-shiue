@@ -9,7 +9,7 @@ import {
 import { ShiueFooter } from "../components/ShiueFooter.tsx";
 import { ShiueHead } from "../components/ShiueHead.tsx";
 import { ShiueHeader } from "../components/ShiueHeader.tsx";
-import { BODY_ENHANCE_SCRIPT } from "../components/ShiueThemeScript.ts";
+import { BODY_ENHANCE_SCRIPT, HEADER_ENHANCE_SCRIPT } from "../components/ShiueThemeScript.ts";
 import { getShiueLabels } from "../labels.ts";
 
 type ShiueRenderContext = ThemeRenderContext & {
@@ -98,6 +98,7 @@ export function BaseLayout({
           homeHref={homeHref}
           headerActions={headerActions}
         />
+        <InlineScript code={HEADER_ENHANCE_SCRIPT} />
 
         {render.pageBanner ? (
           <div class="rin-slot-banner shiue-slot-banner">{render.pageBanner}</div>

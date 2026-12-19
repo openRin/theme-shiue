@@ -68,6 +68,7 @@ describe("theme-shiue Moments WeChat feed & pagination", () => {
 
     expect(html).toContain("shiue-moments-feed");
     expect(html).toContain("shiue-moment-item");
+    expect(html).toContain('<article class="shiue-moment-item" data-rin-lightbox-group="">');
     expect(html).toContain("shiue-moment-avatar");
     expect(html).toContain("https://img.example/avatar.webp");
     expect(html).toContain("<span>A</span>");

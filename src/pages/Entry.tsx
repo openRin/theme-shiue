@@ -133,7 +133,7 @@ export function Entry({
             ) : isProtected && site.modules["ai-summary"] ? (
               <aside class="shiue-ai-callout" data-rin-ai-summary="" hidden>
                 <div class="shiue-ai-callout-title">{site.t("entry.aiSummaryTitle")}</div>
-                <p class="classic-ai-summary-body" />
+                <p data-rin-ai-summary-body="" />
               </aside>
             ) : null}
 
@@ -141,7 +141,7 @@ export function Entry({
               <details class="shiue-mobile-toc">
                 <summary>{labels.tocLabel}</summary>
                 <nav aria-label={labels.tocLabel}>
-                  <ul class="shiue-toc-list">
+                  <ul class="shiue-toc-list" data-rin-toc-list="">
                     {entry.toc.map((item) => (
                       <li
                         style={`padding-left: ${Math.min(Math.max(0, item.depth - minTocDepth), 3) * 14}px`}
@@ -156,7 +156,7 @@ export function Entry({
               <details class="shiue-mobile-toc" data-shiue-mobile-toc="" hidden>
                 <summary>{labels.tocLabel}</summary>
                 <nav aria-label={labels.tocLabel}>
-                  <ul class="shiue-toc-list" />
+                  <ul class="shiue-toc-list" data-rin-toc-list="" />
                 </nav>
               </details>
             ) : null}
@@ -198,10 +198,10 @@ export function Entry({
 
         {hasToc ? (
           <aside class="shiue-desktop-toc" aria-label={labels.tocLabel}>
-            <div class="shiue-toc-panel">
+            <div class="shiue-toc-panel" data-rin-comments-toc-anchor="">
               <p aria-hidden="true">{labels.tocShortLabel}</p>
               <nav aria-label={labels.tocLabel}>
-                <ul class="shiue-toc-list">
+                <ul class="shiue-toc-list" data-rin-toc-list="">
                   {entry.toc.map((item) => (
                     <li
                       style={`padding-left: ${Math.min(Math.max(0, item.depth - minTocDepth), 3) * 12}px`}
@@ -220,10 +220,10 @@ export function Entry({
             aria-label={labels.tocLabel}
             hidden
           >
-            <div class="shiue-toc-panel">
+            <div class="shiue-toc-panel" data-rin-comments-toc-anchor="">
               <p aria-hidden="true">{labels.tocShortLabel}</p>
               <nav aria-label={labels.tocLabel}>
-                <ul class="shiue-toc-list" />
+                <ul class="shiue-toc-list" data-rin-toc-list="" />
               </nav>
             </div>
           </aside>

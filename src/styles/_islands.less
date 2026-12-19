@@ -61,6 +61,51 @@ html.theme-shiue {
   --rin-comment-reply-divider-border: 0;
   --rin-comment-reply-item-border-bottom: 1px solid var(--shiue-border);
   --rin-comment-reply-last-padding-bottom: 0;
+  --rin-comment-parent-link-color: var(--shiue-muted);
+  --rin-comment-parent-link-hover-color: var(--shiue-accent-text);
+  --rin-comment-highlight-bg: var(--shiue-accent-soft);
+  --rin-comment-highlight-ring: color-mix(in srgb, var(--shiue-accent-text) 28%, transparent);
+  --rin-comment-popover-bg: var(--shiue-surface);
+  --rin-comment-popover-border: 1px solid var(--shiue-border);
+  --rin-comment-popover-radius: var(--shiue-radius-surface);
+  --rin-comment-popover-shadow: var(--shiue-shadow-lift);
+}
+
+html.theme-shiue .rin-comment-popover .rin-input,
+html.theme-shiue .rin-comment-popover .rin-textarea {
+  border: 1px solid var(--shiue-control-border);
+  border-radius: 12px;
+  background: var(--shiue-surface);
+  color: var(--shiue-text);
+}
+
+html.theme-shiue .rin-comment-popover .rin-input:focus,
+html.theme-shiue .rin-comment-popover .rin-textarea:focus {
+  border-color: var(--shiue-focus);
+  outline: 2px solid color-mix(in srgb, var(--shiue-focus) 16%, transparent);
+  outline-offset: 0;
+}
+
+html.theme-shiue .rin-comment-popover .rin-button[data-variant="primary"] {
+  border-radius: var(--shiue-radius-control);
+  background: var(--shiue-button-fill);
+  color: var(--shiue-button-text);
+  border: 0;
+}
+
+html.theme-shiue .rin-comment-popover .rin-button[data-variant="primary"]:hover {
+  background: var(--shiue-button-hover);
+}
+
+html.theme-shiue .rin-comment-popover .rin-button[data-variant="secondary"] {
+  border-radius: var(--shiue-radius-control);
+  border: 1px solid var(--shiue-border);
+  background: var(--shiue-surface);
+  color: var(--shiue-text);
+}
+
+html.theme-shiue .rin-comment-popover .rin-button[data-variant="secondary"]:hover {
+  background: var(--shiue-hover);
 }
 
 /* Search Island aligned to Shiue pill searchbar + masonry cards */

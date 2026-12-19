@@ -154,13 +154,95 @@
   font-size: 12px;
 }
 
-/* Moments Cards */
-.shiue-moment-card {
-  padding: 22px 24px;
+/* Moments WeChat-style Feed */
+.shiue-moments-feed {
   border: 1px solid var(--shiue-card-border);
   border-radius: var(--shiue-radius-card);
   background: var(--shiue-surface);
   box-shadow: var(--shiue-shadow-rest);
+  overflow: hidden;
+}
+
+.shiue-moment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  border-top: 1px solid var(--shiue-border);
+
+  &:first-child {
+    border-top: none;
+  }
+}
+
+.shiue-moment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rin-surface-muted);
+  color: var(--shiue-text);
+  font-size: 15px;
+  font-weight: 600;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.shiue-moment-body {
+  min-width: 0;
+  flex: 1 1 0%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shiue-moment-author {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--shiue-text);
+  overflow-wrap: anywhere;
+}
+
+.shiue-moment-prose {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  p {
+    margin-block: 0.35em;
+  }
+}
+
+.shiue-moment-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.shiue-moment-time {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--shiue-text-soft);
 }
 
 /* Giant 404 */

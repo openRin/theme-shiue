@@ -1,9 +1,51 @@
+.shiue-moment-media-grid {
+  display: grid;
+  gap: 6px;
+  margin-top: 2px;
+
+  &[data-layout="single"] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 260px;
+
+    .shiue-moment-media {
+      aspect-ratio: auto;
+      max-height: 290px;
+      width: auto;
+      max-width: 100%;
+    }
+  }
+
+  &[data-layout="two"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 288px;
+  }
+
+  &[data-layout="three"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 384px;
+  }
+}
+
 .shiue-moment-media {
-  border-radius: var(--shiue-radius-surface);
+  border-radius: 8px;
   object-fit: cover;
   aspect-ratio: 1 / 1;
   width: 100%;
+  display: block;
   border: 1px solid var(--shiue-border);
+  cursor: zoom-in;
+}
+
+@media (max-width: 480px) {
+  .shiue-moment-item {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .shiue-moment-media-grid[data-layout="two"],
+  .shiue-moment-media-grid[data-layout="three"] {
+    max-width: 100%;
+  }
 }
 
 .shiue-page-heading-action {

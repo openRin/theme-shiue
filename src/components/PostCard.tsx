@@ -22,6 +22,12 @@ export function PostCard({ entry, site, eager = false }: Props) {
   const dateText = formatDateInTz(entry.publishedAt ?? entry.updatedAt, tz);
   const visibleTags = entry.tags.slice(0, 2);
   const showCover = site.themeSettings.showCoverInList !== false;
+  const blurhashEnabled = (site as { blurhashEnabled?: boolean }).blurhashEnabled !== false;
+  const rawCoverBlurhash = (entry as { coverBlurhash?: string | null }).coverBlurhash;
+  const coverBlurhash =
+    blurhashEnabled && typeof rawCoverBlurhash === "string" && rawCoverBlurhash.trim().length > 0
+      ? rawCoverBlurhash.trim()
+      : undefined;
 
   return (
     <article class="shiue-post-card">
@@ -32,6 +38,8 @@ export function PostCard({ entry, site, eager = false }: Props) {
             alt={entry.title}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
+            data-rin-blurhash={coverBlurhash}
+            data-rin-blurhash-mode={coverBlurhash ? "cover" : undefined}
           />
         </a>
       ) : null}

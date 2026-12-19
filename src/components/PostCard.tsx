@@ -12,7 +12,11 @@ interface Props {
 
 export function PostCard({ entry, site, eager = false }: Props) {
   const labels = getShiueLabels(site.locale);
-  const href = buildLocalizedPath(`/post/${entry.slug}`, site.locale, site.defaultLocale);
+  const href = buildLocalizedPath(
+    entry.path ?? `/post/${entry.slug}`,
+    site.locale,
+    site.defaultLocale,
+  );
   const dateText = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
   const visibleTags = entry.tags.slice(0, 2);
   const showCover = site.themeSettings.showCoverInList !== false;

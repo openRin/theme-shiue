@@ -146,6 +146,9 @@ export interface TagDetailPageViewModel {
   tagName: string;
   tagSlug: string;
   entries: EntrySummaryDTO[];
+  total?: number;
+  page?: number;
+  pageSize?: number;
 }
 
 export interface CategoriesPageViewModel {

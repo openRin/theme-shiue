@@ -31,7 +31,7 @@ export function Archive({ model, slots, render }: ThemePageProps<ArchivePageView
                   .slice(5, 10)
                   .replace("-", "/");
                 const href = buildLocalizedPath(
-                  `/post/${entry.slug}`,
+                  entry.path ?? `/post/${entry.slug}`,
                   site.locale,
                   site.defaultLocale,
                 );

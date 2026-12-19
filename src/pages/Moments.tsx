@@ -1,5 +1,6 @@
 import { buildPaginationHref, RawHtml, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import { formatDateTimeInTz, resolveSiteTimeZone } from "../lib/format-time.ts";
 import type { MomentsPageViewModel } from "../types.ts";
 
 function mediaGridLayout(count: number): "single" | "two" | "three" {
@@ -15,6 +16,7 @@ function authorInitial(name: string): string {
 
 export function Moments({ model, slots, render }: ThemePageProps<MomentsPageViewModel>) {
   const { site, moments } = model;
+  const tz = resolveSiteTimeZone(site);
   const total = model.total ?? moments.length;
   const page = Math.max(1, model.page ?? 1);
   const pageSize = Math.max(1, model.pageSize ?? 20);
@@ -85,7 +87,7 @@ export function Moments({ model, slots, render }: ThemePageProps<MomentsPageView
 
                   <footer class="shiue-moment-footer">
                     <time datetime={moment.createdAt} class="shiue-moment-time">
-                      {moment.createdAt.slice(0, 16).replace("T", " ")}
+                      {formatDateTimeInTz(moment.createdAt, tz)}
                     </time>
                   </footer>
                 </div>

@@ -5,6 +5,7 @@ import { Folder, Lock } from "lucide";
 import { EntryLockCard } from "../components/EntryLockCard.tsx";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import { formatDateInTz, resolveSiteTimeZone } from "../lib/format-time.ts";
 import type { EntryPageSlots, EntryPageViewModel } from "../types.ts";
 
 export function Entry({
@@ -16,8 +17,9 @@ export function Entry({
   const labels = getShiueLabels(site.locale);
   const isProtected = Boolean(entry.isProtected);
   const hasToc = !isProtected && entry.toc.length > 1;
-  const publishedDate = (entry.publishedAt ?? entry.updatedAt).slice(0, 10);
-  const updatedDate = entry.updatedAt.slice(0, 10);
+  const tz = resolveSiteTimeZone(site);
+  const publishedDate = formatDateInTz(entry.publishedAt ?? entry.updatedAt, tz);
+  const updatedDate = formatDateInTz(entry.updatedAt, tz);
   const licenseName =
     typeof site.themeSettings.articleLicense === "string" &&
     site.themeSettings.articleLicense.trim()

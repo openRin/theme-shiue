@@ -14,6 +14,18 @@ export interface ShiueLabels {
   friendsCount: (count: number) => string;
   browseTags: string;
   searchLink: string;
+  protectedBadge: string;
+  protectedTitle: string;
+  protectedDesc: string;
+  passwordHintLabel: string;
+  passwordPlaceholder: string;
+  unlockButton: string;
+  categoriesTitle: string;
+  categoriesSubtitle: string;
+  categoriesEmpty: string;
+  categoriesEmptyDetail: string;
+  allCategories: string;
+  categoriesCount: (count: number) => string;
 }
 
 const LABELS: Record<SupportedLocale, ShiueLabels> = {
@@ -31,6 +43,18 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     friendsCount: (count) => `${count} 位朋友`,
     browseTags: "浏览归档",
     searchLink: "搜索文章 →",
+    protectedBadge: "加密",
+    protectedTitle: "此文章已加密",
+    protectedDesc: "请输入访问密码以解锁完整内容。",
+    passwordHintLabel: "密码提示",
+    passwordPlaceholder: "输入访问密码",
+    unlockButton: "解锁阅读",
+    categoriesTitle: "分类",
+    categoriesSubtitle: "按层级分类浏览文章",
+    categoriesEmpty: "暂无分类。",
+    categoriesEmptyDetail: "该分类下暂无已发布文章。",
+    allCategories: "全部分类",
+    categoriesCount: (count) => `共 ${count} 个分类`,
   },
   "zh-TW": {
     articlesHeading: "文章",
@@ -46,6 +70,18 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     friendsCount: (count) => `${count} 位朋友`,
     browseTags: "瀏覽歸檔",
     searchLink: "搜尋文章 →",
+    protectedBadge: "加密",
+    protectedTitle: "此文章已加密",
+    protectedDesc: "請輸入存取密碼以解鎖完整內容。",
+    passwordHintLabel: "密碼提示",
+    passwordPlaceholder: "輸入存取密碼",
+    unlockButton: "解鎖閱讀",
+    categoriesTitle: "分類",
+    categoriesSubtitle: "依階層分類瀏覽文章",
+    categoriesEmpty: "尚無分類。",
+    categoriesEmptyDetail: "此分類下尚無已發布文章。",
+    allCategories: "全部分類",
+    categoriesCount: (count) => `共 ${count} 個分類`,
   },
   en: {
     articlesHeading: "Articles",
@@ -61,6 +97,18 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     friendsCount: (count) => `${count} friends`,
     browseTags: "Browse archive",
     searchLink: "Search posts →",
+    protectedBadge: "Protected",
+    protectedTitle: "Password Protected",
+    protectedDesc: "Enter the password to unlock and read this post.",
+    passwordHintLabel: "Hint",
+    passwordPlaceholder: "Enter password",
+    unlockButton: "Unlock",
+    categoriesTitle: "Categories",
+    categoriesSubtitle: "Browse articles by hierarchical category",
+    categoriesEmpty: "No categories yet.",
+    categoriesEmptyDetail: "No published articles in this category.",
+    allCategories: "All Categories",
+    categoriesCount: (count) => `${count} categories`,
   },
   ja: {
     articlesHeading: "記事",
@@ -76,6 +124,18 @@ const LABELS: Record<SupportedLocale, ShiueLabels> = {
     friendsCount: (count) => `${count} 人のフレンド`,
     browseTags: "アーカイブを見る",
     searchLink: "記事を検索 →",
+    protectedBadge: "保護済み",
+    protectedTitle: "パスワード保護された記事",
+    protectedDesc: "閲覧するにはパスワードを入力してください。",
+    passwordHintLabel: "ヒント",
+    passwordPlaceholder: "パスワードを入力",
+    unlockButton: "ロック解除",
+    categoriesTitle: "カテゴリー",
+    categoriesSubtitle: "階層別のカテゴリーから記事を探す",
+    categoriesEmpty: "カテゴリーはまだありません。",
+    categoriesEmptyDetail: "このカテゴリーに公開された記事はありません。",
+    allCategories: "すべてのカテゴリー",
+    categoriesCount: (count) => `${count} 件のカテゴリー`,
   },
 };
 

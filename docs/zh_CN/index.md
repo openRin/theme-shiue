@@ -13,7 +13,7 @@ theme-shiue/
 │   ├── zh_CN/index.md
 │   └── en_US/index.md
 └── src/
-    ├── index.ts                 # defineTheme 入口：注册 Layout、9 个页面与 shiue 样式
+    ├── index.ts                 # defineTheme 入口：注册 Layout、11 个页面与 shiue 样式
     ├── meta.ts                  # 轻量元数据（不含 builtInThemeToggle，复用宿主顶栏切换器）
     ├── settings.ts              # 8 项主题可配置项 Schema
     ├── labels.ts                # 主题内置多语言标签（菜单、目录、许可协议文案等）
@@ -21,7 +21,8 @@ theme-shiue/
     ├── layouts/
     │   └── BaseLayout.tsx       # HTML 壳层，编排页头、导航、主区域、页脚与客户端增强脚本
     ├── components/
-    │   ├── PostCard.tsx         # 瀑布流文章卡片（封面、摘要、日期与标签）
+    │   ├── EntryLockCard.tsx    # 加密文章解锁卡片（entry-unlock Island 挂载点）
+    │   ├── PostCard.tsx         # 瀑布流文章卡片（封面、分类、加密徽标、摘要、日期与标签）
     │   ├── ShiueHead.tsx        # <head> 元数据、OG/Twitter 标签、按需 KaTeX 与主题变量注入
     │   ├── ShiueHeader.tsx      # 吸顶胶囊导航栏与无障碍移动端抽屉菜单按钮
     │   ├── ShiueFooter.tsx      # 版权年份范围、RSS 与自定义页脚 HTML
@@ -32,6 +33,8 @@ theme-shiue/
     │   ├── Archive.tsx          # 归档页
     │   ├── Tags.tsx             # 标签页
     │   ├── TagDetail.tsx        # 标签详情页
+    │   ├── Categories.tsx       # 分类索引页（树形层级）
+    │   ├── CategoryDetail.tsx   # 分类详情页（面包屑、子分类与瀑布流分页）
     │   ├── Moments.tsx          # 随笔页
     │   ├── Friends.tsx          # 友链页
     │   ├── Search.tsx           # 搜索页

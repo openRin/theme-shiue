@@ -1,6 +1,8 @@
 import { LOCALE_LABELS } from "@openrin/contracts/lite";
 import { buildLocalizedPath } from "@openrin/i18n/routing";
-import { RawHtml, type ThemePageProps } from "@openrin/theme-sdk";
+import { Icon, RawHtml, type ThemePageProps } from "@openrin/theme-sdk";
+import { Folder, Lock } from "lucide";
+import { EntryLockCard } from "../components/EntryLockCard.tsx";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 import type { EntryPageSlots, EntryPageViewModel } from "../types.ts";
@@ -48,7 +50,10 @@ export function Entry({
 }: ThemePageProps<EntryPageViewModel, EntryPageSlots>) {
   const { site, entry } = model;
   const labels = getShiueLabels(site.locale);
+  const isProtected = Boolean(entry.isProtected);
+  const hasToc = !isProtected && entry.toc.length > 1;
   const showCover =
+    !isProtected &&
     site.themeSettings.showCoverInEntry === true &&
     Boolean(entry.coverImage) &&
     !isCoverDuplicatedInProse(entry.coverImage!, entry.renderedHtml);
@@ -109,7 +114,27 @@ export function Entry({
                     {site.t("entry.updatedOn")} {updatedDate}
                   </time>
                 ) : null}
-                <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
+                {isProtected ? (
+                  <span class="shiue-entry-protected-badge">
+                    <Icon icon={Lock} size={12} />
+                    <span>{labels.protectedBadge}</span>
+                  </span>
+                ) : (
+                  <span>{site.t("entry.readingTime", { minutes: entry.readingTimeMinutes })}</span>
+                )}
+                {entry.category ? (
+                  <a
+                    href={buildLocalizedPath(
+                      `/categories/${entry.category.slug}`,
+                      site.locale,
+                      site.defaultLocale,
+                    )}
+                    class="shiue-category-badge"
+                  >
+                    <Icon icon={Folder} size={12} />
+                    <span>{entry.category.name}</span>
+                  </a>
+                ) : null}
                 {slots.entryMeta}
                 <span
                   class="shiue-entry-admin-actions"
@@ -145,14 +170,19 @@ export function Entry({
               </figure>
             ) : null}
 
-            {entry.aiSummary && site.modules["ai-summary"] ? (
+            {!isProtected && entry.aiSummary && site.modules["ai-summary"] ? (
               <aside class="shiue-ai-callout">
                 <div class="shiue-ai-callout-title">{site.t("entry.aiSummaryTitle")}</div>
                 <p>{entry.aiSummary}</p>
               </aside>
+            ) : isProtected && site.modules["ai-summary"] ? (
+              <aside class="shiue-ai-callout" data-rin-ai-summary="" hidden>
+                <div class="shiue-ai-callout-title">{site.t("entry.aiSummaryTitle")}</div>
+                <p class="classic-ai-summary-body" />
+              </aside>
             ) : null}
 
-            {entry.toc.length > 1 ? (
+            {hasToc ? (
               <details class="shiue-mobile-toc">
                 <summary>{labels.tocLabel}</summary>
                 <nav aria-label={labels.tocLabel}>
@@ -167,15 +197,31 @@ export function Entry({
                   </ul>
                 </nav>
               </details>
+            ) : isProtected ? (
+              <details class="shiue-mobile-toc" data-shiue-mobile-toc="" hidden>
+                <summary>{labels.tocLabel}</summary>
+                <nav aria-label={labels.tocLabel}>
+                  <ul class="shiue-toc-list" />
+                </nav>
+              </details>
             ) : null}
 
             {slots.beforeContent ? (
               <div class="shiue-before-content">{slots.beforeContent}</div>
             ) : null}
 
-            <div class="rin-prose shiue-prose">
-              <RawHtml html={entry.renderedHtml} />
-            </div>
+            {isProtected ? (
+              <EntryLockCard
+                slug={entry.slug}
+                passwordHint={entry.passwordHint}
+                site={site}
+                labels={labels}
+              />
+            ) : (
+              <div class="rin-prose shiue-prose">
+                <RawHtml html={entry.renderedHtml} />
+              </div>
+            )}
 
             {hasAfterProse ? (
               <div class="shiue-after-prose">{slots.afterProse}</div>
@@ -195,7 +241,7 @@ export function Entry({
           {slots.afterContent ? <div class="shiue-after-content">{slots.afterContent}</div> : null}
         </div>
 
-        {entry.toc.length > 1 ? (
+        {hasToc ? (
           <aside class="shiue-desktop-toc" aria-label={labels.tocLabel}>
             <div class="shiue-toc-panel">
               <p aria-hidden="true">{labels.tocShortLabel}</p>
@@ -209,6 +255,20 @@ export function Entry({
                     </li>
                   ))}
                 </ul>
+              </nav>
+            </div>
+          </aside>
+        ) : isProtected ? (
+          <aside
+            class="shiue-desktop-toc"
+            data-shiue-desktop-toc=""
+            aria-label={labels.tocLabel}
+            hidden
+          >
+            <div class="shiue-toc-panel">
+              <p aria-hidden="true">{labels.tocShortLabel}</p>
+              <nav aria-label={labels.tocLabel}>
+                <ul class="shiue-toc-list" />
               </nav>
             </div>
           </aside>

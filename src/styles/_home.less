@@ -61,7 +61,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px 10px;
   min-height: 18px;
   margin: 20px 20px 0;
   color: var(--shiue-muted);
@@ -81,9 +81,37 @@
 .shiue-pin-pill {
   padding: 1px 8px;
   border-radius: var(--shiue-radius-control);
-  background: var(--shiue-surface-muted);
+  background: var(--rin-surface-muted);
   color: var(--shiue-text-soft);
   font-weight: 600;
+}
+.shiue-protected-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--shiue-radius-control);
+  background: var(--rin-surface-muted);
+  color: var(--shiue-text-soft);
+  font-weight: 500;
+}
+.shiue-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px;
+  border-radius: var(--shiue-radius-control);
+  background: var(--rin-surface-muted);
+  color: var(--shiue-text-soft);
+  font-weight: 500;
+  transition:
+    color var(--shiue-motion-fast),
+    background-color var(--shiue-motion-fast);
+}
+.shiue-category-badge:hover,
+.shiue-category-badge:focus-visible {
+  background: var(--shiue-hover);
+  color: var(--rin-text);
 }
 
 .shiue-card-title {

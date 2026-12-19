@@ -13,7 +13,7 @@ theme-shiue/
 │   ├── zh_CN/index.md
 │   └── en_US/index.md
 └── src/
-    ├── index.ts                 # defineTheme entry: Layout, 9 pages & shiue stylesheet asset
+    ├── index.ts                 # defineTheme entry: Layout, 11 pages & shiue stylesheet asset
     ├── meta.ts                  # Lightweight metadata (uses host header theme toggle)
     ├── settings.ts              # 8 configurable theme settings
     ├── labels.ts                # Theme-local multilingual labels (menu, TOC, license)
@@ -21,7 +21,8 @@ theme-shiue/
     ├── layouts/
     │   └── BaseLayout.tsx       # HTML shell composing head, header, main content, footer & scripts
     ├── components/
-    │   ├── PostCard.tsx         # Waterfall article card (cover, summary, date, tags)
+    │   ├── EntryLockCard.tsx    # Password-protected post unlock card (entry-unlock island)
+    │   ├── PostCard.tsx         # Waterfall article card (cover, category, lock badge, summary, date, tags)
     │   ├── ShiueHead.tsx        # <head> metadata, OG/Twitter tags, KaTeX & token overrides
     │   ├── ShiueHeader.tsx      # Sticky pill header & accessible mobile menu toggle
     │   ├── ShiueFooter.tsx      # Copyright year range, RSS & custom footer HTML
@@ -32,6 +33,8 @@ theme-shiue/
     │   ├── Archive.tsx          # Archive view
     │   ├── Tags.tsx             # Tag index
     │   ├── TagDetail.tsx        # Single-tag listing
+    │   ├── Categories.tsx       # Hierarchical category index
+    │   ├── CategoryDetail.tsx   # Category detail with breadcrumbs, subcategories & pagination
     │   ├── Moments.tsx          # Moments stream
     │   ├── Friends.tsx          # Friend links
     │   ├── Search.tsx           # Full-text search

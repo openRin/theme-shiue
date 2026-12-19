@@ -245,22 +245,48 @@ export const BODY_ENHANCE_SCRIPT = compactInlineJs(`(() => {
     obs();
   });
 
-  // Desktop TOC scroll-spy
-  const toc = d.querySelector(".shiue-desktop-toc");
-  if (toc && "IntersectionObserver" in w) {
+  // Desktop TOC scroll-spy & unlocked prose hydration
+  const bindTocSpy = (toc) => {
+    if (!toc || !("IntersectionObserver" in w)) return;
     const ls = Array.from(toc.querySelectorAll("a[href^='#']")),
       hs = ls.map((a) => d.getElementById((a.getAttribute("href") || "").slice(1))).filter(Boolean);
-    if (hs.length) {
-      const io = new IntersectionObserver((es) => {
-        const v = es.find((e) => e.isIntersecting);
-        if (!v) return;
-        const id = v.target.id;
-        for (const a of ls) {
-          if ((a.getAttribute("href") || "").slice(1) === id) a.setAttribute("aria-current", "location");
-          else a.removeAttribute("aria-current");
-        }
-      }, { rootMargin: "-96px 0px -65% 0px" });
-      for (const h of hs) io.observe(h);
-    }
-  }
+    if (!hs.length) return;
+    const io = new IntersectionObserver((es) => {
+      const v = es.find((e) => e.isIntersecting);
+      if (!v) return;
+      const id = v.target.id;
+      for (const a of ls) {
+        if ((a.getAttribute("href") || "").slice(1) === id) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      }
+    }, { rootMargin: "-96px 0px -65% 0px" });
+    for (const h of hs) io.observe(h);
+  };
+  bindTocSpy(d.querySelector(".shiue-desktop-toc:not([hidden])"));
+
+  on(d, "rin:prose-unlocked", (e) => {
+    const dt = e?.detail;
+    if (dt?.container instanceof HTMLElement) dt.container.classList.add("shiue-prose");
+    const items = Array.isArray(dt?.toc) ? dt.toc : [];
+    if (items.length <= 1) return;
+    const min = items.reduce((m, i) => Math.min(m, i.depth), Infinity);
+    const fill = (ul, step) => {
+      const f = d.createDocumentFragment();
+      for (const i of items) {
+        const li = d.createElement("li"), a = d.createElement("a");
+        li.style.paddingLeft = Math.min(Math.max(0, i.depth - min), 3) * step + "px";
+        a.href = "#" + i.id;
+        a.textContent = i.text;
+        li.appendChild(a);
+        f.appendChild(li);
+      }
+      ul.replaceChildren(f);
+    };
+    const mob = d.querySelector("[data-shiue-mobile-toc]");
+    const mobUl = mob?.querySelector(".shiue-toc-list");
+    if (mob && mobUl) { fill(mobUl, 14); mob.hidden = false; }
+    const desk = d.querySelector("[data-shiue-desktop-toc]");
+    const deskUl = desk?.querySelector(".shiue-toc-list");
+    if (desk && deskUl) { fill(deskUl, 12); desk.hidden = false; bindTocSpy(desk); }
+  });
 })();`);

@@ -1,63 +1,57 @@
 # Shiue Theme
 
-`shiue` (`@openrin/theme-shiue`, repo `openRin/theme-shiue`) is an official standalone minimalist waterfall theme for Rin, inspired by `OXeu/shiue`. Built with `@openrin/theme-sdk` Sync Micro-JSX and pure Less, it pairs a sticky pill header with an adaptive Masonry waterfall feed (complete with `ResizeObserver` layout and FLIP animations), rose-pink (`#d61c59`) typography, and per-post license footers.
+`shiue` (`@openrin/theme-shiue`) is an official standalone minimalist waterfall theme for Rin, inspired by `OXeu/shiue`. It pairs a sticky pill header with an adaptive Masonry waterfall feed (with `ResizeObserver` layout and FLIP animations), rose-pink (`#d61c59`) typography, and per-post license footers.
 
-## Architecture & Directory Layout
+- **Zero-framework SSR**: Built with Sync Micro-JSX and pure Less with zero client framework overhead.
+- **Responsive reading & navigation**: Two-column desktop reading layout with TOC scroll-spy, accessible mobile drawer navigation, and host-integrated dark mode and locale switchers.
+- **Live Demo**: Try it in action on the [OpenRin Live Demo](https://demo.openrin.org).
 
-```text
-theme-shiue/
-├── rin.plugin.json
-├── package.json
-├── README.md
-├── docs/
-│   ├── zh_CN/index.md
-│   └── en_US/index.md
-└── src/
-    ├── index.ts                 # defineTheme entry: Layout, 11 pages & shiue stylesheet asset
-    ├── meta.ts                  # Lightweight metadata (uses host header theme toggle)
-    ├── settings.ts              # 8 configurable theme settings
-    ├── labels.ts                # Theme-local multilingual labels (menu, TOC, license)
-    ├── types.ts                 # ViewModel & slot interfaces
-    ├── layouts/
-    │   └── BaseLayout.tsx       # HTML shell composing head, header, main content, footer & scripts
-    ├── components/
-    │   ├── EntryLockCard.tsx    # Password-protected post unlock card (entry-unlock island)
-    │   ├── PostCard.tsx         # Waterfall article card (cover, category, lock badge, summary, date, tags)
-    │   ├── ShiueHead.tsx        # <head> metadata, OG/Twitter tags, KaTeX & token overrides
-    │   ├── ShiueHeader.tsx      # Sticky pill header & accessible mobile menu toggle
-    │   ├── ShiueFooter.tsx      # Copyright year range, RSS & custom footer HTML
-    │   └── ShiueThemeScript.ts  # Dark mode sync, Masonry FLIP engine & desktop TOC observer
-    ├── pages/
-    │   ├── Home.tsx             # Masonry feed ([data-shiue-masonry]) with numeric pagination
-    │   ├── Entry.tsx            # Two-column reading layout, AI summary, desktop/mobile TOC & license
-    │   ├── Archive.tsx          # Archive view
-    │   ├── Tags.tsx             # Tag index
-    │   ├── TagDetail.tsx        # Single-tag listing
-    │   ├── Categories.tsx       # Hierarchical category index
-    │   ├── CategoryDetail.tsx   # Category detail with breadcrumbs, subcategories & pagination
-    │   ├── Moments.tsx          # Moments stream
-    │   ├── Friends.tsx          # Friend links
-    │   ├── Search.tsx           # Full-text search
-    │   └── NotFound.tsx         # 404 page
-    └── styles/
-        ├── shiue.less           # Less entry importing modular partials in cascade order
-        └── _*.less              # Tokens, base, header, home, entry, prose, pages, islands & responsive partials
+## Installation & Activation
+
+### 1. Install the Theme
+
+- **One-click in Admin**: Open **Admin → Modules**, find `openRin/theme-shiue` in the community catalog, install, and redeploy;
+- **Or via environment variable**:
+
+```bash
+RIN_PLUGINS="openRin/theme-shiue#main"
 ```
 
-### Zero-Framework Masonry & Client Scripts (`BaseLayout.tsx`)
+- **Or in `rin.config.ts`**:
 
-`BaseLayout.tsx` inlines vanilla JS to power interactive features with zero frontend framework overhead:
+```ts
+export default {
+  plugins: [
+    // ...built-in plugins
+    "openRin/theme-shiue#main",
+  ],
+};
+```
 
-- **Adaptive Masonry waterfall (`[data-shiue-masonry]`)**:
-  - Reads computed `gap`, `--shiue-card-min` (`260px` default), and `--shiue-columns-max` (`4` default, overridden by `maxColumns`) to compute column count and place each card into the shortest column.
-  - Uses `ResizeObserver` and `MutationObserver` to reflow smoothly as images load or viewports resize, animating moved cards via the Web Animations API (`260ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) unless `prefers-reduced-motion` is active.
-- **Dark mode sync**: Does not set `builtInThemeToggle`, so `@openrin/web-host` automatically renders the standard theme mode toggle inside `headerActions`. The inline script keeps `data-color-mode` synchronized across `localStorage` (`rin-theme-mode`), `prefers-color-scheme`, cross-tab `storage` events, and `html.class` mutations.
-- **Accessible mobile navigation**: Manages `inert`, `aria-hidden`, `aria-expanded`, `Escape` dismissal, and focus restoration below `600px`.
-- **Desktop TOC scroll-spy**: Highlights active headings with `aria-current="location"` via `IntersectionObserver`.
+### 2. Activate in Admin
 
-## Manifest, Metadata & Theme Settings Schema
+After deploying, open **Admin → Settings → Theme**, select **Shiue**, save, and customize any of the 9 settings below.
 
-### `rin.plugin.json`
+## Theme Settings (All 9 Options)
+
+Defined in `src/settings.ts` and rendered automatically in the Admin theme settings panel:
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `accentColor` | `color` | `#d61c59` | Rose-pink accent color for links, active TOC items, and article license links |
+| `maxColumns` | `select` | `"4"` | Maximum Masonry columns (`"2"`, `"3"`, or `"4"`) |
+| `enableMasonry` | `boolean` | `true` | Uses a staggered waterfall layout when enabled; switches to uniform grid cards when off |
+| `showSiteDescription` | `boolean` | `true` | Displays the site description below the site title in the header |
+| `showAdminEntry` | `boolean` | `true` | Shows a quick link icon to the admin dashboard in the navigation bar |
+| `showCoverInList` | `boolean` | `true` | Shows cover images on post list cards |
+| `footerSince` | `text` | `"2020"` | Copyright start year rendered in the footer (`YYYY` or `footerSince–YYYY`) |
+| `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | License label in post footers (automatically hidden when a plugin populates `slots.afterProse`, e.g., `entry-notice`) |
+| `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | License URL (validated against `^https?://`) |
+
+<details>
+<summary>Developer Reference: Manifest, SSR Slots, Masonry Internals & Local Verification</summary>
+
+### Manifest Metadata (`rin.plugin.json`)
 
 | Field | Value |
 | --- | --- |
@@ -74,54 +68,24 @@ theme-shiue/
 | `meta` | `./src/meta.ts` |
 | `styles` | `./src/styles/shiue.less` |
 
-### Theme Settings Schema (`src/settings.ts`)
+No dedicated database tables or migrations.
 
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `accentColor` | `color` | `#d61c59` | Rose-pink accent injected into `--shiue-accent-text` for links, active TOC items, and license links. |
-| `maxColumns` | `select` | `"4"` | Maximum Masonry columns (`"2"`, `"3"`, or `"4"`), injected into `--shiue-columns-max`. |
-| `enableMasonry` | `boolean` | `true` | Toggles `data-shiue-masonry` on the home feed (falls back to standard grid when disabled). |
-| `showCoverInList` | `boolean` | `true` | Show cover images on home feed cards. |
-| `footerSince` | `text` | `"2020"` | Copyright start year rendered in the footer (`YYYY` or `footerSince–YYYY`). |
-| `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | License label shown in post footers (`type === "post"` only; automatically hidden when a plugin populates `slots.afterProse`, e.g. `openRin/plugin-entry-notice`). |
-| `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | License URL (validated against `^https?://`). |
+### SSR Slots & Host Integration
 
-## SSR Slots & Host Integration
-
-- `render.headAssets` / `render.headExtra`: Stylesheets and plugin `<head>` slots (such as `analytics-insights` meta beacons); automatically loads KaTeX CSS when `hasMath` is true.
-- `slots.headerActions`: Rendered inside `.shiue-header-right` (host theme toggle, locale switcher, and plugin controls). Navigation links in `.shiue-nav` support `iconSvg` / `iconUrl`, desktop `iconOnly` (always visible in the mobile drawer), and `data-rin-tooltip` hover bubbles.
-- `slots.entryMeta`: Rendered in `.shiue-article-meta` (connects `analytics` PV/UV counters), alongside an empty `[data-rin-entry-admin-actions]` mount hook (`data-entry-id`, `data-entry-pinned`, `data-entry-slug`) hydrated only for signed-in admins.
+- `render.headAssets` / `render.headExtra`: Stylesheets and plugin `<head>` extensions (e.g., `analytics-insights`); loads KaTeX CSS on demand when `hasMath` is true.
+- `slots.headerActions`: Rendered inside `.shiue-header-right` (host theme toggle and locale switcher); `.shiue-nav` supports `iconSvg` / `iconUrl`, desktop `iconOnly`, and `data-rin-tooltip` tooltips.
+- `slots.entryMeta`: Rendered in `.shiue-article-meta` (connects `analytics` PV/UV), alongside `[data-rin-entry-admin-actions]` hydrated only for signed-in admins.
 - `slots.beforeContent`: Rendered above the article prose inside `.shiue-before-content`.
-- `slots.afterProse`: Rendered right after the article prose inside `<article>` (`.shiue-after-prose`), replacing the built-in `articleLicense` footer when present to avoid duplicate copyright notices.
+- `slots.afterProse`: Rendered right after the prose inside `<article>` (`.shiue-after-prose`), replacing the built-in `articleLicense` block when populated.
 - `slots.afterContent`: Rendered below the article in `.shiue-after-content` (connects `comments`).
 - `render.footerExtra` & `site.footerHtml`: Rendered above the copyright / RSS / Admin row inside `.shiue-footer-meta`.
 - `render.bodyEndAssets` / `render.bodyEndExtra`: Client enhancer and plugin island scripts.
 
-## Database Tables & Migrations
+### Zero-Framework Masonry & Client Scripts
 
-None.
-
-## Installation & Development
-
-### Option 1: `rin.config.ts`
-
-```ts
-// rin.config.ts
-export default {
-  plugins: [
-    // ...built-in plugins
-    "openRin/theme-shiue#main",
-  ],
-};
-```
-
-### Option 2: `RIN_PLUGINS` Environment Variable
-
-```bash
-RIN_PLUGINS="openRin/theme-shiue#main"
-```
-
-Run `bun run build` (or deploy via CI/CD), then open **Admin -> Settings -> Theme**, select **Shiue**, and customize columns, accent color, and license metadata.
+- **Adaptive Masonry (`[data-shiue-masonry]`)**: Reads computed `gap`, `--shiue-card-min` (`260px`), and `--shiue-columns-max` (`4`), reflowing via `ResizeObserver` and `MutationObserver` into the shortest column with Web Animations API FLIP transitions (`260ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) unless `prefers-reduced-motion` is set.
+- **Dark mode sync**: Reuses `@openrin/web-host`'s `headerActions` toggle and synchronizes `data-color-mode` across `localStorage["rin-theme-mode"]`, `prefers-color-scheme`, and `html.class`.
+- **Accessible mobile nav & desktop TOC**: Manages `inert`, `aria-hidden`, `aria-expanded`, `Escape` dismissal, and focus restoration below `600px`; highlights active desktop headings with `aria-current="location"` via `IntersectionObserver`.
 
 ### Local Verification
 
@@ -130,3 +94,5 @@ bun install
 bun run check
 bun run test
 ```
+
+</details>

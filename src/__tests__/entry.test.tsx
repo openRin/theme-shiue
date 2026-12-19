@@ -9,7 +9,6 @@ import {
   type ThemeSiteViewModel,
 } from "@openrin/theme-sdk";
 import { themeShiue, themeShiueSettingsSchema } from "../index.ts";
-import { isCoverDuplicatedInProse } from "../pages/Entry.tsx";
 import type { EntryDetailDTO } from "../types.ts";
 
 function createTestSite(overrides: ThemeSettingValues = {}): ThemeSiteViewModel {
@@ -73,136 +72,30 @@ function createTestEntry(overrides: Partial<EntryDetailDTO> = {}): EntryDetailDT
   };
 }
 
-describe("@openrin/theme-shiue Entry cover deduplication and admin actions hook", () => {
-  test("isCoverDuplicatedInProse matches exact, #blurhash, query, trailing-slash, and relative URLs", () => {
-    expect(
-      isCoverDuplicatedInProse(
-        "https://rin.example/blob/uploads/hero.png",
-        '<p><img src="https://rin.example/blob/uploads/hero.png" alt="Hero"></p>',
-      ),
-    ).toBe(true);
-
-    expect(
-      isCoverDuplicatedInProse(
-        "https://rin.example/blob/uploads/hero.png#blurhash=LEHV6nWB2yk8pyo0adR*.7kCMdnj",
-        '<p>Intro</p><p><img src="/blob/uploads/hero.png?w=768#blurhash=abc" alt="Hero"></p>',
-      ),
-    ).toBe(true);
-
-    expect(
-      isCoverDuplicatedInProse(
-        "/blob/uploads/hero.png/",
-        '<p><img src="/blob/uploads/hero.png" alt="Hero"></p>',
-      ),
-    ).toBe(true);
-
-    expect(
-      isCoverDuplicatedInProse(
-        "https://a.example/blob/hero.png",
-        '<p><img src="https://b.example/blob/hero.png" alt="Other host"></p>',
-      ),
-    ).toBe(false);
-
-    expect(
-      isCoverDuplicatedInProse(
-        "/blob/uploads/cover.png",
-        '<p><img src="/blob/uploads/diagram.png" alt="Diagram"></p>',
-      ),
-    ).toBe(false);
-
-    expect(isCoverDuplicatedInProse("/blob/uploads/cover.png", "<p>No image</p>")).toBe(false);
-    expect(isCoverDuplicatedInProse("", '<img src="/blob/uploads/cover.png">')).toBe(false);
-  });
-
-  test("isCoverDuplicatedInProse scans ALL body <img> tags and strips URL fragments (#635)", () => {
-    const multiImageHtml = [
-      '<p><img src="/blob/uploads/diagram-1.png" alt="First"></p>',
-      '<p>Middle paragraph</p>',
-      '<p><img data-src="/blob/uploads/other.png" src="/blob/uploads/hero.png#blurhash=LEHV6nWB2yk8" alt="Hero"></p>',
-      '<p><img src="/blob/uploads/diagram-2.png" alt="Last"></p>',
-    ].join("");
-
-    expect(isCoverDuplicatedInProse("/blob/uploads/hero.png", multiImageHtml)).toBe(true);
-    expect(
-      isCoverDuplicatedInProse("https://rin.example/blob/uploads/hero.png#w=800", multiImageHtml),
-    ).toBe(true);
-    expect(
-      isCoverDuplicatedInProse("/blob/uploads/diagram-2.png#section", multiImageHtml),
-    ).toBe(true);
-    // Should ignore data-src when actual src differs
-    expect(isCoverDuplicatedInProse("/blob/uploads/other.png", multiImageHtml)).toBe(false);
-  });
-
-  test("suppresses Entry cover when cover image appears later in multi-image prose (#635)", async () => {
-    const shownSite = createTestSite({ showCoverInEntry: true });
-    const render = { origin: "https://rin.example", pathname: "/post/multi-img" };
-
-    const laterDuplicateHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
-        model: {
-          site: shownSite,
-          entry: createTestEntry({
-            coverImage: "/blob/uploads/hero.png#blurhash=abc",
-            renderedHtml:
-              '<p><img src="/blob/uploads/first.png" alt="first"></p><p><img src="https://rin.example/blob/uploads/hero.png?w=1200#xyz" alt="hero"></p>',
-          }),
-          stats: { entryId: 9, pv: 0, uv: 0 },
-          comments: [],
-        },
-        slots: {},
-        render,
-      }),
+describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () => {
+  test("never renders cover image in Entry body even with legacy showCoverInEntry setting, while keeping og:image", async () => {
+    expect(themeShiueSettingsSchema.some((s) => (s.key as string) === "showCoverInEntry")).toBe(
+      false,
     );
-    expect(laterDuplicateHtml).not.toContain("shiue-entry-cover");
-  });
 
-  test("suppresses duplicate Entry cover when showCoverInEntry is enabled (#611)", async () => {
-    const shownSite = createTestSite({ showCoverInEntry: true });
-    const hiddenSite = createTestSite({ showCoverInEntry: false });
-    const render = { origin: "https://rin.example", pathname: "/post/dedup-post" };
+    const baseSite = createTestSite();
+    const legacySite: ThemeSiteViewModel = {
+      ...baseSite,
+      themeSettings: {
+        ...baseSite.themeSettings,
+        showCoverInEntry: true,
+      },
+    };
+    const render = { origin: "https://rin.example", pathname: "/post/cover-policy" };
 
-    const exactDuplicateHtml = await renderHtmlDocument(
+    const html = await renderHtmlDocument(
       themeShiue.pages.Entry!({
         model: {
-          site: shownSite,
+          site: legacySite,
           entry: createTestEntry({
-            coverImage: "/blob/uploads/hero.png",
-            renderedHtml: '<p><img src="/blob/uploads/hero.png" alt="hero"></p>',
-          }),
-          stats: { entryId: 9, pv: 0, uv: 0 },
-          comments: [],
-        },
-        slots: {},
-        render,
-      }),
-    );
-    expect(exactDuplicateHtml).not.toContain("shiue-entry-cover");
-
-    const blurhashDuplicateHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
-        model: {
-          site: shownSite,
-          entry: createTestEntry({
-            coverImage: "/blob/uploads/hero.png#blurhash=LEHV6nWB2yk8",
-            renderedHtml:
-              '<p><img src="https://rin.example/blob/uploads/hero.png?w=1024#blurhash=other" alt="hero"></p>',
-          }),
-          stats: { entryId: 9, pv: 0, uv: 0 },
-          comments: [],
-        },
-        slots: {},
-        render,
-      }),
-    );
-    expect(blurhashDuplicateHtml).not.toContain("shiue-entry-cover");
-
-    const distinctCoverHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
-        model: {
-          site: shownSite,
-          entry: createTestEntry({
+            slug: "cover-policy",
             coverImage: "/blob/uploads/cover.png",
-            renderedHtml: '<p><img src="/blob/uploads/body-chart.png" alt="chart"></p>',
+            renderedHtml: "<p>Body text without images</p>",
           }),
           stats: { entryId: 9, pv: 0, uv: 0 },
           comments: [],
@@ -211,24 +104,16 @@ describe("@openrin/theme-shiue Entry cover deduplication and admin actions hook"
         render,
       }),
     );
-    expect(distinctCoverHtml).toContain("shiue-entry-cover");
 
-    const disabledCoverHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
-        model: {
-          site: hiddenSite,
-          entry: createTestEntry({
-            coverImage: "/blob/uploads/cover.png",
-            renderedHtml: "<p>No image</p>",
-          }),
-          stats: { entryId: 9, pv: 0, uv: 0 },
-          comments: [],
-        },
-        slots: {},
-        render,
-      }),
+    expect(html).not.toContain("shiue-entry-cover");
+    expect(html).not.toContain("<figure");
+    expect(html).not.toContain('<img src="/blob/uploads/cover.png"');
+    expect(html).toContain(
+      '<meta property="og:image" content="https://rin.example/blob/uploads/cover.png"/>',
     );
-    expect(disabledCoverHtml).not.toContain("shiue-entry-cover");
+    expect(html).toContain(
+      '<meta name="twitter:image" content="https://rin.example/blob/uploads/cover.png"/>',
+    );
   });
 
   test("renders empty admin actions mount hook inside entry meta row", async () => {

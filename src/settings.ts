@@ -125,17 +125,6 @@ export const themeShiueSettingsSchema = [
     defaultValue: true,
   },
   {
-    key: "showCoverInEntry",
-    label: "Show Cover Image in Entry",
-    i18n: {
-      "zh-CN": { label: "文章详情显示封面图" },
-      "zh-TW": { label: "文章詳情顯示封面圖" },
-      ja: { label: "記事詳細でカバー画像を表示" },
-    },
-    type: "boolean",
-    defaultValue: false,
-  },
-  {
     key: "footerSince",
     label: "Copyright Start Year",
     i18n: {

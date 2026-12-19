@@ -16,7 +16,7 @@ Or add `"openRin/theme-shiue#main"` to `rin.config.ts`, then build Rin normally 
 
 - Sticky pill header with accessible mobile menu and host-integrated theme mode toggle
 - Adaptive Masonry waterfall cards (`ResizeObserver` + Web Animations FLIP transitions)
-- Rose-pink (`#d61c59`) accent palette and customizable settings (`accentColor`, `maxColumns`, `enableMasonry`, `showCoverInList`, `showCoverInEntry`, `footerSince`, `articleLicense`, `articleLicenseUrl`)
+- Rose-pink (`#d61c59`) accent palette and customizable settings (`accentColor`, `maxColumns`, `enableMasonry`, `showCoverInList`, `footerSince`, `articleLicense`, `articleLicenseUrl`)
 - Zero-Vue SSR rendered via `@openrin/theme-sdk` Sync Micro-JSX + pure Less (`src/styles/shiue.less`)
 
 ## Documentation

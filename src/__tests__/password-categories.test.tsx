@@ -79,7 +79,7 @@ function createTestEntry(overrides: Partial<EntryDetailDTO> = {}): EntryDetailDT
 
 describe("@openrin/theme-shiue password protection (#516) and categories (#123)", () => {
   test("renders lock badge on PostCard and unlock card on protected Entry without name='password'", async () => {
-    const site = createTestSite("en", { showCoverInEntry: true });
+    const site = createTestSite("en");
     const protectedEntry = createTestEntry({
       isProtected: true,
       passwordHint: "Ask the author",
@@ -121,7 +121,6 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     expect(entryHtml).toContain('type="password"');
     expect(entryHtml).not.toContain('name="password"');
     expect(entryHtml).toContain("shiue-entry-protected-badge");
-    expect(entryHtml).not.toContain("shiue-entry-cover");
     expect(entryHtml).not.toContain('class="rin-prose shiue-prose"');
     expect(entryHtml).toContain("data-shiue-desktop-toc");
     expect(entryHtml).toContain("data-rin-ai-summary");

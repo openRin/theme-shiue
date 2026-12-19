@@ -82,7 +82,6 @@ theme-shiue/
 | `maxColumns` | `select` | `"4"` | 瀑布流最大列数，可选 `"2"` / `"3"` / `"4"`，注入 `--shiue-columns-max`。 |
 | `enableMasonry` | `boolean` | `true` | 是否在首页启用瀑布流布局（关闭时移除 `data-shiue-masonry` 回退为普通网格）。 |
 | `showCoverInList` | `boolean` | `true` | 是否在首页文章卡片中显示封面图。 |
-| `showCoverInEntry` | `boolean` | `false` | 是否在文章详情页显示封面图（若封面图与正文首图一致则自动去重隐藏）。 |
 | `footerSince` | `text` | `"2020"` | 页脚版权起始年份（若与当年不同则渲染为 `2020–YYYY`）。 |
 | `articleLicense` | `text` | `"CC BY-NC-SA 4.0"` | 文章页底部展示的版权许可名称（仅 `type === "post"` 显示；当插件填充 `slots.afterProse` 时自动隐藏，避免重复版权卡片）。 |
 | `articleLicenseUrl` | `text` | `"https://creativecommons.org/licenses/by-nc-sa/4.0/"` | 许可协议链接（自动校验 `https?://` 前缀）。 |

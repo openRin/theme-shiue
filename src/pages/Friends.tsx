@@ -43,9 +43,19 @@ export function Friends({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img src={friend.avatarUrl} alt={friend.name} loading="lazy" decoding="async" />
-                <h2>{friend.name}</h2>
-                {friend.description ? <p>{friend.description}</p> : null}
+                <div class="shiue-friend-head">
+                  <img
+                    src={friend.avatarUrl}
+                    alt={friend.name}
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                  <h2>{friend.name}</h2>
+                </div>
+                {friend.description ? <p class="shiue-friend-desc">{friend.description}</p> : null}
               </a>
             ))}
           </div>
@@ -63,9 +73,21 @@ export function Friends({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src={friend.avatarUrl} alt={friend.name} loading="lazy" decoding="async" />
-                    <h3>{friend.name}</h3>
-                    {friend.description ? <p>{friend.description}</p> : null}
+                    <div class="shiue-friend-head">
+                      <img
+                        src={friend.avatarUrl}
+                        alt={friend.name}
+                        width="44"
+                        height="44"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                      <h3>{friend.name}</h3>
+                    </div>
+                    {friend.description ? (
+                      <p class="shiue-friend-desc">{friend.description}</p>
+                    ) : null}
                     <p class="shiue-friend-status">{site.t("friends.unreachable")}</p>
                   </a>
                 ))}

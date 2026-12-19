@@ -99,9 +99,11 @@
   animation: shiue-section-arrive var(--shiue-motion-enter) var(--shiue-ease-out) backwards;
 }
 .shiue-friend-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   min-width: 0;
-  padding: 24px 20px;
+  padding: 20px;
   border: 1px solid var(--shiue-card-border);
   background: var(--shiue-surface);
   border-radius: var(--shiue-radius-card);
@@ -117,25 +119,43 @@
   color: var(--shiue-text);
   box-shadow: var(--shiue-shadow-lift);
 }
+.shiue-friend-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
 .shiue-friend-card img {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 20px;
   background: var(--shiue-surface-muted);
 }
 .shiue-friend-card h2,
 .shiue-friend-card h3 {
-  font-size: 17px;
+  min-width: 0;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--shiue-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .shiue-friend-card p {
-  margin-top: 8px;
+  margin: 0;
   color: var(--shiue-muted);
   font-size: 14px;
+  line-height: 1.55;
+}
+.shiue-friend-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .shiue-friend-section-heading {
   margin-bottom: 24px;
@@ -148,8 +168,8 @@
   filter: grayscale(1);
 }
 .shiue-friend-status {
+  margin-top: auto;
   padding-top: 12px;
-  margin-top: 16px;
   border-top: 1px solid var(--shiue-border);
   font-size: 12px;
 }

@@ -6,6 +6,8 @@
 - **Responsive reading & navigation**: Two-column desktop reading layout with TOC scroll-spy, accessible mobile drawer navigation, and host-integrated dark mode and locale switchers.
 - **Live Demo**: Try it in action on the [OpenRin Live Demo](https://demo.openrin.org).
 
+![Shiue waterfall theme homepage preview](/screenshots/theme-shiue.webp)
+
 ## Installation & Activation
 
 ### 1. Install the Theme

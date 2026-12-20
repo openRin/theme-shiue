@@ -200,6 +200,30 @@
   .shiue-header.is-menu-ready .shiue-nav > a:focus-visible {
     outline-offset: -4px;
   }
+  .shiue-header .shiue-nav > [data-rin-nav-item][hidden] { display: flex !important; }
+  .shiue-header .shiue-nav-dropdown { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+  .shiue-header .shiue-nav-dropdown[data-rin-nav-more][hidden] { display: none !important; }
+  .shiue-header .shiue-nav-more-btn,
+  .shiue-header .shiue-nav-chevron,
+  .shiue-header .shiue-nav-auto-slot,
+  .shiue-header .shiue-nav-trigger[data-rin-tooltip]::after { display: none !important; }
+  .shiue-header .shiue-nav-trigger,
+  .shiue-header .shiue-nav-trigger.is-active,
+  .shiue-header .shiue-nav-trigger[aria-current="page"] {
+    justify-content: flex-start; padding: 10px 16px 4px; font-size: 12px; font-weight: 600;
+    color: var(--rin-text-muted); background: transparent; pointer-events: none; cursor: default;
+  }
+  .shiue-header .shiue-nav-dropdown > .shiue-nav-menu,
+  .shiue-header .shiue-nav-dropdown > .shiue-nav-menu[hidden] {
+    position: static; display: flex !important; flex-direction: column; gap: 2px;
+    min-width: 0; max-width: none; max-height: none; overflow: visible; padding: 0;
+    border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  }
+  .shiue-header [data-rin-nav-item] ~ .shiue-nav-more .shiue-nav-folded-slot {
+    margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--shiue-border);
+  }
+  .shiue-header .shiue-nav-menu-heading { padding: 10px 16px 4px; font-size: 12px; }
+  .shiue-header .shiue-nav-menu-item { min-height: 44px; padding: 10px 16px; font-size: 14px; }
   .shiue-main {
     margin-top: 24px;
     margin-bottom: 48px;

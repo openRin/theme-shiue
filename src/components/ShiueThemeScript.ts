@@ -1,3 +1,4 @@
+import { NAV_OVERFLOW_SOURCE } from "./ShiueNavScript.ts";
 import { TOC_ENHANCE_SOURCE } from "./ShiueTocScript.ts";
 
 /**
@@ -83,27 +84,54 @@ export const HEADER_ENHANCE_SCRIPT = compactInlineJs(`(() => {
   if (!btn || !nav) return;
   const mob = mq("(max-width: 600px)"), AE = "aria-expanded", MA = "is-menu-animated",
     cl = hdr.classList,
-    focusBtn = () => btn.focus({ preventScroll: true }),
-    setOpen = (o) => {
+    focusBtn = () => btn.focus({ preventScroll: true });
+${NAV_OVERFLOW_SOURCE}
+  const setOpen = (o) => {
       const a = mob.matches && o;
       btn.setAttribute(AE, String(a));
       btn.setAttribute("aria-label", a ? btn.dataset.closeLabel || "Close menu" : btn.dataset.openLabel || "Open menu");
       nav.inert = mob.matches && !a;
       nav.setAttribute("aria-hidden", String(nav.inert));
+      if (!a) closeDrops(null);
     };
   btn.hidden = false;
   cl.add("is-menu-ready");
   setOpen(false);
   on(btn, "click", () => { cl.add(MA); setOpen(btn.getAttribute(AE) !== "true"); });
-  on(nav, "click", (e) => { if (e.target instanceof Element && e.target.closest("a")) setOpen(false); });
-  on(d, "click", (e) => { if (!btn.contains(e.target) && !nav.contains(e.target)) setOpen(false); });
+  on(nav, "click", (e) => {
+    if (!(e.target instanceof Element)) return;
+    const trg = e.target.closest(".shiue-nav-trigger");
+    if (trg && nav.contains(trg)) {
+      if (mob.matches) return;
+      const dd = trg.closest(".shiue-nav-dropdown");
+      if (!dd) return;
+      const next = trg.getAttribute(AE) !== "true";
+      closeDrops(next ? dd : null);
+      setDropOpen(dd, next);
+      return;
+    }
+    if (e.target.closest("a")) { closeDrops(null); setOpen(false); }
+  });
+  on(d, "click", (e) => {
+    if (!nav.contains(e.target)) closeDrops(null);
+    if (!btn.contains(e.target) && !nav.contains(e.target)) setOpen(false);
+  });
   on(d, "keydown", (e) => {
-    if (e.key !== "Escape" || btn.getAttribute(AE) !== "true") return;
+    if (e.key !== "Escape") return;
+    const openTrg = nav.querySelector('.shiue-nav-trigger[aria-expanded="true"]');
+    if (openTrg) {
+      e.preventDefault();
+      closeDrops(null);
+      if (typeof openTrg.focus === "function") openTrg.focus({ preventScroll: true });
+      return;
+    }
+    if (btn.getAttribute(AE) !== "true") return;
     e.preventDefault();
     setOpen(false);
     focusBtn();
   });
   on(hdr, "focusout", (e) => {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeDrops(null);
     if (btn.contains(e.relatedTarget) || nav.contains(e.relatedTarget)) return;
     const rs = mob.matches && nav.contains(e.target) && !e.relatedTarget && getComputedStyle(nav).visibility === "hidden" && d.hasFocus();
     setOpen(false);
@@ -112,6 +140,9 @@ export const HEADER_ENHANCE_SCRIPT = compactInlineJs(`(() => {
   on(mob, "change", () => {
     const rs = mob.matches && nav.contains(d.activeElement);
     cl.remove(MA);
+    syncTab();
+    if (mob.matches) resetMobile();
+    else { measure(); lastSig = ""; layout(); }
     setOpen(false);
     if (rs) focusBtn();
   });

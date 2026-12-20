@@ -1,8 +1,10 @@
 import { Icon, RawHtml, type SsrNode, type ThemeNavItem, type ThemeSiteViewModel } from "@openrin/theme-sdk";
-import { Settings } from "lucide";
+import { ChevronDown, Settings } from "lucide";
 import type { ShiueLabels } from "../labels.ts";
 
 type ShiueNavItem = ThemeNavItem & {
+  readonly folded?: boolean;
+  readonly children?: readonly ThemeNavItem[];
   readonly iconSvg?: string;
   readonly iconUrl?: string;
   readonly iconOnly?: boolean;
@@ -16,8 +18,110 @@ interface Props {
   headerActions?: SsrNode;
 }
 
+function hasChildren(item: ShiueNavItem): item is ShiueNavItem & { readonly children: readonly ThemeNavItem[] } {
+  return Array.isArray(item.children) && item.children.length > 0;
+}
+
+function isItemActive(item: ShiueNavItem): boolean {
+  if (item.active) return true;
+  return Boolean(item.children?.some((child) => child.active));
+}
+
+function renderNavIcon(item: ShiueNavItem) {
+  if (!item.iconSvg && !item.iconUrl) return null;
+  return (
+    <span class="rin-nav-icon" aria-hidden="true">
+      {item.iconSvg ? <RawHtml html={item.iconSvg} /> : <img src={item.iconUrl} alt="" decoding="async" />}
+    </span>
+  );
+}
+
+function renderLeafLink(item: ShiueNavItem, menuItem: boolean) {
+  const hasIcon = Boolean(item.iconSvg || item.iconUrl);
+  const iconOnly = !menuItem && Boolean(item.iconOnly && hasIcon);
+  const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
+  const cls = menuItem
+    ? "shiue-nav-menu-item"
+    : iconOnly
+      ? "shiue-nav-link--icon-only"
+      : undefined;
+
+  return (
+    <a
+      href={item.href}
+      class={cls}
+      role={menuItem ? "menuitem" : undefined}
+      data-rin-nav-item={menuItem ? undefined : ""}
+      aria-current={item.active ? "page" : undefined}
+      aria-label={iconOnly ? item.label : undefined}
+      title={tooltip}
+      data-rin-tooltip={menuItem ? undefined : tooltip}
+      target={item.external ? "_blank" : undefined}
+      rel={item.external ? "noopener noreferrer" : undefined}
+    >
+      {renderNavIcon(item)}
+      {iconOnly ? <span class="rin-nav-label-sr">{item.label}</span> : item.label}
+    </a>
+  );
+}
+
+function renderGroupDropdown(item: ShiueNavItem & { readonly children: readonly ThemeNavItem[] }, index: number) {
+  const hasIcon = Boolean(item.iconSvg || item.iconUrl);
+  const iconOnly = Boolean(item.iconOnly && hasIcon);
+  const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
+  const active = isItemActive(item);
+  const menuId = `shiue-nav-menu-${index}`;
+
+  return (
+    <div
+      class={active ? "shiue-nav-dropdown is-active" : "shiue-nav-dropdown"}
+      data-rin-nav-item=""
+      data-rin-nav-group=""
+    >
+      <button
+        type="button"
+        class={active ? "shiue-nav-trigger is-active" : "shiue-nav-trigger"}
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls={menuId}
+        aria-current={item.active ? "page" : active ? "true" : undefined}
+        aria-label={iconOnly ? item.label : undefined}
+        title={tooltip}
+        data-rin-tooltip={tooltip}
+      >
+        {renderNavIcon(item)}
+        {iconOnly ? (
+          <span class="rin-nav-label-sr">{item.label}</span>
+        ) : (
+          <span class="shiue-nav-trigger-label">{item.label}</span>
+        )}
+        <span class="shiue-nav-chevron" aria-hidden="true">
+          <Icon icon={ChevronDown} size={13} />
+        </span>
+      </button>
+      <div id={menuId} class="shiue-nav-menu" role="menu" hidden>
+        {item.children.map((child) => renderLeafLink(child, true))}
+      </div>
+    </div>
+  );
+}
+
+function renderFoldedItem(item: ShiueNavItem) {
+  if (!hasChildren(item)) return renderLeafLink(item, true);
+  return (
+    <div class="shiue-nav-menu-group" data-rin-nav-folded-group="">
+      <div class="shiue-nav-menu-heading">{item.label}</div>
+      {item.children.map((child) => renderLeafLink(child, true))}
+    </div>
+  );
+}
+
 export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
   const navItems: readonly ShiueNavItem[] = site.navItems;
+  const pinnedItems = navItems.filter((item) => !item.folded);
+  const foldedItems = navItems.filter((item) => Boolean(item.folded));
+  const hasFolded = foldedItems.length > 0;
+  const hasFoldedActive = foldedItems.some(isItemActive);
   const siteDescription = site.siteDescription?.trim() ?? "";
   const showSiteDescription =
     site.themeSettings.showSiteDescription !== false && siteDescription.length > 0;
@@ -48,34 +152,45 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
         </button>
 
         <nav id="shiue-site-nav" class="shiue-nav" aria-label="Main navigation">
-          {navItems.map((item) => {
-            const hasIcon = Boolean(item.iconSvg || item.iconUrl);
-            const iconOnly = Boolean(item.iconOnly && hasIcon);
-            const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
-            return (
-              <a
-                href={item.href}
-                class={iconOnly ? "shiue-nav-link--icon-only" : undefined}
-                aria-current={item.active ? "page" : undefined}
-                aria-label={iconOnly ? item.label : undefined}
-                title={tooltip}
-                data-rin-tooltip={tooltip}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
-              >
-                {hasIcon ? (
-                  <span class="rin-nav-icon" aria-hidden="true">
-                    {item.iconSvg ? (
-                      <RawHtml html={item.iconSvg} />
-                    ) : (
-                      <img src={item.iconUrl} alt="" decoding="async" />
-                    )}
-                  </span>
-                ) : null}
-                {iconOnly ? <span class="rin-nav-label-sr">{item.label}</span> : item.label}
-              </a>
-            );
-          })}
+          {pinnedItems.map((item, index) =>
+            hasChildren(item) ? renderGroupDropdown(item, index) : renderLeafLink(item, false),
+          )}
+
+          <div
+            class={
+              hasFoldedActive
+                ? "shiue-nav-dropdown shiue-nav-more is-active"
+                : "shiue-nav-dropdown shiue-nav-more"
+            }
+            data-rin-nav-more=""
+            hidden={!hasFolded ? true : undefined}
+          >
+            <button
+              type="button"
+              class={
+                hasFoldedActive
+                  ? "shiue-nav-trigger shiue-nav-more-btn is-active"
+                  : "shiue-nav-trigger shiue-nav-more-btn"
+              }
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="shiue-nav-more-menu"
+            >
+              <span class="shiue-nav-trigger-label">{labels.navMore}</span>
+              <span class="shiue-nav-chevron" aria-hidden="true">
+                <Icon icon={ChevronDown} size={13} />
+              </span>
+            </button>
+            <div id="shiue-nav-more-menu" class="shiue-nav-menu" role="menu" hidden>
+              <div class="shiue-nav-auto-slot" data-rin-nav-auto-slot="" hidden />
+              {hasFolded ? (
+                <div class="shiue-nav-folded-slot" data-rin-nav-folded-slot="">
+                  {foldedItems.map((item) => renderFoldedItem(item))}
+                </div>
+              ) : null}
+            </div>
+          </div>
+
           {headerActions || showAdminEntry ? (
             <div class="shiue-nav-actions">
               {headerActions}

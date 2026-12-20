@@ -54,7 +54,9 @@
 .shiue-header-right {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  min-width: 0;
   gap: 8px;
   overflow: visible;
 }
@@ -96,15 +98,22 @@
 .shiue-nav {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  min-width: 0;
   gap: 6px;
   font-size: 14px;
   color: var(--shiue-text-soft);
   overflow: visible;
 }
+.shiue-nav [hidden] {
+  display: none !important;
+}
 .shiue-nav > a {
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.35rem;
   padding: 10px 16px;
   border-radius: var(--shiue-radius-control);
@@ -143,7 +152,8 @@
   white-space: nowrap;
   border: 0;
 }
-.shiue-nav > a[data-rin-tooltip]::after {
+.shiue-nav > a[data-rin-tooltip]::after,
+.shiue-nav-trigger[data-rin-tooltip]::after {
   content: attr(data-rin-tooltip);
   position: absolute;
   left: 50%;
@@ -165,34 +175,79 @@
   visibility: hidden;
   pointer-events: none;
   z-index: 60;
-  transition:
-    opacity var(--shiue-motion-fast),
-    transform var(--shiue-motion-fast),
-    visibility var(--shiue-motion-fast);
+  transition: opacity var(--shiue-motion-fast), transform var(--shiue-motion-fast), visibility var(--shiue-motion-fast);
 }
 .shiue-nav > a[data-rin-tooltip]:hover::after,
-.shiue-nav > a[data-rin-tooltip]:focus-visible::after {
+.shiue-nav > a[data-rin-tooltip]:focus-visible::after,
+.shiue-nav-trigger[data-rin-tooltip]:hover::after,
+.shiue-nav-trigger[data-rin-tooltip]:focus-visible::after {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
 @media (hover: none), (pointer: coarse) {
-  .shiue-nav > a[data-rin-tooltip]::after {
-    display: none;
-  }
+  .shiue-nav > a[data-rin-tooltip]::after,
+  .shiue-nav-trigger[data-rin-tooltip]::after { display: none; }
 }
-.shiue-nav > a:hover {
+.shiue-nav > a:hover,
+.shiue-nav-trigger:hover,
+.shiue-nav-trigger:focus-visible,
+.shiue-nav-trigger[aria-expanded="true"] {
   color: var(--shiue-text);
   background: var(--shiue-surface-muted);
 }
-.shiue-nav > a:active {
-  transform: scale(0.96);
-}
+.shiue-nav > a:active,
+.shiue-nav-trigger:active { transform: scale(0.96); }
 .shiue-nav > a[aria-current="page"],
-.shiue-nav > a[aria-current="page"]:hover {
+.shiue-nav > a[aria-current="page"]:hover,
+.shiue-nav-trigger.is-active,
+.shiue-nav-trigger.is-active:hover,
+.shiue-nav-trigger[aria-current="page"],
+.shiue-nav-trigger[aria-current="page"]:hover {
   color: var(--shiue-nav-active-text);
   font-weight: 700;
   background: var(--shiue-nav-active-fill);
+}
+
+/* Multi-level & Overflow Dropdowns */
+.shiue-nav-dropdown { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+.shiue-nav-trigger {
+  position: relative; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 10px 14px; border: 0; border-radius: var(--shiue-radius-control);
+  background: transparent; color: inherit; font: inherit; line-height: inherit;
+  white-space: nowrap; cursor: pointer;
+  transition: transform 280ms var(--shiue-ease-spring), color var(--shiue-motion-fast), background-color var(--shiue-motion-fast);
+}
+.shiue-nav-chevron { display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; transition: transform var(--shiue-motion-fast) var(--shiue-ease-out); }
+.shiue-nav-trigger[aria-expanded="true"] .shiue-nav-chevron { transform: rotate(180deg); }
+.shiue-nav-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 176px; max-width: min(260px, calc(100vw - 32px)); max-height: 70vh;
+  overflow-y: auto; overscroll-behavior: contain; padding: 6px;
+  background: var(--shiue-surface); border: 1px solid var(--shiue-border);
+  border-radius: var(--shiue-radius-surface); box-shadow: var(--shiue-shadow-lift);
+}
+.shiue-nav-auto-slot, .shiue-nav-folded-slot, .shiue-nav-menu-group { display: flex; flex-direction: column; gap: 2px; }
+.shiue-nav-auto-slot:not([hidden]) + .shiue-nav-folded-slot,
+.shiue-nav-menu-group + .shiue-nav-menu-group,
+.shiue-nav-menu-item + .shiue-nav-menu-group,
+.shiue-nav-menu-group + .shiue-nav-menu-item {
+  margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--shiue-border);
+}
+.shiue-nav-menu-heading {
+  padding: 6px 12px 3px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--rin-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shiue-nav-menu-item {
+  display: flex; align-items: center; gap: 0.45rem; padding: 8px 12px;
+  border-radius: var(--shiue-radius-control); color: var(--shiue-text-soft);
+  font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color var(--shiue-motion-fast), background-color var(--shiue-motion-fast);
+}
+.shiue-nav-menu-item:hover, .shiue-nav-menu-item:focus-visible { color: var(--shiue-text); background: var(--shiue-surface-muted); }
+.shiue-nav-menu-item[aria-current="page"], .shiue-nav-menu-item[aria-current="page"]:hover {
+  color: var(--shiue-nav-active-text); font-weight: 600; background: var(--shiue-nav-active-fill);
 }
 
 .shiue-nav-toggle {

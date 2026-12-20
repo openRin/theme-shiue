@@ -8,6 +8,10 @@
 
 ![Shiue 瀑布流主题首页预览](/screenshots/theme-shiue.webp)
 
+![Shiue 主题文章阅读页，配备双栏目录滚动高亮与清爽排版](/screenshots/theme-shiue-entry.webp)
+
+![Shiue 主题深色模式瀑布流首页效果](/screenshots/theme-shiue-dark.webp)
+
 ## 安装与启用
 
 ### 1. 安装主题

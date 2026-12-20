@@ -8,6 +8,10 @@
 
 ![Shiue waterfall theme homepage preview](/screenshots/theme-shiue.webp)
 
+![Shiue theme article reading view with two-column TOC scroll-spy and clean typography](/screenshots/theme-shiue-entry.webp)
+
+![Shiue theme dark mode masonry waterfall homepage](/screenshots/theme-shiue-dark.webp)
+
 ## Installation & Activation
 
 ### 1. Install the Theme

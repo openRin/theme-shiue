@@ -2,6 +2,14 @@
 
 Minimalist sticky pill header, adaptive Masonry waterfall cards, and rose-pink typography inspired by `OXeu/shiue` — packaged as an official standalone theme for [Rin](https://github.com/openRin/Rin).
 
+## Preview
+
+<a href="https://docs.openrin.org/screenshots/theme-shiue.webp"><img src="https://docs.openrin.org/screenshots/theme-shiue-1440w.webp" alt="Shiue waterfall theme homepage preview" /></a>
+
+<a href="https://docs.openrin.org/screenshots/theme-shiue-entry.webp"><img src="https://docs.openrin.org/screenshots/theme-shiue-entry-1440w.webp" alt="Shiue theme article reading view with two-column TOC scroll-spy and clean typography" /></a>
+
+<a href="https://docs.openrin.org/screenshots/theme-shiue-dark.webp"><img src="https://docs.openrin.org/screenshots/theme-shiue-dark-1440w.webp" alt="Shiue theme dark mode masonry waterfall homepage" /></a>
+
 ## Installation
 
 Set `RIN_PLUGINS` in your Rin repository or Cloudflare Workers build environment:

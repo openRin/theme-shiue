@@ -18,7 +18,13 @@
   .shiue-toc-panel {
     position: sticky;
     top: 104px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 128px);
     padding: 8px 0;
+  }
+  .shiue-toc-panel > * {
+    flex-shrink: 0;
   }
   .shiue-toc-panel > p {
     padding: 0 8px 8px;
@@ -26,8 +32,15 @@
     font-weight: 600;
     color: var(--shiue-text);
   }
+  .shiue-toc-panel > nav {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
   .shiue-desktop-toc .shiue-toc-list {
-    max-height: calc(100vh - 172px);
+    flex: 0 1 auto;
+    min-height: 0;
     padding-right: 6px;
     overflow-x: hidden;
     overflow-y: auto;

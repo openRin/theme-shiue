@@ -20,7 +20,9 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
   },
   "peerDependencies": {
     "@openrin/contracts": "^1.0.1-alpha26",
@@ -29,6 +31,7 @@
     "lucide": "^1.0.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@openrin/contracts": "1.0.1-alpha26",
     "@openrin/i18n": "1.0.1-alpha26",
     "@openrin/theme-sdk": "1.0.1-alpha26",

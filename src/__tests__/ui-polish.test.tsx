@@ -238,11 +238,9 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     const html = await renderHtmlDocument(
       homePage({
         model: {
-          site: createTestSite(
-            "en",
-            {},
-            { appVersion: "1.0.2-dev" } as Partial<ThemeSiteViewModel>,
-          ),
+          site: createTestSite("en", {}, {
+            appVersion: "1.0.2-dev",
+          } as Partial<ThemeSiteViewModel>),
           entries: [],
           total: 0,
           page: 1,
@@ -253,7 +251,9 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
       }),
     );
 
-    const navMatch = html.match(/<nav id="shiue-site-nav" class="shiue-nav"[^>]*>([\s\S]*?)<\/nav>/);
+    const navMatch = html.match(
+      /<nav id="shiue-site-nav" class="shiue-nav"[^>]*>([\s\S]*?)<\/nav>/,
+    );
     expect(navMatch).not.toBeNull();
     const navHtml = navMatch?.[1] ?? "";
     expect(navHtml).toContain('class="shiue-nav-actions"');
@@ -325,14 +325,17 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     );
     expect(responsiveLess).toContain("html.theme-shiue.shiue-js .shiue-nav-toggle[hidden]");
     expect(responsiveLess).toContain(":where(html.theme-shiue.shiue-js) .shiue-header .shiue-nav");
-    expect(responsiveLess).toContain("html.theme-shiue:not(.shiue-js) .shiue-header:not(.is-menu-ready) .shiue-nav");
+    expect(responsiveLess).toContain(
+      "html.theme-shiue:not(.shiue-js) .shiue-header:not(.is-menu-ready) .shiue-nav",
+    );
   });
 
   test("uses high-contrast dark controls and scopes content-visibility away from masonry", () => {
     const tokensLess = readFileSync(resolve(import.meta.dir, "../styles/_tokens.less"), "utf8");
     const darkBlock =
-      tokensLess.match(/html\.theme-shiue\.dark,\s*html\.theme-shiue\[data-color-mode="dark"\]\s*\{([\s\S]*?)\}/)?.[1] ??
-      "";
+      tokensLess.match(
+        /html\.theme-shiue\.dark,\s*html\.theme-shiue\[data-color-mode="dark"\]\s*\{([\s\S]*?)\}/,
+      )?.[1] ?? "";
     expect(darkBlock).toContain("--shiue-button-fill: #f4f4f5;");
     expect(darkBlock).toContain("--shiue-button-hover: #e4e4e7;");
     expect(darkBlock).toContain("--shiue-button-pressed: #d4d4d8;");
@@ -345,8 +348,9 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
 
     const homeLess = readFileSync(resolve(import.meta.dir, "../styles/_home.less"), "utf8");
     const nonMasonryCard =
-      homeLess.match(/\.shiue-article-list:not\(\.is-masonry\)\s+\.shiue-post-card\s*\{([\s\S]*?)\}/)?.[1] ??
-      "";
+      homeLess.match(
+        /\.shiue-article-list:not\(\.is-masonry\)\s+\.shiue-post-card\s*\{([\s\S]*?)\}/,
+      )?.[1] ?? "";
     expect(nonMasonryCard).toContain("content-visibility: auto;");
     expect(nonMasonryCard).toContain("contain-intrinsic-size: auto 340px;");
     const basePostCard = homeLess.match(/^\.shiue-post-card\s*\{([\s\S]*?)\}/m)?.[1] ?? "";

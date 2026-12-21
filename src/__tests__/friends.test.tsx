@@ -122,6 +122,8 @@ describe("@openrin/theme-shiue Friends card layout (openRin/Rin#666)", () => {
       resolve(import.meta.dir, "../styles/_responsive.less"),
       "utf8",
     );
-    expect(responsiveLess).toMatch(/@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*?\.shiue-friend-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\);/);
+    expect(responsiveLess).toMatch(
+      /@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*?\.shiue-friend-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\);/,
+    );
   });
 });

@@ -11,10 +11,7 @@ export function buildPaginationItems(currentPage: number, totalPages: number): P
     page >= totalPages - 2 ? totalPages - 2 : totalPages,
     Math.max(2, page - 1),
   );
-  const end = Math.max(
-    page <= 3 ? 3 : 0,
-    Math.min(totalPages - 1, page + 1),
-  );
+  const end = Math.max(page <= 3 ? 3 : 0, Math.min(totalPages - 1, page + 1));
   const items: PaginationItem[] = [1];
 
   if (start === 3) {
@@ -49,7 +46,11 @@ export function ShiuePagination({ page, totalPages, prevLabel, nextLabel, hrefTa
   return (
     <nav class="shiue-pagination" aria-label="Pagination">
       {page > 1 ? (
-        <a class="shiue-pagination-step" href={buildPaginationHref(page - 1, hrefTarget)} rel="prev">
+        <a
+          class="shiue-pagination-step"
+          href={buildPaginationHref(page - 1, hrefTarget)}
+          rel="prev"
+        >
           ← {prevLabel}
         </a>
       ) : (
@@ -79,7 +80,11 @@ export function ShiuePagination({ page, totalPages, prevLabel, nextLabel, hrefTa
       </ol>
 
       {page < totalPages ? (
-        <a class="shiue-pagination-step" href={buildPaginationHref(page + 1, hrefTarget)} rel="next">
+        <a
+          class="shiue-pagination-step"
+          href={buildPaginationHref(page + 1, hrefTarget)}
+          rel="next"
+        >
           {nextLabel} →
         </a>
       ) : (

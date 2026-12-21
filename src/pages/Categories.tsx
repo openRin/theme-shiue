@@ -1,5 +1,10 @@
 import { buildLocalizedPath } from "@openrin/i18n/routing";
-import { Icon, RinEmptyState, type ThemePageProps, type ThemeSiteViewModel } from "@openrin/theme-sdk";
+import {
+  Icon,
+  RinEmptyState,
+  type ThemePageProps,
+  type ThemeSiteViewModel,
+} from "@openrin/theme-sdk";
 import { CornerDownRight, Folder } from "lucide";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";

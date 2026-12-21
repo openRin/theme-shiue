@@ -1,9 +1,9 @@
 import { RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
-import type { HomePageViewModel } from "../types.ts";
 import { PostCard } from "../components/PostCard.tsx";
 import { ShiuePagination } from "../components/ShiuePagination.tsx";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import type { HomePageViewModel } from "../types.ts";
 
 export function Home({ model, slots, render }: ThemePageProps<HomePageViewModel>) {
   const { site, entries, total, page, pageSize } = model;

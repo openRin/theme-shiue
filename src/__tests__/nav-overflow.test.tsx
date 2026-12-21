@@ -55,12 +55,21 @@ function createTestSite(
   };
 }
 
-async function renderNavHtml(navItems: ExtendedNavItem[], locale: SupportedLocale = "en"): Promise<string> {
+async function renderNavHtml(
+  navItems: ExtendedNavItem[],
+  locale: SupportedLocale = "en",
+): Promise<string> {
   const homePage = themeShiue.pages.Home;
   if (!homePage) throw new Error("Home page missing");
   const html = await renderHtmlDocument(
     homePage({
-      model: { site: createTestSite(navItems, locale), entries: [], total: 0, page: 1, pageSize: 10 },
+      model: {
+        site: createTestSite(navItems, locale),
+        entries: [],
+        total: 0,
+        page: 1,
+        pageSize: 10,
+      },
       slots: { headerActions: "ACTIONS_SLOT" },
       render: { origin: "https://rin.example", pathname: "/" },
     }),
@@ -177,7 +186,10 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
 
   test("flattens groups and exposes folded items on mobile CSS without left borders", () => {
     const headerLess = readFileSync(resolve(import.meta.dir, "../styles/_header.less"), "utf8");
-    const responsiveLess = readFileSync(resolve(import.meta.dir, "../styles/_responsive.less"), "utf8");
+    const responsiveLess = readFileSync(
+      resolve(import.meta.dir, "../styles/_responsive.less"),
+      "utf8",
+    );
     const a11yLess = readFileSync(resolve(import.meta.dir, "../styles/_a11y.less"), "utf8");
     const tokensLess = readFileSync(resolve(import.meta.dir, "../styles/_tokens.less"), "utf8");
 
@@ -189,8 +201,12 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     expect(headerLess).toContain("overflow-y: auto;");
     expect(headerLess).toContain(".shiue-nav [hidden]");
     // Tooltip suppressed while dropdown is open & focus ring inset inside scrollable menu
-    expect(headerLess).toContain('.shiue-nav-trigger[data-rin-tooltip]:not([aria-expanded="true"]):hover::after');
-    expect(headerLess).toContain('.shiue-nav-trigger[data-rin-tooltip][aria-expanded="true"]::after');
+    expect(headerLess).toContain(
+      '.shiue-nav-trigger[data-rin-tooltip]:not([aria-expanded="true"]):hover::after',
+    );
+    expect(headerLess).toContain(
+      '.shiue-nav-trigger[data-rin-tooltip][aria-expanded="true"]::after',
+    );
     expect(headerLess).toContain(".shiue-nav-menu-item:focus-visible { outline-offset: -2px; }");
     // Reduced motion covers nav trigger active & nav transitions
     expect(a11yLess).toContain(".shiue-nav-trigger:active");
@@ -301,10 +317,13 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
         const token = direct ? sel.slice(":scope > ".length) : sel;
         const match = (el: FakeElement): boolean => {
           if (token === '.shiue-nav-trigger[aria-expanded="true"]') {
-            return el.classes.has("shiue-nav-trigger") && el.getAttribute("aria-expanded") === "true";
+            return (
+              el.classes.has("shiue-nav-trigger") && el.getAttribute("aria-expanded") === "true"
+            );
           }
           if (token === '[aria-current="page"]') return el.getAttribute("aria-current") === "page";
-          if (token.startsWith("[") && token.endsWith("]")) return el.hasAttribute(token.slice(1, -1));
+          if (token.startsWith("[") && token.endsWith("]"))
+            return el.hasAttribute(token.slice(1, -1));
           if (token.startsWith(".")) return el.classes.has(token.slice(1));
           return el.tagName.toLowerCase() === token.toLowerCase();
         };
@@ -359,7 +378,9 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     more.setAttribute("data-rin-nav-more", "");
     more.appendChild(new FakeElement("BUTTON", "shiue-nav-trigger"));
     const moreMenu = more.appendChild(new FakeElement("DIV", "shiue-nav-menu"));
-    moreMenu.appendChild(new FakeElement("DIV", "shiue-nav-auto-slot")).setAttribute("data-rin-nav-auto-slot", "");
+    moreMenu
+      .appendChild(new FakeElement("DIV", "shiue-nav-auto-slot"))
+      .setAttribute("data-rin-nav-auto-slot", "");
 
     const fakeDoc = {
       activeElement: menuItem,
@@ -404,7 +425,14 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
       },
       () => {
         layoutReads++;
-        return { paddingLeft: "0", paddingRight: "0", gap: "8", columnGap: "8", marginLeft: "0", visibility: "visible" };
+        return {
+          paddingLeft: "0",
+          paddingRight: "0",
+          gap: "8",
+          columnGap: "8",
+          marginLeft: "0",
+          visibility: "visible",
+        };
       },
     );
 
@@ -432,7 +460,12 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     // Re-open, then Escape closes it and returns focus to trigger
     emit(navListeners, "click", { target: trigger });
     let prevented = false;
-    emit(docListeners, "keydown", { key: "Escape", preventDefault: () => { prevented = true; } });
+    emit(docListeners, "keydown", {
+      key: "Escape",
+      preventDefault: () => {
+        prevented = true;
+      },
+    });
     expect(prevented).toBe(true);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(trigger.focusCalls).toBe(1);
@@ -440,8 +473,14 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     // ResizeObserver batches multiple events into a single rAF frame
     const readsBefore = layoutReads;
     hdr.clientWidth = 900;
-    for (const cb of roCallbacks) { roCalls++; cb(); }
-    for (const cb of roCallbacks) { roCalls++; cb(); }
+    for (const cb of roCallbacks) {
+      roCalls++;
+      cb();
+    }
+    for (const cb of roCallbacks) {
+      roCalls++;
+      cb();
+    }
     expect(roCalls).toBe(2);
     expect(layoutReads).toBe(readsBefore);
     expect(rafQueue).toHaveLength(1);
@@ -459,9 +498,18 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     expect(HEADER_ENHANCE_SCRIPT).toContain("cloneNode");
     expect(HEADER_ENHANCE_SCRIPT).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML/);
 
-    const navScriptSrc = readFileSync(resolve(import.meta.dir, "../components/ShiueNavScript.ts"), "utf8");
-    const themeScriptSrc = readFileSync(resolve(import.meta.dir, "../components/ShiueThemeScript.ts"), "utf8");
-    const headerSrc = readFileSync(resolve(import.meta.dir, "../components/ShiueHeader.tsx"), "utf8");
+    const navScriptSrc = readFileSync(
+      resolve(import.meta.dir, "../components/ShiueNavScript.ts"),
+      "utf8",
+    );
+    const themeScriptSrc = readFileSync(
+      resolve(import.meta.dir, "../components/ShiueThemeScript.ts"),
+      "utf8",
+    );
+    const headerSrc = readFileSync(
+      resolve(import.meta.dir, "../components/ShiueHeader.tsx"),
+      "utf8",
+    );
     for (const src of [navScriptSrc, themeScriptSrc, headerSrc]) {
       expect(src).not.toMatch(/\binnerHTML\b|\bouterHTML\b|\binsertAdjacentHTML\b/);
     }

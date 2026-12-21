@@ -199,7 +199,10 @@ describe("ShiueHead multi-size favicon links", () => {
 
     const injectionHead = await renderHead(
       createTestSite({
-        themeSettings: { accentColor: "</style><script>alert(1)</script>", maxColumns: "3; color:red" },
+        themeSettings: {
+          accentColor: "</style><script>alert(1)</script>",
+          maxColumns: "3; color:red",
+        },
       }),
     );
     expect(injectionHead).not.toContain("<script>alert(1)</script>");

@@ -14,7 +14,8 @@ export function ShiueFooter({ site, rssHref, footerExtra }: Props) {
   const currentYear = String(new Date().getFullYear());
   const yearRange = footerSince === currentYear ? currentYear : `${footerSince}–${currentYear}`;
   const showAdminLink = site.embeddedAdminEnabled && site.themeSettings.showAdminEntry !== false;
-  const rawVersion = (site as ThemeSiteViewModel & { appVersion?: string }).appVersion?.trim() ?? "";
+  const rawVersion =
+    (site as ThemeSiteViewModel & { appVersion?: string }).appVersion?.trim() ?? "";
   const versionLabel = rawVersion
     ? rawVersion.startsWith("v")
       ? rawVersion

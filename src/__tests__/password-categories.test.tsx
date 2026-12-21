@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { SupportedLocale, ThemeSettingValues } from "@openrin/contracts/lite";
 import { createTranslator } from "@openrin/i18n";
@@ -101,7 +101,8 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     );
     expect(homeHtml).toContain("shiue-protected-pill");
     expect(homeHtml).toContain("Protected");
-    const coverBox = homeHtml.match(/<div class="shiue-card-cover"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? "";
+    const coverBox =
+      homeHtml.match(/<div class="shiue-card-cover"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? "";
     expect(coverBox).toContain('aria-hidden="true"');
     expect(coverBox).toContain('alt=""');
     expect(homeHtml).not.toContain('<a class="shiue-card-cover"');
@@ -276,7 +277,9 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
       if (!file.endsWith(".less")) continue;
       const content = readFileSync(resolve(stylesDir, file), "utf8");
       // Ensure no non-zero left accent borders are introduced
-      for (const match of content.matchAll(/(?<![\w-])border-(?:left|inline-start)[^:]*:\s*([^;]+);/gi)) {
+      for (const match of content.matchAll(
+        /(?<![\w-])border-(?:left|inline-start)[^:]*:\s*([^;]+);/gi,
+      )) {
         const val = match[1]?.trim().toLowerCase() ?? "";
         expect(["0", "none"]).toContain(val);
       }

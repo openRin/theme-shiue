@@ -16,7 +16,8 @@ export const themeShiueSettingsSchema = [
       },
       ja: {
         label: "アクセントカラー",
-        description: "リンク・アクティブな目次・記事ライセンスに使用するローズピンクのアクセントカラー",
+        description:
+          "リンク・アクティブな目次・記事ライセンスに使用するローズピンクのアクセントカラー",
       },
     },
     type: "color",
@@ -65,7 +66,8 @@ export const themeShiueSettingsSchema = [
       },
       ja: {
         label: "メイソンリー表示を有効化",
-        description: "オンで段違いのメイソンリー配置、オフで高さ揃えのグリッドカード表示に切り替えます",
+        description:
+          "オンで段違いのメイソンリー配置、オフで高さ揃えのグリッドカード表示に切り替えます",
       },
     },
     type: "boolean",

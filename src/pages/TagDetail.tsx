@@ -1,8 +1,8 @@
 import { RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
-import type { TagDetailPageViewModel } from "../types.ts";
 import { PostCard } from "../components/PostCard.tsx";
 import { ShiuePagination } from "../components/ShiuePagination.tsx";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import type { TagDetailPageViewModel } from "../types.ts";
 
 export function TagDetail({ model, slots, render }: ThemePageProps<TagDetailPageViewModel>) {
   const { site, tagName, tagSlug, entries } = model;

@@ -88,8 +88,10 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
     };
     const render = { origin: "https://rin.example", pathname: "/post/cover-policy" };
 
+    const entryPage = themeShiue.pages.Entry;
+    if (!entryPage) throw new Error("Entry page missing");
     const html = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site: legacySite,
           entry: createTestEntry({
@@ -120,8 +122,11 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
     const site = createTestSite();
     const render = { origin: "https://rin.example", pathname: "/post/dedup-post" };
 
+    const entryPage = themeShiue.pages.Entry;
+    if (!entryPage) throw new Error("Entry page missing");
+
     const unpinnedHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site,
           entry: createTestEntry({ id: 42, slug: "my-post", pinned: false }),
@@ -141,7 +146,7 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
     );
 
     const pinnedHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site,
           entry: createTestEntry({ id: 43, slug: "pinned-post", pinned: true }),
@@ -159,8 +164,10 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
 
   test("renders generic data-rin-* TOC and comments anchor attributes", async () => {
     const site = createTestSite();
+    const entryPage = themeShiue.pages.Entry;
+    if (!entryPage) throw new Error("Entry page missing");
     const html = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site,
           entry: createTestEntry({
@@ -181,6 +188,27 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
     expect(tocListMatches).toHaveLength(2);
     expect(html).toContain('<div class="shiue-toc-panel" data-rin-comments-toc-anchor="">');
     expect(html).not.toContain("classic-ai-summary-body");
+  });
+
+  test("keeps post copyright footer visible even when afterProse slot renders", async () => {
+    const entryPage = themeShiue.pages.Entry;
+    if (!entryPage) throw new Error("Entry page missing");
+    const html = await renderHtmlDocument(
+      entryPage({
+        model: {
+          site: createTestSite(),
+          entry: createTestEntry({ type: "post" }),
+          stats: { entryId: 9, pv: 0, uv: 0 },
+          comments: [],
+        },
+        slots: { afterProse: <section data-plugin="after-prose">Plugin block</section> },
+        render: { origin: "https://rin.example", pathname: "/post/dedup-post" },
+      }),
+    );
+    expect(html).toContain('class="shiue-after-prose"');
+    expect(html).toContain('data-plugin="after-prose"');
+    expect(html).toContain('class="shiue-article-footer"');
+    expect(html).toContain("CC BY-NC-SA 4.0");
   });
 
   test("styles hide empty admin actions hook and obey Less import boundaries", () => {

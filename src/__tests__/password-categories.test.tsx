@@ -88,8 +88,12 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
       summary: "",
     });
 
+    const homePage = themeShiue.pages.Home;
+    const entryPage = themeShiue.pages.Entry;
+    if (!homePage || !entryPage) throw new Error("Required pages missing");
+
     const homeHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: { site, entries: [protectedEntry], total: 1, page: 1, pageSize: 10 },
         slots: {},
         render: { origin: "https://rin.example", pathname: "/" },
@@ -97,13 +101,13 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     );
     expect(homeHtml).toContain("shiue-protected-pill");
     expect(homeHtml).toContain("Protected");
-    const coverLink = homeHtml.match(/<a class="shiue-card-cover"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
-    expect(coverLink).toContain('tabindex="-1"');
-    expect(coverLink).toContain('aria-hidden="true"');
-    expect(coverLink).toContain('alt=""');
+    const coverBox = homeHtml.match(/<div class="shiue-card-cover"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(coverBox).toContain('aria-hidden="true"');
+    expect(coverBox).toContain('alt=""');
+    expect(homeHtml).not.toContain('<a class="shiue-card-cover"');
 
     const entryHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site,
           entry: protectedEntry,
@@ -147,8 +151,12 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
       availableLocales: ["zh-CN"],
     });
 
+    const homePage = themeShiue.pages.Home;
+    const entryPage = themeShiue.pages.Entry;
+    if (!homePage || !entryPage) throw new Error("Required pages missing");
+
     const homeHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: { site, entries: [categorizedEntry], total: 1, page: 1, pageSize: 10 },
         slots: {},
         render: { origin: "https://rin.example", pathname: "/zh-CN" },
@@ -159,7 +167,7 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     expect(homeHtml).toContain("工程实践");
 
     const entryHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site,
           entry: categorizedEntry,
@@ -199,8 +207,12 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
       children: [childCat],
     };
 
+    const categoriesPage = themeShiue.pages.Categories;
+    const categoryDetailPage = themeShiue.pages.CategoryDetail;
+    if (!categoriesPage || !categoryDetailPage) throw new Error("Required pages missing");
+
     const indexHtml = await renderHtmlDocument(
-      themeShiue.pages.Categories!({
+      categoriesPage({
         model: { site, categories: [rootCat], flatCategories: [rootCat, childCat] },
         slots: {},
         render: { origin: "https://rin.example", pathname: "/categories" },
@@ -212,7 +224,7 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     expect(indexHtml).toContain("2 categories");
 
     const detailHtml = await renderHtmlDocument(
-      themeShiue.pages.CategoryDetail!({
+      categoryDetailPage({
         model: {
           site,
           category: childCat,

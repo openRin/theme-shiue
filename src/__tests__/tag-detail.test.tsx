@@ -61,8 +61,10 @@ describe("theme-shiue TagDetail pagination", () => {
       cacheEpoch: 1,
     };
 
+    const tagDetailPage = themeShiue.pages.TagDetail;
+    if (!tagDetailPage) throw new Error("TagDetail page missing");
     const html = await renderHtmlDocument(
-      themeShiue.pages.TagDetail!({
+      tagDetailPage({
         model: {
           site: site as never,
           tagName: "Tech",

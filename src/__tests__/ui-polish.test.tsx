@@ -86,9 +86,11 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
   });
 
   test("renders .shiue-card-body and uniform grid rules for non-masonry mode (#628)", async () => {
+    const homePage = themeShiue.pages.Home;
+    if (!homePage) throw new Error("Home page missing");
     const site = createTestSite("en", { enableMasonry: false });
     const html = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: { site, entries: [createSummaryEntry()], total: 1, page: 1, pageSize: 10 },
         slots: {},
         render: { origin: "https://rin.example", pathname: "/" },
@@ -126,10 +128,12 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
   });
 
   test("renders site subtitle in header brand when showSiteDescription is enabled (#632)", async () => {
+    const homePage = themeShiue.pages.Home;
+    if (!homePage) throw new Error("Home page missing");
     const render = { origin: "https://rin.example", pathname: "/" };
 
     const shownHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: { site: createTestSite("en"), entries: [], total: 0, page: 1, pageSize: 10 },
         slots: {},
         render,
@@ -139,7 +143,7 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(shownHtml).toContain('<span class="shiue-site-desc">Minimalist waterfall blog</span>');
 
     const hiddenHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: {
           site: createTestSite("en", { showSiteDescription: false }),
           entries: [],
@@ -154,7 +158,7 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(hiddenHtml).not.toContain("shiue-site-desc");
 
     const emptyDescHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: {
           site: createTestSite("en", { showSiteDescription: true }, { siteDescription: "   " }),
           entries: [],
@@ -170,13 +174,15 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
   });
 
   test("renders Admin Dashboard icon button in header across all 4 locales and honors showAdminEntry (#633)", async () => {
+    const homePage = themeShiue.pages.Home;
+    if (!homePage) throw new Error("Home page missing");
     const render = { origin: "https://rin.example", pathname: "/" };
     const locales: SupportedLocale[] = ["zh-CN", "zh-TW", "en", "ja"];
 
     for (const locale of locales) {
       const labels = getShiueLabels(locale);
       const html = await renderHtmlDocument(
-        themeShiue.pages.Home!({
+        homePage({
           model: { site: createTestSite(locale), entries: [], total: 0, page: 1, pageSize: 10 },
           slots: {},
           render,
@@ -193,7 +199,7 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     }
 
     const hiddenBySettingHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: {
           site: createTestSite("en", { showAdminEntry: false }),
           entries: [],
@@ -209,7 +215,7 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(hiddenBySettingHtml).not.toContain('href="/admin/"');
 
     const hiddenByDisabledAdminHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: {
           site: createTestSite("en", { showAdminEntry: true }, { embeddedAdminEnabled: false }),
           entries: [],
@@ -226,9 +232,11 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
   });
 
   test("folds header utility actions inside nav menu without settings border and shows Rin version in footer", async () => {
+    const homePage = themeShiue.pages.Home;
+    if (!homePage) throw new Error("Home page missing");
     const render = { origin: "https://rin.example", pathname: "/" };
     const html = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: {
           site: createTestSite(
             "en",
@@ -269,7 +277,7 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(responsiveLess).toContain(".shiue-header.is-menu-ready .shiue-nav > a");
 
     const noVersionHtml = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: { site: createTestSite("en"), entries: [], total: 0, page: 1, pageSize: 10 },
         slots: {},
         render,
@@ -279,13 +287,15 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
   });
 
   test("prevents mobile navbar from rendering desktop layout before footer scripts or on page switches (openRin/Rin#644)", async () => {
+    const homePage = themeShiue.pages.Home;
+    if (!homePage) throw new Error("Home page missing");
     const render = {
       origin: "https://rin.example",
       pathname: "/",
       footerExtra: '<script src="https://example.invalid/blocking.js"></script>',
     };
     const html = await renderHtmlDocument(
-      themeShiue.pages.Home!({
+      homePage({
         model: { site: createTestSite("en"), entries: [], total: 0, page: 1, pageSize: 10 },
         slots: {},
         render,

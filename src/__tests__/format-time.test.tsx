@@ -109,8 +109,10 @@ describe("theme-shiue timezone formatting in SSR", () => {
   };
 
   test("Moments formats createdAt in site timezone and preserves raw ISO datetime", async () => {
+    const momentsPage = themeShiue.pages.Moments;
+    if (!momentsPage) throw new Error("Moments page missing");
     const zhHtml = await renderHtmlDocument(
-      themeShiue.pages.Moments!({
+      momentsPage({
         model: { site: makeSite("zh-CN") as never, moments: [moment], total: 1, page: 1, pageSize: 20 },
         slots: {},
         render: { origin: "https://shiue.example", pathname: "/moments" },
@@ -120,7 +122,7 @@ describe("theme-shiue timezone formatting in SSR", () => {
     expect(zhHtml).toContain("2026-12-20 00:30");
 
     const overrideHtml = await renderHtmlDocument(
-      themeShiue.pages.Moments!({
+      momentsPage({
         model: {
           site: makeSite("zh-CN", "America/New_York") as never,
           moments: [moment],
@@ -148,12 +150,14 @@ describe("theme-shiue timezone formatting in SSR", () => {
   });
 
   test("Entry formats publishedDate and updatedDate in site timezone", async () => {
+    const entryPage = themeShiue.pages.Entry;
+    if (!entryPage) throw new Error("Entry page missing");
     const entry = makeEntry({
       publishedAt: "2026-12-19T16:30:00.000Z",
       updatedAt: "2026-12-20T17:00:00.000Z",
     });
     const zhHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: { site: makeSite("zh-CN") as never, entry, stats: { entryId: 1, pv: 0, uv: 0 }, comments: [] },
         slots: {},
         render: { origin: "https://shiue.example", pathname: "/post/midnight-rollover" },
@@ -163,7 +167,7 @@ describe("theme-shiue timezone formatting in SSR", () => {
     expect(zhHtml).toContain('datetime="2026-12-21"');
 
     const overrideHtml = await renderHtmlDocument(
-      themeShiue.pages.Entry!({
+      entryPage({
         model: {
           site: makeSite("zh-CN", "UTC") as never,
           entry,
@@ -176,5 +180,37 @@ describe("theme-shiue timezone formatting in SSR", () => {
     );
     expect(overrideHtml).toContain('datetime="2026-12-19"');
     expect(overrideHtml).toContain('datetime="2026-12-20"');
+  });
+
+  test("Archive formats dates in site timezone while keeping raw ISO datetime", async () => {
+    const archivePage = themeShiue.pages.Archive;
+    if (!archivePage) throw new Error("Archive page missing");
+    const entry = makeEntry({
+      publishedAt: "2026-12-19T16:30:00.000Z",
+      updatedAt: "2026-12-19T16:30:00.000Z",
+    });
+    const zhHtml = await renderHtmlDocument(
+      archivePage({
+        model: {
+          site: makeSite("zh-CN") as never,
+          groups: [{ year: 2026, entries: [entry] }],
+        },
+        slots: {},
+        render: { origin: "https://shiue.example", pathname: "/archive" },
+      }),
+    );
+    expect(zhHtml).toContain('<time datetime="2026-12-19T16:30:00.000Z">12/20</time>');
+
+    const utcHtml = await renderHtmlDocument(
+      archivePage({
+        model: {
+          site: makeSite("zh-CN", "UTC") as never,
+          groups: [{ year: 2026, entries: [entry] }],
+        },
+        slots: {},
+        render: { origin: "https://shiue.example", pathname: "/archive" },
+      }),
+    );
+    expect(utcHtml).toContain('<time datetime="2026-12-19T16:30:00.000Z">12/19</time>');
   });
 });

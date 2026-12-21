@@ -27,6 +27,30 @@ function inferFaviconMimeType(href: string): string | undefined {
   return undefined;
 }
 
+const DEFAULT_ACCENT_COLOR = "#d61c59";
+const SAFE_HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+const SAFE_COLOR_FN_RE = /^(?:rgb|hsl)a?\(\s*[0-9.%\s,/]+\)$/i;
+
+function sanitizeAccentColor(raw: unknown): string {
+  if (typeof raw !== "string") return DEFAULT_ACCENT_COLOR;
+  const trimmed = raw.trim();
+  if (SAFE_HEX_COLOR_RE.test(trimmed) || SAFE_COLOR_FN_RE.test(trimmed)) {
+    return trimmed;
+  }
+  return DEFAULT_ACCENT_COLOR;
+}
+
+function sanitizeMaxColumns(raw: unknown): string {
+  const parsed =
+    typeof raw === "number"
+      ? Math.trunc(raw)
+      : typeof raw === "string" && /^\s*[0-9]+\s*$/.test(raw)
+        ? Number.parseInt(raw.trim(), 10)
+        : Number.NaN;
+  if (!Number.isFinite(parsed)) return "4";
+  return String(Math.min(4, Math.max(2, parsed)));
+}
+
 function isSvgHref(href: string): boolean {
   const clean = href.split(/[?#]/, 1)[0]?.toLowerCase() ?? "";
   return clean.endsWith(".svg");
@@ -57,10 +81,8 @@ export function ShiueHead({
 }: Props) {
   const pageTitle = title ? `${title} · ${site.siteName}` : site.siteName;
   const pageDesc = description || site.siteDescription;
-  const accentColor =
-    typeof site.themeSettings.accentColor === "string" ? site.themeSettings.accentColor : "#d61c59";
-  const maxColumns =
-    typeof site.themeSettings.maxColumns === "string" ? site.themeSettings.maxColumns : "4";
+  const accentColor = sanitizeAccentColor(site.themeSettings.accentColor);
+  const maxColumns = sanitizeMaxColumns(site.themeSettings.maxColumns);
 
   const faviconHref = site.siteFavicon?.trim() || "/favicon.png";
   const isSvgFavicon = isSvgHref(faviconHref);
@@ -77,7 +99,7 @@ export function ShiueHead({
     : site.siteAvatar || "";
 
   const inlineTokenVars = [
-    accentColor && accentColor.toLowerCase() !== "#d61c59"
+    accentColor.toLowerCase() !== DEFAULT_ACCENT_COLOR
       ? `--shiue-accent-text: ${accentColor};`
       : "",
     maxColumns !== "4" ? `--shiue-columns-max: ${maxColumns};` : "",

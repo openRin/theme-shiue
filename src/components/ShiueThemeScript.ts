@@ -13,15 +13,15 @@ function compactInlineJs(source: string): string {
   const isWord = (c: string) => /[A-Za-z0-9_$]/.test(c);
 
   while (i < source.length) {
-    const ch = source[i]!;
+    const ch = source.charAt(i);
     if (ch === '"' || ch === "'") {
       pendingSpace = false;
       const quote = ch;
-      out += source[i++]!;
+      out += source.charAt(i++);
       while (i < source.length) {
-        const c = source[i++]!;
+        const c = source.charAt(i++);
         out += c;
-        if (c === "\\" && i < source.length) out += source[i++]!;
+        if (c === "\\" && i < source.length) out += source.charAt(i++);
         else if (c === quote) break;
       }
       continue;
@@ -113,7 +113,9 @@ ${NAV_OVERFLOW_SOURCE}
     if (e.target.closest("a")) { closeDrops(null); setOpen(false); }
   });
   on(d, "click", (e) => {
-    if (!nav.contains(e.target)) closeDrops(null);
+    for (let i = 0; i < drops.length; i++) {
+      if (!drops[i].contains(e.target)) setDropOpen(drops[i], false);
+    }
     if (!btn.contains(e.target) && !nav.contains(e.target)) setOpen(false);
   });
   on(d, "keydown", (e) => {
@@ -131,9 +133,14 @@ ${NAV_OVERFLOW_SOURCE}
     focusBtn();
   });
   on(hdr, "focusout", (e) => {
-    if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeDrops(null);
-    if (btn.contains(e.relatedTarget) || nav.contains(e.relatedTarget)) return;
-    const rs = mob.matches && nav.contains(e.target) && !e.relatedTarget && getComputedStyle(nav).visibility === "hidden" && d.hasFocus();
+    const rt = e.relatedTarget;
+    if (rt) {
+      for (let i = 0; i < drops.length; i++) {
+        if (!drops[i].contains(rt)) setDropOpen(drops[i], false);
+      }
+    }
+    if (btn.contains(rt) || nav.contains(rt)) return;
+    const rs = mob.matches && nav.contains(e.target) && !rt && getComputedStyle(nav).visibility === "hidden" && d.hasFocus();
     setOpen(false);
     if (rs) focusBtn();
   });

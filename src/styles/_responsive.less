@@ -262,6 +262,9 @@
   .shiue-page-number {
     width: 32px;
   }
+  .shiue-page-ellipsis {
+    width: 24px;
+  }
   .shiue-page-number::before {
     width: 28px;
     height: 28px;
@@ -312,5 +315,11 @@
   .shiue-footer {
     gap: 8px 20px;
     font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shiue-friend-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

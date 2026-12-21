@@ -48,7 +48,6 @@ export const NAV_OVERFLOW_SOURCE = `
     c.removeAttribute("data-rin-nav-item");
     c.removeAttribute("hidden");
     c.className = "shiue-nav-menu-item";
-    c.setAttribute("role", "menuitem");
     const sr = c.querySelector(".rin-nav-label-sr");
     if (sr) sr.className = "";
     return c;
@@ -64,7 +63,6 @@ export const NAV_OVERFLOW_SOURCE = `
     const links = src.querySelectorAll(".shiue-nav-menu a");
     for (let j = 0; j < links.length; j++) {
       const c = links[j].cloneNode(true);
-      c.setAttribute("role", "menuitem");
       wrap.appendChild(c);
     }
     return wrap;
@@ -176,18 +174,30 @@ export const NAV_OVERFLOW_SOURCE = `
     if (moreBtn) moreBtn.classList.toggle("is-active", anyActive);
   };
 
+  let layRaf = 0;
+  const scheduleLayout = () => {
+    if (layRaf) return;
+    layRaf = requestAnimationFrame(() => {
+      layRaf = 0;
+      const cw = hdr.clientWidth;
+      if (!cw) return;
+      if (mob.matches) {
+        if (lastSig !== "m") resetMobile();
+        return;
+      }
+      if (lastSig !== "m" && Math.abs(cw - lastHdrW) <= 0.5) return;
+      layout();
+    });
+  };
   syncTab();
   measure();
   layout();
   if ("ResizeObserver" in w) {
     new ResizeObserver(() => {
-      const cw = hdr.clientWidth;
-      if (Math.abs(cw - lastHdrW) <= 0.5) return;
-      lastHdrW = cw;
-      layout();
+      scheduleLayout();
     }).observe(hdr);
   } else {
-    on(w, "resize", layout, { passive: true });
+    on(w, "resize", scheduleLayout, { passive: true });
   }
   if (d.fonts && d.fonts.ready) {
     d.fonts.ready.then(() => {

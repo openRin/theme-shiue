@@ -41,8 +41,10 @@ function createTestSite(): ThemeSiteViewModel {
 
 describe("@openrin/theme-shiue Friends card layout (openRin/Rin#666)", () => {
   test("renders horizontal .shiue-friend-head with sized no-referrer avatar for available and away cards", async () => {
+    const friendsPage = themeShiue.pages.Friends;
+    if (!friendsPage) throw new Error("Friends page missing");
     const html = await renderHtmlDocument(
-      themeShiue.pages.Friends!({
+      friendsPage({
         model: {
           site: createTestSite(),
           friends: [
@@ -114,5 +116,12 @@ describe("@openrin/theme-shiue Friends card layout (openRin/Rin#666)", () => {
     expect(descBlock).toContain("overflow: hidden;");
 
     expect(pagesLess).not.toMatch(/border-left|border-inline-start/);
+    expect(titleBlock).toContain("flex: 1 1 auto;");
+
+    const responsiveLess = readFileSync(
+      resolve(import.meta.dir, "../styles/_responsive.less"),
+      "utf8",
+    );
+    expect(responsiveLess).toMatch(/@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*?\.shiue-friend-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\);/);
   });
 });

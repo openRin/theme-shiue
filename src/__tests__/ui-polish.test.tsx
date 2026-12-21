@@ -382,4 +382,23 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     expect(darkBlock).toMatch(/--shiue-shadow-rest:\s*[^;]*rgb\(0 0 0 \//);
     expect(darkBlock).toMatch(/--shiue-shadow-lift:\s*[^;]*rgb\(0 0 0 \//);
   });
+
+  test("wraps global :focus-visible in :where() and uses control-border + mobile 16px on inputs", () => {
+    const stylesDir = resolve(import.meta.dir, "../styles");
+    const baseLess = readFileSync(resolve(stylesDir, "_base.less"), "utf8");
+    expect(baseLess).toContain(":where(html.theme-shiue) :where(:focus-visible)");
+    expect(baseLess).not.toMatch(/^html\.theme-shiue\s+:focus-visible\s*\{/m);
+
+    const tokensLess = readFileSync(resolve(stylesDir, "_tokens.less"), "utf8");
+    expect(tokensLess).toContain("--rin-control-border: var(--shiue-control-border);");
+
+    const entryLess = readFileSync(resolve(stylesDir, "_entry.less"), "utf8");
+    expect(entryLess).toContain("border: 1px solid var(--shiue-control-border);");
+    expect(entryLess).toContain("@media (max-width: 640px), (pointer: coarse)");
+
+    const islandsLess = readFileSync(resolve(stylesDir, "_islands.less"), "utf8");
+    expect(islandsLess).toContain("html.theme-shiue .rin-search-form:focus-within");
+    expect(islandsLess).not.toMatch(/\.rin-search-form:focus-within\s*\{[^}]*outline:\s*2px/);
+    expect(islandsLess).toContain("box-shadow: 0 0 0 3px var(--shiue-focus-ring);");
+  });
 });

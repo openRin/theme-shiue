@@ -80,7 +80,9 @@ html.theme-shiue .rin-comment-popover .rin-textarea {
 }
 
 html.theme-shiue .rin-comment-popover .rin-input:focus,
-html.theme-shiue .rin-comment-popover .rin-textarea:focus {
+html.theme-shiue .rin-comment-popover .rin-input:focus-visible,
+html.theme-shiue .rin-comment-popover .rin-textarea:focus,
+html.theme-shiue .rin-comment-popover .rin-textarea:focus-visible {
   border-color: var(--shiue-focus);
   outline: none;
   box-shadow: 0 0 0 3px var(--shiue-focus-ring);
@@ -136,11 +138,11 @@ html.theme-shiue .rin-search-form:hover {
 }
 html.theme-shiue .rin-search-form:focus-within {
   border-color: var(--shiue-focus);
-  outline: 2px solid var(--shiue-focus);
-  outline-offset: 0;
+  box-shadow: 0 0 0 3px var(--shiue-focus-ring);
+  outline: none;
 }
 html.theme-shiue .rin-search-form:has(button:focus-visible) {
-  outline: none;
+  box-shadow: none;
 }
 html.theme-shiue .rin-search-input-wrap .rin-input,
 html.theme-shiue .rin-search-input input {
@@ -156,6 +158,16 @@ html.theme-shiue .rin-search-input input {
   font-size: 15px;
   box-shadow: none;
   outline: none;
+}
+html.theme-shiue .rin-search-input-wrap .rin-input:focus-visible,
+html.theme-shiue .rin-search-input input:focus-visible {
+  outline: none;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  html.theme-shiue .rin-search-input-wrap .rin-input,
+  html.theme-shiue .rin-search-input input {
+    font-size: 1rem;
+  }
 }
 html.theme-shiue .rin-search-submit {
   flex-shrink: 0;

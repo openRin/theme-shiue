@@ -151,23 +151,65 @@
 }
 
 /* Password-Protected Entry Lock Card */
+@keyframes shiue-lock-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+@keyframes shiue-lock-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes shiue-unlock-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .shiue-entry-lock {
   margin: 28px auto 12px;
-  padding: 40px 28px;
-  max-width: 520px;
+  width: 100%;
+  max-width: 384px;
+  padding: 32px 28px;
   border: 1px solid var(--shiue-card-border);
-  border-radius: var(--shiue-radius-card);
+  border-radius: var(--shiue-radius-surface);
   background: var(--rin-surface);
   box-shadow: var(--shiue-shadow-rest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   animation: shiue-section-arrive var(--shiue-motion-enter) var(--shiue-ease-out) backwards;
 }
 .shiue-entry-lock-icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   margin: 0 auto 16px;
   border: 1px solid var(--rin-border);
-  border-radius: 50%;
+  border-radius: 12px;
   background: var(--rin-surface-muted);
   color: var(--rin-text);
   display: inline-flex;
@@ -176,88 +218,179 @@
 }
 .shiue-entry-lock-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   color: var(--rin-text);
 }
 .shiue-entry-lock-desc {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--rin-text-muted);
 }
 .shiue-entry-lock-hint {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
   margin: 16px 0 0;
-  padding: 6px 14px;
-  border-radius: var(--shiue-radius-control);
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--rin-border);
+  border-radius: 8px;
   background: var(--rin-surface-muted);
   font-size: 13px;
+  line-height: 1.5;
   color: var(--shiue-text-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
 }
 .shiue-entry-lock-hint-label {
   font-weight: 600;
   color: var(--rin-text);
+  flex-shrink: 0;
 }
 .shiue-entry-lock-form {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
-  max-width: 380px;
-  margin: 24px auto 0;
+  width: 100%;
+  margin: 20px 0 0;
+}
+.shiue-entry-lock-form[data-rin-unlock-shake="1"] {
+  animation: shiue-lock-shake 300ms ease;
+}
+.shiue-entry-lock-field {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
 }
 .shiue-entry-lock-input {
-  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
-  min-height: 44px;
-  padding: 10px 18px;
+  height: 44px;
+  padding: 0 44px 0 14px;
   border: 1px solid var(--rin-border);
-  border-radius: var(--shiue-radius-control);
-  background: var(--rin-surface-muted);
+  border-radius: 10px;
+  background: var(--rin-surface);
   color: var(--rin-text);
   font: inherit;
   font-size: 14px;
+  line-height: 1.4;
   transition:
     border-color var(--shiue-motion-fast),
-    background-color var(--shiue-motion-fast);
+    box-shadow var(--shiue-motion-fast);
 }
 .shiue-entry-lock-input::placeholder {
-  color: var(--rin-text-muted);
+  color: var(--shiue-placeholder);
 }
-.shiue-entry-lock-input:hover {
+.shiue-entry-lock-input:hover:not(:disabled) {
   border-color: var(--shiue-border-hover);
 }
 .shiue-entry-lock-input:focus {
   outline: none;
   border-color: var(--shiue-focus);
-  background: var(--rin-surface);
+  box-shadow: 0 0 0 3px rgb(34 34 34 / 0.1);
 }
 .shiue-entry-lock-input:focus-visible {
-  outline: 2px solid var(--shiue-focus);
-  outline-offset: 2px;
+  outline: none;
 }
-.shiue-entry-lock-btn {
-  flex-shrink: 0;
-  border: 1px solid transparent;
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+.shiue-entry-lock-input[aria-invalid="true"] {
+  border-color: var(--shiue-error);
+  box-shadow: 0 0 0 3px var(--shiue-error-ring);
 }
-.shiue-entry-lock-btn:disabled,
 .shiue-entry-lock-input:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+.shiue-entry-lock-toggle {
+  position: absolute;
+  right: 2px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rin-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color var(--shiue-motion-fast),
+    background-color var(--shiue-motion-fast);
+}
+.shiue-entry-lock-toggle:hover:not(:disabled) {
+  color: var(--rin-text);
+  background: var(--shiue-hover);
+}
+.shiue-entry-lock-toggle:focus-visible {
+  outline: 2px solid var(--shiue-focus);
+  outline-offset: -2px;
+}
+.shiue-entry-lock-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.shiue-entry-lock-eye-show {
+  display: inline-flex;
+}
+.shiue-entry-lock-eye-hide {
+  display: none;
+}
+.shiue-entry-lock-toggle[aria-pressed="true"] .shiue-entry-lock-eye-show {
+  display: none;
+}
+.shiue-entry-lock-toggle[aria-pressed="true"] .shiue-entry-lock-eye-hide {
+  display: inline-flex;
+}
+.shiue-entry-lock-btn {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--shiue-button-fill);
+  color: var(--shiue-button-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--shiue-motion-fast),
+    transform 100ms ease;
+}
+.shiue-entry-lock-btn:hover:not(:disabled) {
+  background: var(--shiue-button-hover);
+}
+.shiue-entry-lock-btn:active:not(:disabled) {
+  background: var(--shiue-button-pressed);
+  transform: translateY(0.5px);
+}
+.shiue-entry-lock-btn:focus-visible {
+  outline: 2px solid var(--shiue-focus);
+  outline-offset: 2px;
+}
+.shiue-entry-lock-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 .shiue-entry-lock-error {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   font-size: 13px;
   font-weight: 500;
-  color: var(--shiue-accent-text);
+  line-height: 1.5;
+  color: var(--shiue-error);
+}
+.shiue-entry-lock-error:not([hidden]) {
+  animation: shiue-lock-fade-in 180ms var(--shiue-ease-out);
+}
+.rin-prose[data-rin-unlocked="1"] {
+  animation: shiue-unlock-reveal 240ms var(--shiue-ease-out);
 }

@@ -128,6 +128,11 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
     expect(entryHtml).toContain("data-rin-unlock-error");
     expect(entryHtml).toContain("Ask the author");
     expect(entryHtml).toContain('type="password"');
+    expect(entryHtml).toContain('data-rin-unlock-input=""');
+    expect(entryHtml).toContain('data-rin-unlock-toggle=""');
+    expect(entryHtml).toContain('aria-pressed="false"');
+    expect(entryHtml).toContain('class="shiue-entry-lock-btn"');
+    expect(entryHtml).not.toContain("shiue-pill-button shiue-entry-lock-btn");
     expect(entryHtml).not.toContain('name="password"');
     expect(entryHtml).toContain("shiue-entry-protected-badge");
     expect(entryHtml).not.toContain('class="rin-prose shiue-prose"');
@@ -266,6 +271,8 @@ describe("@openrin/theme-shiue password protection (#516) and categories (#123)"
       expect(labels.protectedDesc.length).toBeGreaterThan(0);
       expect(labels.passwordHintLabel.length).toBeGreaterThan(0);
       expect(labels.passwordPlaceholder.length).toBeGreaterThan(0);
+      expect(labels.showPassword.length).toBeGreaterThan(0);
+      expect(labels.hidePassword.length).toBeGreaterThan(0);
       expect(labels.unlockButton.length).toBeGreaterThan(0);
       expect(labels.categoriesTitle.length).toBeGreaterThan(0);
       expect(labels.allCategories.length).toBeGreaterThan(0);

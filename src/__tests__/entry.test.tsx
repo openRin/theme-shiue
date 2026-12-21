@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ThemeSettingValues } from "@openrin/contracts/lite";
 import { createTranslator } from "@openrin/i18n";

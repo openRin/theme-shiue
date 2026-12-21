@@ -1,8 +1,8 @@
 import { buildLocalizedPath } from "@openrin/i18n/routing";
 import { RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
-import type { ArchivePageViewModel } from "../types.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 import { formatDateInTz, resolveSiteTimeZone } from "../lib/format-time.ts";
+import type { ArchivePageViewModel } from "../types.ts";
 
 export function Archive({ model, slots, render }: ThemePageProps<ArchivePageViewModel>) {
   const { site, groups } = model;

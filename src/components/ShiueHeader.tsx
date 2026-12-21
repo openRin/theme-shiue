@@ -1,4 +1,10 @@
-import { Icon, RawHtml, type SsrNode, type ThemeNavItem, type ThemeSiteViewModel } from "@openrin/theme-sdk";
+import {
+  Icon,
+  RawHtml,
+  type SsrNode,
+  type ThemeNavItem,
+  type ThemeSiteViewModel,
+} from "@openrin/theme-sdk";
 import { ChevronDown, Settings } from "lucide";
 import type { ShiueLabels } from "../labels.ts";
 
@@ -18,7 +24,9 @@ interface Props {
   headerActions?: SsrNode;
 }
 
-function hasChildren(item: ShiueNavItem): item is ShiueNavItem & { readonly children: readonly ThemeNavItem[] } {
+function hasChildren(
+  item: ShiueNavItem,
+): item is ShiueNavItem & { readonly children: readonly ThemeNavItem[] } {
   return Array.isArray(item.children) && item.children.length > 0;
 }
 
@@ -31,7 +39,11 @@ function renderNavIcon(item: ShiueNavItem) {
   if (!item.iconSvg && !item.iconUrl) return null;
   return (
     <span class="rin-nav-icon" aria-hidden="true">
-      {item.iconSvg ? <RawHtml html={item.iconSvg} /> : <img src={item.iconUrl} alt="" decoding="async" />}
+      {item.iconSvg ? (
+        <RawHtml html={item.iconSvg} />
+      ) : (
+        <img src={item.iconUrl} alt="" decoding="async" />
+      )}
     </span>
   );
 }
@@ -40,11 +52,7 @@ function renderLeafLink(item: ShiueNavItem, menuItem: boolean) {
   const hasIcon = Boolean(item.iconSvg || item.iconUrl);
   const iconOnly = !menuItem && Boolean(item.iconOnly && hasIcon);
   const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
-  const cls = menuItem
-    ? "shiue-nav-menu-item"
-    : iconOnly
-      ? "shiue-nav-link--icon-only"
-      : undefined;
+  const cls = menuItem ? "shiue-nav-menu-item" : iconOnly ? "shiue-nav-link--icon-only" : undefined;
 
   return (
     <a
@@ -64,7 +72,10 @@ function renderLeafLink(item: ShiueNavItem, menuItem: boolean) {
   );
 }
 
-function renderGroupDropdown(item: ShiueNavItem & { readonly children: readonly ThemeNavItem[] }, index: number) {
+function renderGroupDropdown(
+  item: ShiueNavItem & { readonly children: readonly ThemeNavItem[] },
+  index: number,
+) {
   const hasIcon = Boolean(item.iconSvg || item.iconUrl);
   const iconOnly = Boolean(item.iconOnly && hasIcon);
   const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
@@ -123,8 +134,7 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
   const siteDescription = site.siteDescription?.trim() ?? "";
   const showSiteDescription =
     site.themeSettings.showSiteDescription !== false && siteDescription.length > 0;
-  const showAdminEntry =
-    site.embeddedAdminEnabled && site.themeSettings.showAdminEntry !== false;
+  const showAdminEntry = site.embeddedAdminEnabled && site.themeSettings.showAdminEntry !== false;
 
   return (
     <header class="shiue-header">

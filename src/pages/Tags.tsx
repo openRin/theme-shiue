@@ -1,8 +1,8 @@
 import { buildLocalizedPath } from "@openrin/i18n/routing";
 import { RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
-import type { TagsPageViewModel } from "../types.ts";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
+import type { TagsPageViewModel } from "../types.ts";
 
 export function Tags({ model, slots, render }: ThemePageProps<TagsPageViewModel>) {
   const { site, tags } = model;

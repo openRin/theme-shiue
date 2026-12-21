@@ -70,13 +70,19 @@ export function CategoryDetail({
         </a>
       </header>
 
-      {category.description ? <p class="shiue-category-detail-desc">{category.description}</p> : null}
+      {category.description ? (
+        <p class="shiue-category-detail-desc">{category.description}</p>
+      ) : null}
 
       {children.length > 0 ? (
         <div class="shiue-term-list shiue-category-subpills">
           {children.map((child) => (
             <a
-              href={buildLocalizedPath(`/categories/${child.slug}`, site.locale, site.defaultLocale)}
+              href={buildLocalizedPath(
+                `/categories/${child.slug}`,
+                site.locale,
+                site.defaultLocale,
+              )}
             >
               <span class="shiue-category-subpill-name">
                 <Icon icon={Folder} size={13} class="shiue-category-icon" />

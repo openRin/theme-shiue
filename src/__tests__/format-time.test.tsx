@@ -69,7 +69,9 @@ describe("format-time helper", () => {
     expect(resolveSiteTimeZone({ locale: "zh-CN", timezone: "Invalid/Zone" } as never)).toBe(
       "Asia/Shanghai",
     );
-    expect(resolveSiteTimeZone({ locale: "zh-CN", timezone: "   " } as never)).toBe("Asia/Shanghai");
+    expect(resolveSiteTimeZone({ locale: "zh-CN", timezone: "   " } as never)).toBe(
+      "Asia/Shanghai",
+    );
   });
 
   test("handles Asia/Shanghai midnight rollover, SQLite UTC strings, and 24->00 hour guard", () => {
@@ -113,7 +115,13 @@ describe("theme-shiue timezone formatting in SSR", () => {
     if (!momentsPage) throw new Error("Moments page missing");
     const zhHtml = await renderHtmlDocument(
       momentsPage({
-        model: { site: makeSite("zh-CN") as never, moments: [moment], total: 1, page: 1, pageSize: 20 },
+        model: {
+          site: makeSite("zh-CN") as never,
+          moments: [moment],
+          total: 1,
+          page: 1,
+          pageSize: 20,
+        },
         slots: {},
         render: { origin: "https://shiue.example", pathname: "/moments" },
       }),
@@ -140,7 +148,9 @@ describe("theme-shiue timezone formatting in SSR", () => {
 
   test("PostCard formats date in site timezone and respects explicit timezone override", async () => {
     const entry = makeEntry();
-    const zhHtml = await renderHtmlDocument(<PostCard entry={entry} site={makeSite("zh-CN") as never} />);
+    const zhHtml = await renderHtmlDocument(
+      <PostCard entry={entry} site={makeSite("zh-CN") as never} />,
+    );
     expect(zhHtml).toContain('datetime="2026-12-19T16:30:00.000Z">2026-12-20</time>');
 
     const overrideHtml = await renderHtmlDocument(
@@ -158,7 +168,12 @@ describe("theme-shiue timezone formatting in SSR", () => {
     });
     const zhHtml = await renderHtmlDocument(
       entryPage({
-        model: { site: makeSite("zh-CN") as never, entry, stats: { entryId: 1, pv: 0, uv: 0 }, comments: [] },
+        model: {
+          site: makeSite("zh-CN") as never,
+          entry,
+          stats: { entryId: 1, pv: 0, uv: 0 },
+          comments: [],
+        },
         slots: {},
         render: { origin: "https://shiue.example", pathname: "/post/midnight-rollover" },
       }),

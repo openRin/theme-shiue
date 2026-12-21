@@ -120,7 +120,15 @@ describe("@openrin/theme-shiue windowed pagination", () => {
           categoryDetailPage({
             model: {
               site,
-              category: { id: 1, slug: "notes", name: "Notes", description: "", parentId: null, sortOrder: 0, postCount: 100 },
+              category: {
+                id: 1,
+                slug: "notes",
+                name: "Notes",
+                description: "",
+                parentId: null,
+                sortOrder: 0,
+                postCount: 100,
+              },
               ancestors: [],
               children: [],
               entries: [makeEntry(1)],

@@ -72,7 +72,11 @@ function createFakeEnv(options: {
   };
 
   const prose = {
-    getBoundingClientRect: () => ({ top: 100 - scrollY, bottom: 100 + proseHeight - scrollY, height: proseHeight }),
+    getBoundingClientRect: () => ({
+      top: 100 - scrollY,
+      bottom: 100 + proseHeight - scrollY,
+      height: proseHeight,
+    }),
   };
 
   const headingMap = new Map<string, FakeHeading>();
@@ -102,10 +106,18 @@ function createFakeEnv(options: {
     clientHeight: options.listClientHeight ?? 300,
     scrollHeight: options.listScrollHeight ?? 1200,
     scrollTop: 0,
-    getBoundingClientRect: () => ({ top: 100, bottom: 100 + (options.listClientHeight ?? 300), height: options.listClientHeight ?? 300 }),
+    getBoundingClientRect: () => ({
+      top: 100,
+      bottom: 100 + (options.listClientHeight ?? 300),
+      height: options.listClientHeight ?? 300,
+    }),
   };
 
-  const makeLink = (h: { id: string; topDoc: number; href?: string }, idx: number, isMobile: boolean): FakeLink => {
+  const makeLink = (
+    h: { id: string; topDoc: number; href?: string },
+    idx: number,
+    isMobile: boolean,
+  ): FakeLink => {
     const attrs = new Map<string, string>();
     const href = h.href ?? `#${h.id}`;
     attrs.set("href", href);
@@ -118,7 +130,8 @@ function createFakeEnv(options: {
       setAttribute: (name: string, value: string) => attrs.set(name, value),
       removeAttribute: (name: string) => attrs.delete(name),
       closest: (sel: string) => {
-        if (sel.includes(".shiue-desktop-toc a") || sel.includes(".shiue-mobile-toc a")) return link;
+        if (sel.includes(".shiue-desktop-toc a") || sel.includes(".shiue-mobile-toc a"))
+          return link;
         if (sel === "details.shiue-mobile-toc") return isMobile ? mobileDetails : null;
         return null;
       },
@@ -249,10 +262,7 @@ function createFakeEnv(options: {
     HTMLElement: class {},
   };
 
-  const run = new Function(
-    ...Object.keys(globals),
-    BODY_ENHANCE_SCRIPT,
-  );
+  const run = new Function(...Object.keys(globals), BODY_ENHANCE_SCRIPT);
   run(...Object.values(globals));
 
   const flushRaf = () => {
@@ -296,7 +306,11 @@ function createFakeEnv(options: {
       emit(docListeners, "load", {
         target: {
           tagName: "IMG",
-          getBoundingClientRect: () => ({ top: topDoc - scrollY, bottom: topDoc - scrollY + 200, height: 200 }),
+          getBoundingClientRect: () => ({
+            top: topDoc - scrollY,
+            bottom: topDoc - scrollY + 200,
+            height: 200,
+          }),
         },
       });
     },

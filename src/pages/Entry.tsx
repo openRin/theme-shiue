@@ -178,9 +178,9 @@ export function Entry({
               </div>
             )}
 
-            {hasAfterProse ? (
-              <div class="shiue-after-prose">{slots.afterProse}</div>
-            ) : entry.type === "post" ? (
+            {hasAfterProse ? <div class="shiue-after-prose">{slots.afterProse}</div> : null}
+
+            {entry.type === "post" ? (
               <footer class="shiue-article-footer">
                 <p>
                   {labels.licenseBefore}

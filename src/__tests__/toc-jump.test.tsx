@@ -281,10 +281,13 @@ function createFakeEnv(options: {
     getMobileOpen: () => mobileOpen,
     getRoDisconnected: () => roDisconnected,
     shiftHeadingOnly: (id: string, delta: number) => {
-      headingMap.get(id)!.topDoc += delta;
+      const h = headingMap.get(id);
+      if (!h) throw new Error(`Missing heading: ${id}`);
+      h.topDoc += delta;
     },
     shiftHeadingAndProse: (id: string, delta: number) => {
-      const h = headingMap.get(id)!;
+      const h = headingMap.get(id);
+      if (!h) throw new Error(`Missing heading: ${id}`);
       h.topDoc += delta;
       proseHeight += delta;
       for (const cb of roCallbacks) cb();
@@ -352,13 +355,15 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
       ],
     });
 
-    expect(env.clickLink(env.desktopLinks[1]!)).toBe(true);
+    const [, farLink] = env.desktopLinks;
+    if (!farLink) throw new Error("Missing far link");
+    expect(env.clickLink(farLink)).toBe(true);
     expect(env.scrollCalls[0]).toEqual({ top: 7880, behavior: "auto" });
     expect(env.historyCalls[0]).toEqual({ method: "pushState", url: "#far" });
 
     // Short jump from 7880 -> 7200 is <= 1600 so uses smooth
     env.setScrollY(7200);
-    expect(env.clickLink(env.desktopLinks[1]!)).toBe(true);
+    expect(env.clickLink(farLink)).toBe(true);
     expect(env.scrollCalls[1]).toEqual({ top: 7880, behavior: "smooth" });
 
     const reduced = createFakeEnv({
@@ -366,7 +371,9 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
       reducedMotion: true,
       headings: [{ id: "near", topDoc: 500 }],
     });
-    expect(reduced.clickLink(reduced.desktopLinks[0]!)).toBe(true);
+    const reducedFirst = reduced.desktopLinks[0];
+    if (!reducedFirst) throw new Error("Missing reduced first link");
+    expect(reduced.clickLink(reducedFirst)).toBe(true);
     expect(reduced.scrollCalls[0]).toEqual({ top: 404, behavior: "auto" });
   });
 
@@ -378,7 +385,9 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
     });
 
     expect(env.getMobileOpen()).toBe(true);
-    expect(env.clickLink(env.mobileLinks[0]!)).toBe(true);
+    const mobileFirst = env.mobileLinks[0];
+    if (!mobileFirst) throw new Error("Missing mobile link");
+    expect(env.clickLink(mobileFirst)).toBe(true);
     expect(env.getMobileOpen()).toBe(false);
     // Measured AFTER closing mobile <details>, so no +400 mobileShift in scroll target
     expect(env.scrollCalls[0]).toEqual({ top: 3904, behavior: "auto" });
@@ -390,7 +399,9 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
       headings: [{ id: "target", topDoc: 6000 }],
     });
 
-    env.clickLink(env.desktopLinks[0]!);
+    const firstLink = env.desktopLinks[0];
+    if (!firstLink) throw new Error("Missing desktop link");
+    env.clickLink(firstLink);
     expect(env.scrollCalls).toEqual([{ top: 5904, behavior: "auto" }]);
 
     // Async Mermaid/KaTeX expands prose above target by 650px
@@ -426,7 +437,9 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
       headings: [{ id: "target", topDoc: 6000 }],
     });
 
-    env.clickLink(env.desktopLinks[0]!);
+    const firstLink = env.desktopLinks[0];
+    if (!firstLink) throw new Error("Missing desktop link");
+    env.clickLink(firstLink);
     expect(env.timers.some((t) => t.ms === 2200)).toBe(true);
     env.runTimers();
     expect(env.getRoDisconnected()).toBeGreaterThanOrEqual(1);
@@ -445,20 +458,25 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
       headings,
     });
 
+    const firstLink = env.desktopLinks[0];
+    const midLink = env.desktopLinks[25];
+    const lastLink = env.desktopLinks[39];
+    if (!firstLink || !midLink || !lastLink) throw new Error("Missing spy links");
+
     // Initially first heading is active
-    expect(env.desktopLinks[0]!.attrs.get("aria-current")).toBe("location");
+    expect(firstLink.attrs.get("aria-current")).toBe("location");
 
     // Jump deep into the article
     env.setScrollY(200 + 25 * 500 - 96);
     env.emitScroll();
-    expect(env.desktopLinks[25]!.attrs.get("aria-current")).toBe("location");
-    expect(env.desktopLinks[0]!.attrs.has("aria-current")).toBe(false);
+    expect(midLink.attrs.get("aria-current")).toBe("location");
+    expect(firstLink.attrs.has("aria-current")).toBe(false);
     expect(env.tocList.scrollTop).toBeGreaterThan(0);
 
     // Reaching bottom activates the final heading
     env.setScrollY(20200 - 800);
     env.emitScroll();
-    expect(env.desktopLinks[39]!.attrs.get("aria-current")).toBe("location");
+    expect(lastLink.attrs.get("aria-current")).toBe("location");
   });
 
   test("moves focus to destination heading with preventScroll without overwriting existing tabindex", () => {
@@ -470,13 +488,17 @@ describe("@openrin/theme-shiue TOC long-article jumps (openRin/Rin#679)", () => 
       ],
     });
 
-    expect(env.clickLink(env.desktopLinks[0]!)).toBe(true);
-    const plain = env.headingMap.get("plain")!;
+    const [firstLink, secondLink] = env.desktopLinks;
+    if (!firstLink || !secondLink) throw new Error("Missing focus links");
+    expect(env.clickLink(firstLink)).toBe(true);
+    const plain = env.headingMap.get("plain");
+    if (!plain) throw new Error("Missing plain heading");
     expect(plain.attrs.get("tabindex")).toBe("-1");
     expect(plain.focusCalls).toEqual([{ preventScroll: true }]);
 
-    expect(env.clickLink(env.desktopLinks[1]!)).toBe(true);
-    const preset = env.headingMap.get("preset")!;
+    expect(env.clickLink(secondLink)).toBe(true);
+    const preset = env.headingMap.get("preset");
+    if (!preset) throw new Error("Missing preset heading");
     expect(preset.attrs.get("tabindex")).toBe("0");
     expect(preset.focusCalls).toEqual([{ preventScroll: true }]);
   });

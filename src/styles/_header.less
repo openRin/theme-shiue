@@ -179,11 +179,15 @@
 }
 .shiue-nav > a[data-rin-tooltip]:hover::after,
 .shiue-nav > a[data-rin-tooltip]:focus-visible::after,
-.shiue-nav-trigger[data-rin-tooltip]:hover::after,
-.shiue-nav-trigger[data-rin-tooltip]:focus-visible::after {
+.shiue-nav-trigger[data-rin-tooltip]:not([aria-expanded="true"]):hover::after,
+.shiue-nav-trigger[data-rin-tooltip]:not([aria-expanded="true"]):focus-visible::after {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+}
+.shiue-nav-trigger[data-rin-tooltip][aria-expanded="true"]::after {
+  opacity: 0;
+  visibility: hidden;
 }
 @media (hover: none), (pointer: coarse) {
   .shiue-nav > a[data-rin-tooltip]::after,
@@ -246,6 +250,7 @@
   transition: color var(--shiue-motion-fast), background-color var(--shiue-motion-fast);
 }
 .shiue-nav-menu-item:hover, .shiue-nav-menu-item:focus-visible { color: var(--shiue-text); background: var(--shiue-surface-muted); }
+.shiue-nav-menu-item:focus-visible { outline-offset: -2px; }
 .shiue-nav-menu-item[aria-current="page"], .shiue-nav-menu-item[aria-current="page"]:hover {
   color: var(--shiue-nav-active-text); font-weight: 600; background: var(--shiue-nav-active-fill);
 }

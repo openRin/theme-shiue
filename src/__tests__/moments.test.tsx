@@ -47,8 +47,10 @@ describe("theme-shiue Moments WeChat feed & pagination", () => {
       cacheEpoch: 1,
     };
 
+    const momentsPage = themeShiue.pages.Moments;
+    if (!momentsPage) throw new Error("Moments page missing");
     const html = await renderHtmlDocument(
-      themeShiue.pages.Moments!({
+      momentsPage({
         model: {
           site: site as never,
           moments: [

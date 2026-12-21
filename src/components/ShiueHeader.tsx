@@ -50,7 +50,6 @@ function renderLeafLink(item: ShiueNavItem, menuItem: boolean) {
     <a
       href={item.href}
       class={cls}
-      role={menuItem ? "menuitem" : undefined}
       data-rin-nav-item={menuItem ? undefined : ""}
       aria-current={item.active ? "page" : undefined}
       aria-label={iconOnly ? item.label : undefined}
@@ -82,7 +81,6 @@ function renderGroupDropdown(item: ShiueNavItem & { readonly children: readonly 
         type="button"
         class={active ? "shiue-nav-trigger is-active" : "shiue-nav-trigger"}
         aria-expanded="false"
-        aria-haspopup="menu"
         aria-controls={menuId}
         aria-current={item.active ? "page" : active ? "true" : undefined}
         aria-label={iconOnly ? item.label : undefined}
@@ -99,7 +97,7 @@ function renderGroupDropdown(item: ShiueNavItem & { readonly children: readonly 
           <Icon icon={ChevronDown} size={13} />
         </span>
       </button>
-      <div id={menuId} class="shiue-nav-menu" role="menu" hidden>
+      <div id={menuId} class="shiue-nav-menu" hidden>
         {item.children.map((child) => renderLeafLink(child, true))}
       </div>
     </div>
@@ -173,7 +171,6 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
                   : "shiue-nav-trigger shiue-nav-more-btn"
               }
               aria-expanded="false"
-              aria-haspopup="menu"
               aria-controls="shiue-nav-more-menu"
             >
               <span class="shiue-nav-trigger-label">{labels.navMore}</span>
@@ -181,7 +178,7 @@ export function ShiueHeader({ site, labels, homeHref, headerActions }: Props) {
                 <Icon icon={ChevronDown} size={13} />
               </span>
             </button>
-            <div id="shiue-nav-more-menu" class="shiue-nav-menu" role="menu" hidden>
+            <div id="shiue-nav-more-menu" class="shiue-nav-menu" hidden>
               <div class="shiue-nav-auto-slot" data-rin-nav-auto-slot="" hidden />
               {hasFolded ? (
                 <div class="shiue-nav-folded-slot" data-rin-nav-folded-slot="">

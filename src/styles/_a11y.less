@@ -19,24 +19,33 @@
   .shiue-term-list > a:hover,
   .shiue-pill-button:active,
   .shiue-nav a:active,
+  .shiue-nav-trigger:active,
   .shiue-header-icon-btn:active,
   .shiue-term-list > a:active {
     transform: none;
     translate: none;
+  }
+  .shiue-nav > a,
+  .shiue-nav-trigger,
+  .shiue-nav-chevron,
+  .shiue-nav-menu-item,
+  .shiue-nav-toggle,
+  .shiue-nav-icon,
+  .shiue-nav-icon::before,
+  .shiue-nav-icon::after {
+    transition: none;
   }
 }
 
 @media (prefers-contrast: more) {
   html.theme-shiue {
     --shiue-muted: #4f4f55;
-    --shiue-footer-text: #555555;
     --shiue-border: #b5b5bd;
     --shiue-card-border: #b5b5bd;
   }
   html.theme-shiue.dark,
   html.theme-shiue[data-color-mode="dark"] {
     --shiue-muted: #d0d0d6;
-    --shiue-footer-text: #d0d0d6;
     --shiue-border: #777783;
     --shiue-card-border: #777783;
   }

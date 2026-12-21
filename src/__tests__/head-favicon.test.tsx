@@ -47,8 +47,10 @@ function createTestSite(overrides: Partial<SiteWithFaviconVariants> = {}): SiteW
 }
 
 async function renderHead(site: SiteWithFaviconVariants): Promise<string> {
+  const homePage = themeShiue.pages.Home;
+  if (!homePage) throw new Error("Home page missing");
   const html = await renderHtmlDocument(
-    themeShiue.pages.Home!({
+    homePage({
       model: { site, entries: [], total: 0, page: 1, pageSize: 10 },
       slots: {},
       render: { origin: "https://rin.example", pathname: "/" },
@@ -167,5 +169,41 @@ describe("ShiueHead multi-size favicon links", () => {
 
     expect(head).toContain('<link rel="icon" href="/favicon.png" type="image/png"/>');
     expect(head).not.toContain("apple-touch-icon");
+  });
+
+  test("validates accentColor and clamps maxColumns before injecting inline CSS variables", async () => {
+    const validHead = await renderHead(
+      createTestSite({
+        themeSettings: { accentColor: "#f43f5e", maxColumns: "3" },
+      }),
+    );
+    expect(validHead).toContain("--shiue-accent-text: #f43f5e;");
+    expect(validHead).toContain("--shiue-columns-max: 3;");
+
+    const clampedHighHead = await renderHead(
+      createTestSite({
+        themeSettings: { accentColor: "rgb(20, 120, 220)", maxColumns: "9" },
+      }),
+    );
+    expect(clampedHighHead).toContain("--shiue-accent-text: rgb(20, 120, 220);");
+    expect(clampedHighHead).not.toContain("--shiue-columns-max:");
+
+    const clampedLowHead = await renderHead(
+      createTestSite({
+        themeSettings: { accentColor: "red; } body { display: none } /*", maxColumns: "1" },
+      }),
+    );
+    expect(clampedLowHead).not.toContain("display: none");
+    expect(clampedLowHead).not.toContain("--shiue-accent-text:");
+    expect(clampedLowHead).toContain("--shiue-columns-max: 2;");
+
+    const injectionHead = await renderHead(
+      createTestSite({
+        themeSettings: { accentColor: "</style><script>alert(1)</script>", maxColumns: "3; color:red" },
+      }),
+    );
+    expect(injectionHead).not.toContain("<script>alert(1)</script>");
+    expect(injectionHead).not.toContain("--shiue-accent-text:");
+    expect(injectionHead).not.toContain("--shiue-columns-max:");
   });
 });

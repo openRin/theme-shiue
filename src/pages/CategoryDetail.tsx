@@ -1,7 +1,8 @@
 import { buildLocalizedPath } from "@openrin/i18n/routing";
-import { buildPaginationHref, Icon, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
+import { Icon, RinEmptyState, type ThemePageProps } from "@openrin/theme-sdk";
 import { ChevronRight, Folder } from "lucide";
 import { PostCard } from "../components/PostCard.tsx";
+import { ShiuePagination } from "../components/ShiuePagination.tsx";
 import { getShiueLabels } from "../labels.ts";
 import { BaseLayout } from "../layouts/BaseLayout.tsx";
 import type { CategoryDetailPageViewModel } from "../types.ts";
@@ -15,7 +16,6 @@ export function CategoryDetail({
   const labels = getShiueLabels(site.locale);
   const enableMasonry = site.themeSettings.enableMasonry !== false;
   const totalPages = Math.max(1, Math.ceil(total / Math.max(1, pageSize)));
-  const pageNumbers = Array.from({ length: totalPages }, (_, idx) => idx + 1);
   const paginationOpts = {
     basePath: `/categories/${category.slug}`,
     locale: site.locale,
@@ -102,56 +102,13 @@ export function CategoryDetail({
             ))}
           </section>
 
-          {totalPages > 1 ? (
-            <nav class="shiue-pagination" aria-label="Pagination">
-              {page > 1 ? (
-                <a
-                  class="shiue-pagination-step"
-                  href={buildPaginationHref(page - 1, paginationOpts)}
-                  rel="prev"
-                >
-                  ← {site.t("entry.prevPage")}
-                </a>
-              ) : (
-                <span class="shiue-pagination-step" aria-disabled="true">
-                  ← {site.t("entry.prevPage")}
-                </span>
-              )}
-
-              <ol class="shiue-page-numbers">
-                {pageNumbers.map((num) => (
-                  <li>
-                    {num === page ? (
-                      <span class="shiue-page-number" aria-current="page">
-                        {num}
-                      </span>
-                    ) : (
-                      <a
-                        class="shiue-page-number"
-                        href={buildPaginationHref(num, paginationOpts)}
-                      >
-                        {num}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ol>
-
-              {page < totalPages ? (
-                <a
-                  class="shiue-pagination-step"
-                  href={buildPaginationHref(page + 1, paginationOpts)}
-                  rel="next"
-                >
-                  {site.t("entry.nextPage")} →
-                </a>
-              ) : (
-                <span class="shiue-pagination-step" aria-disabled="true">
-                  {site.t("entry.nextPage")} →
-                </span>
-              )}
-            </nav>
-          ) : null}
+          <ShiuePagination
+            page={page}
+            totalPages={totalPages}
+            prevLabel={site.t("entry.prevPage")}
+            nextLabel={site.t("entry.nextPage")}
+            hrefTarget={paginationOpts}
+          />
         </>
       )}
     </BaseLayout>

@@ -223,4 +223,41 @@ describe("@openrin/theme-shiue Entry cover policy and admin actions hook", () =>
       expect(content).not.toContain('@import "@openrin/ui/styles/');
     }
   });
+
+  test("clamps desktop TOC panel as a flex column so injected footer actions stay visible", () => {
+    const responsiveLess = readFileSync(
+      resolve(import.meta.dir, "../styles/_responsive.less"),
+      "utf8",
+    );
+    expect(responsiveLess).toContain("max-height: calc(100dvh - 128px);");
+    expect(responsiveLess).not.toContain("max-height: calc(100vh - 172px);");
+    expect(responsiveLess).toMatch(
+      /\.shiue-toc-panel\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;/,
+    );
+    expect(responsiveLess).toMatch(/\.shiue-toc-panel\s*>\s*\*\s*\{\s*flex-shrink:\s*0;/);
+    expect(responsiveLess).toMatch(
+      /\.shiue-toc-panel\s*>\s*nav\s*\{[^}]*flex:\s*0 1 auto;[^}]*min-height:\s*0;/,
+    );
+    expect(responsiveLess).toMatch(
+      /\.shiue-desktop-toc\s+\.shiue-toc-list\s*\{[^}]*flex:\s*0 1 auto;[^}]*min-height:\s*0;/,
+    );
+  });
+
+  test("aligns non-Shiki code block colors with Shiki github-light/dark tokens", () => {
+    const tokensLess = readFileSync(resolve(import.meta.dir, "../styles/_tokens.less"), "utf8");
+    expect(tokensLess).toContain("--rin-code-bg: #ffffff;");
+    expect(tokensLess).toContain("--rin-code-fg: #24292e;");
+    expect(tokensLess).toContain("--rin-code-bg: #24292e;");
+    expect(tokensLess).toContain("--rin-code-fg: #e1e4e8;");
+
+    const proseLess = readFileSync(resolve(import.meta.dir, "../styles/_prose.less"), "utf8");
+    const preMatch = proseLess.match(/\.shiue-prose pre:not\(\.shiki\)\s*\{([^}]*)\}/);
+    expect(preMatch).not.toBeNull();
+    expect(preMatch?.[1]).toContain("color: var(--rin-code-fg);");
+    expect(preMatch?.[1]).toContain("background: var(--rin-code-bg);");
+    expect(preMatch?.[1]).not.toContain("var(--shiue-surface-muted)");
+    expect(proseLess).toMatch(
+      /\.shiue-prose code\s*\{[^}]*background:\s*var\(--shiue-surface-muted\);/,
+    );
+  });
 });

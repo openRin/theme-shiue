@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { SupportedLocale, ThemeSettingValues } from "@openrin/contracts/lite";
 import { createTranslator } from "@openrin/i18n";
@@ -360,5 +360,26 @@ describe("@openrin/theme-shiue UI polish (#627, #628, #631, #632, #633)", () => 
     const momentItem = pagesLess.match(/\.shiue-moment-item\s*\{([\s\S]*?)\}/)?.[1] ?? "";
     expect(momentItem).toContain("content-visibility: auto;");
     expect(momentItem).toContain("contain-intrinsic-size: auto 180px;");
+  });
+
+  test("guards against hardcoded rgb box-shadows and ensures dark focus-ring token", () => {
+    const stylesDir = resolve(import.meta.dir, "../styles");
+    for (const file of readdirSync(stylesDir)) {
+      if (!file.endsWith(".less") || file === "_tokens.less") continue;
+      const content = readFileSync(resolve(stylesDir, file), "utf8");
+      for (const match of content.matchAll(/box-shadow\s*:\s*([^;]+);/gi)) {
+        const val = match[1] ?? "";
+        expect(val).not.toMatch(/rgba?\(/i);
+      }
+    }
+
+    const tokensLess = readFileSync(resolve(stylesDir, "_tokens.less"), "utf8");
+    const darkBlock =
+      tokensLess.match(
+        /html\.theme-shiue\.dark,\s*html\.theme-shiue\[data-color-mode="dark"\]\s*\{([\s\S]*?)\}/,
+      )?.[1] ?? "";
+    expect(darkBlock).toContain("--shiue-focus-ring: rgb(238 238 238 / 0.22);");
+    expect(darkBlock).toMatch(/--shiue-shadow-rest:\s*[^;]*rgb\(0 0 0 \//);
+    expect(darkBlock).toMatch(/--shiue-shadow-lift:\s*[^;]*rgb\(0 0 0 \//);
   });
 });

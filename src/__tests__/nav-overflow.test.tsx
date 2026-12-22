@@ -184,6 +184,93 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     expect(navHtml).toContain("更多");
   });
 
+  test("honors iconOnly for desktop dropdown children and folded items while resetting mobile layout", async () => {
+    const svg = '<svg viewBox="0 0 16 16"></svg>';
+    const navHtml = await renderNavHtml([
+      {
+        label: "Mixed",
+        href: "/mixed",
+        children: [
+          {
+            label: "GitHub",
+            href: "https://github.com/openRin/Rin",
+            external: true,
+            iconSvg: svg,
+            iconOnly: true,
+            tooltip: "Source Code",
+          },
+          {
+            label: "Docs",
+            href: "/docs",
+            iconUrl: "https://cdn.example/docs.svg",
+            iconOnly: true,
+          },
+          { label: "No Icon", href: "/no-icon", iconOnly: true },
+          { label: "Text", href: "/text" },
+        ],
+      },
+      {
+        label: "All Icons",
+        href: "/icons",
+        children: [
+          { label: "RSS", href: "/rss.xml", iconSvg: svg, iconOnly: true },
+          {
+            label: "Mail",
+            href: "mailto:hi@example.com",
+            iconUrl: "https://cdn.example/mail.svg",
+            iconOnly: true,
+          },
+        ],
+      },
+      {
+        label: "Folded Icon",
+        href: "/folded-icon",
+        folded: true,
+        iconSvg: svg,
+        iconOnly: true,
+      },
+    ]);
+
+    const mixedMenu = navHtml.match(/<div id="shiue-nav-menu-0"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(mixedMenu).toContain('class="shiue-nav-menu"');
+    expect(mixedMenu).not.toContain("is-icon-only-menu");
+    expect(mixedMenu).toContain('class="shiue-nav-menu-item is-icon-only"');
+    expect(mixedMenu).toContain('aria-label="GitHub"');
+    expect(mixedMenu).toContain('title="Source Code"');
+    expect(mixedMenu).toContain('<span class="rin-nav-label-sr">GitHub</span>');
+    expect(mixedMenu).toContain('aria-label="Docs"');
+    expect(mixedMenu).toContain('title="Docs"');
+    expect(mixedMenu).toContain('<span class="rin-nav-label-sr">Docs</span>');
+    expect(mixedMenu).not.toContain("data-rin-tooltip=");
+    expect(mixedMenu).toMatch(/<a href="\/no-icon" class="shiue-nav-menu-item">No Icon<\/a>/);
+    expect(mixedMenu).not.toContain('aria-label="No Icon"');
+
+    const allIconMenu = navHtml.match(/<div id="shiue-nav-menu-1"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(allIconMenu).toContain('class="shiue-nav-menu is-icon-only-menu"');
+    expect(allIconMenu).toContain('aria-label="RSS"');
+    expect(allIconMenu).toContain('aria-label="Mail"');
+
+    const foldedSlot =
+      navHtml.match(/<div class="shiue-nav-folded-slot"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? "";
+    expect(foldedSlot).toContain('href="/folded-icon"');
+    expect(foldedSlot).toContain('class="shiue-nav-menu-item is-icon-only"');
+    expect(foldedSlot).toContain('<span class="rin-nav-label-sr">Folded Icon</span>');
+
+    const headerLess = readFileSync(resolve(import.meta.dir, "../styles/_header.less"), "utf8");
+    const responsiveLess = readFileSync(
+      resolve(import.meta.dir, "../styles/_responsive.less"),
+      "utf8",
+    );
+    expect(headerLess).toContain(".shiue-nav-menu.is-icon-only-menu");
+    expect(headerLess).toContain(".shiue-nav-menu-item.is-icon-only");
+    expect(responsiveLess).toContain(
+      ".shiue-header .shiue-nav-dropdown > .shiue-nav-menu.is-icon-only-menu",
+    );
+    expect(responsiveLess).toContain(
+      ".shiue-header .shiue-nav-menu.is-icon-only-menu > .shiue-nav-menu-item.is-icon-only",
+    );
+  });
+
   test("flattens groups and exposes folded items on mobile CSS without left borders", () => {
     const headerLess = readFileSync(resolve(import.meta.dir, "../styles/_header.less"), "utf8");
     const responsiveLess = readFileSync(

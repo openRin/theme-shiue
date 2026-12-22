@@ -48,11 +48,20 @@ function renderNavIcon(item: ShiueNavItem) {
   );
 }
 
+function isItemIconOnly(item: ShiueNavItem): boolean {
+  return Boolean(item.iconOnly && (item.iconSvg || item.iconUrl));
+}
+
 function renderLeafLink(item: ShiueNavItem, menuItem: boolean) {
-  const hasIcon = Boolean(item.iconSvg || item.iconUrl);
-  const iconOnly = !menuItem && Boolean(item.iconOnly && hasIcon);
+  const iconOnly = isItemIconOnly(item);
   const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
-  const cls = menuItem ? "shiue-nav-menu-item" : iconOnly ? "shiue-nav-link--icon-only" : undefined;
+  const cls = menuItem
+    ? iconOnly
+      ? "shiue-nav-menu-item is-icon-only"
+      : "shiue-nav-menu-item"
+    : iconOnly
+      ? "shiue-nav-link--icon-only"
+      : undefined;
 
   return (
     <a
@@ -76,9 +85,9 @@ function renderGroupDropdown(
   item: ShiueNavItem & { readonly children: readonly ThemeNavItem[] },
   index: number,
 ) {
-  const hasIcon = Boolean(item.iconSvg || item.iconUrl);
-  const iconOnly = Boolean(item.iconOnly && hasIcon);
+  const iconOnly = isItemIconOnly(item);
   const tooltip = item.tooltip?.trim() || (iconOnly ? item.label : undefined);
+  const allChildrenIconOnly = item.children.length > 0 && item.children.every(isItemIconOnly);
   const active = isItemActive(item);
   const menuId = `shiue-nav-menu-${index}`;
 
@@ -108,7 +117,11 @@ function renderGroupDropdown(
           <Icon icon={ChevronDown} size={13} />
         </span>
       </button>
-      <div id={menuId} class="shiue-nav-menu" hidden>
+      <div
+        id={menuId}
+        class={allChildrenIconOnly ? "shiue-nav-menu is-icon-only-menu" : "shiue-nav-menu"}
+        hidden
+      >
         {item.children.map((child) => renderLeafLink(child, true))}
       </div>
     </div>

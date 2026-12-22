@@ -228,7 +228,7 @@
   }
   .shiue-header .shiue-nav-dropdown > .shiue-nav-menu,
   .shiue-header .shiue-nav-dropdown > .shiue-nav-menu[hidden] {
-    position: static; display: flex !important; flex-direction: column; gap: 2px;
+    position: static; display: flex !important; flex-direction: column; align-items: stretch; gap: 2px;
     min-width: 0; max-width: none; max-height: none; overflow: visible; padding: 0;
     border: 0; border-radius: 0; background: transparent; box-shadow: none;
   }
@@ -237,10 +237,15 @@
   }
   .shiue-header .shiue-nav-menu-heading { padding: 10px 16px 4px; font-size: 12px; }
   .shiue-header .shiue-nav-menu-item { min-height: 44px; padding: 10px 16px; font-size: 14px; }
-  .shiue-header .shiue-nav-dropdown > .shiue-nav-menu.is-icon-only-menu { width: auto; }
-  .shiue-header .shiue-nav-menu.is-icon-only-menu > .shiue-nav-menu-item.is-icon-only {
-    justify-content: flex-start; min-width: 0; min-height: 44px; padding: 10px 16px;
+  .shiue-header .shiue-nav-auto-slot,
+  .shiue-header .shiue-nav-folded-slot,
+  .shiue-header .shiue-nav-menu-group { flex-direction: column; align-items: stretch; gap: 2px; }
+  .shiue-header .shiue-nav-dropdown > .shiue-nav-menu.is-icon-only-menu { width: auto; max-width: none; }
+  .shiue-header .shiue-nav-menu-item.is-icon-only {
+    flex: 0 0 auto; width: auto; height: auto; justify-content: flex-start;
+    min-height: 44px; padding: 10px 16px;
   }
+  .shiue-nav-tooltip { display: none !important; }
   .shiue-main {
     margin-top: 24px;
     margin-bottom: 48px;

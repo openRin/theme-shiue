@@ -19,6 +19,48 @@ export const NAV_OVERFLOW_SOURCE = `
     hasFolded = Boolean(foldedSlot && foldedSlot.children.length > 0),
     foldedActive = Boolean(foldedSlot && foldedSlot.querySelector('[aria-current="page"]'));
 
+  const noHover = () => Boolean(w.matchMedia && w.matchMedia("(hover: none), (pointer: coarse)").matches);
+  let tipEl = null,
+    activeTip = null;
+  const hideTip = () => {
+    activeTip = null;
+    if (tipEl) tipEl.hidden = true;
+  };
+  const showTip = (link) => {
+    const txt = link && link.getAttribute ? link.getAttribute("data-rin-menu-tooltip") : "";
+    if (!txt || !d.body || mob.matches || noHover()) {
+      hideTip();
+      return;
+    }
+    if (link.hasAttribute("title")) link.removeAttribute("title");
+    if (!tipEl) {
+      tipEl = d.createElement("div");
+      tipEl.className = "shiue-nav-tooltip";
+      tipEl.setAttribute("role", "tooltip");
+      tipEl.hidden = true;
+      d.body.appendChild(tipEl);
+    }
+    activeTip = link;
+    tipEl.textContent = txt;
+    tipEl.style.left = "0px";
+    tipEl.style.top = "0px";
+    tipEl.hidden = false;
+    const r = link.getBoundingClientRect(),
+      tr = tipEl.getBoundingClientRect(),
+      menu = link.closest ? link.closest(".shiue-nav-menu") : null,
+      mr = menu ? menu.getBoundingClientRect() : null,
+      vw = w.innerWidth || (d.documentElement && d.documentElement.clientWidth) || 0,
+      vh = w.innerHeight || (d.documentElement && d.documentElement.clientHeight) || 0;
+    let left = r.left + (r.width - tr.width) / 2;
+    if (vw) left = Math.max(8, Math.min(left, vw - tr.width - 8));
+    const preferAbove = Boolean(mr && mr.bottom - r.bottom >= 20);
+    let top = preferAbove ? r.top - tr.height - 6 : r.bottom + 6;
+    if (preferAbove && top < 8) top = r.bottom + 6;
+    else if (!preferAbove && vh && top + tr.height > vh - 8) top = Math.max(8, r.top - tr.height - 6);
+    tipEl.style.left = Math.round(left) + "px";
+    tipEl.style.top = Math.round(top) + "px";
+  };
+
   const setDropOpen = (dd, open) => {
     const t = dd.querySelector(".shiue-nav-trigger"),
       m = dd.querySelector(".shiue-nav-menu");
@@ -26,10 +68,36 @@ export const NAV_OVERFLOW_SOURCE = `
     if (m) m.hidden = !open;
   };
   const closeDrops = (except) => {
+    hideTip();
     for (let i = 0; i < drops.length; i++) {
       if (drops[i] !== except) setDropOpen(drops[i], false);
     }
   };
+  on(d, "mouseover", (e) => {
+    const el = e.target,
+      link = el && el.closest ? el.closest(".shiue-nav-menu a[data-rin-menu-tooltip]") : null;
+    if (link) showTip(link);
+  });
+  on(d, "mouseout", (e) => {
+    if (!activeTip) return;
+    const next = e.relatedTarget;
+    if (!next || !activeTip.contains(next)) hideTip();
+  });
+  on(d, "focusin", (e) => {
+    const el = e.target,
+      link = el && el.closest ? el.closest(".shiue-nav-menu a[data-rin-menu-tooltip]") : null;
+    if (link) {
+      let vis = true;
+      try { vis = link.matches(":focus-visible"); } catch { vis = true; }
+      if (vis) showTip(link);
+    }
+  });
+  on(d, "focusout", (e) => {
+    if (activeTip && (e.target === activeTip || (activeTip.contains && activeTip.contains(e.target)))) {
+      hideTip();
+    }
+  });
+  on(d, "scroll", hideTip, true);
   const syncTab = () => {
     for (let i = 0; i < drops.length; i++) {
       const t = drops[i].querySelector(".shiue-nav-trigger");
@@ -46,6 +114,8 @@ export const NAV_OVERFLOW_SOURCE = `
   const cloneMenuLink = (src) => {
     const c = src.cloneNode(true);
     c.removeAttribute("data-rin-nav-item");
+    c.removeAttribute("data-rin-tooltip");
+    c.removeAttribute("data-rin-menu-tooltip");
     c.removeAttribute("hidden");
     c.className = "shiue-nav-menu-item";
     const sr = c.querySelector(".rin-nav-label-sr");

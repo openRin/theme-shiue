@@ -72,6 +72,7 @@ function renderLeafLink(item: ShiueNavItem, menuItem: boolean) {
       aria-label={iconOnly ? item.label : undefined}
       title={tooltip}
       data-rin-tooltip={menuItem ? undefined : tooltip}
+      data-rin-menu-tooltip={menuItem ? tooltip : undefined}
       target={item.external ? "_blank" : undefined}
       rel={item.external ? "noopener noreferrer" : undefined}
     >

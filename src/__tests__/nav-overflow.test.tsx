@@ -237,9 +237,11 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     expect(mixedMenu).toContain('class="shiue-nav-menu-item is-icon-only"');
     expect(mixedMenu).toContain('aria-label="GitHub"');
     expect(mixedMenu).toContain('title="Source Code"');
+    expect(mixedMenu).toContain('data-rin-menu-tooltip="Source Code"');
     expect(mixedMenu).toContain('<span class="rin-nav-label-sr">GitHub</span>');
     expect(mixedMenu).toContain('aria-label="Docs"');
     expect(mixedMenu).toContain('title="Docs"');
+    expect(mixedMenu).toContain('data-rin-menu-tooltip="Docs"');
     expect(mixedMenu).toContain('<span class="rin-nav-label-sr">Docs</span>');
     expect(mixedMenu).not.toContain("data-rin-tooltip=");
     expect(mixedMenu).toMatch(/<a href="\/no-icon" class="shiue-nav-menu-item">No Icon<\/a>/);
@@ -263,12 +265,16 @@ describe("@openrin/theme-shiue multi-level nav, Priority+ overflow & fold divide
     );
     expect(headerLess).toContain(".shiue-nav-menu.is-icon-only-menu");
     expect(headerLess).toContain(".shiue-nav-menu-item.is-icon-only");
+    expect(headerLess).toContain("flex-wrap: wrap;");
+    expect(headerLess).toContain("width: 34px;");
+    expect(headerLess).toContain(".shiue-nav-tooltip");
     expect(responsiveLess).toContain(
       ".shiue-header .shiue-nav-dropdown > .shiue-nav-menu.is-icon-only-menu",
     );
-    expect(responsiveLess).toContain(
-      ".shiue-header .shiue-nav-menu.is-icon-only-menu > .shiue-nav-menu-item.is-icon-only",
-    );
+    expect(responsiveLess).toContain(".shiue-header .shiue-nav-menu-item.is-icon-only");
+    expect(responsiveLess).toContain(".shiue-nav-tooltip { display: none !important; }");
+    expect(() => new Function(HEADER_ENHANCE_SCRIPT)).not.toThrow();
+    expect(HEADER_ENHANCE_SCRIPT).toContain("data-rin-menu-tooltip");
   });
 
   test("flattens groups and exposes folded items on mobile CSS without left borders", () => {
